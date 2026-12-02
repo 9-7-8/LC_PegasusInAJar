@@ -1,0 +1,957 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [LethalLevelLoader.Patcher 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [DiversityV81Patch 81.1.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [LazyMoons 0.1.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 7 patcher plugins loaded
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :Diversity v81 Patch] Fixed Diversity 3.0.0.8964 for v81 (15 changes); cached as 721BCD763F0C0521.
+[Info   :Diversity v81 Patch] Pointed FixPluginTypesSerialization at the fixed Diversity, so only one copy loads.
+[Info   :Diversity v81 Patch] Ready: Diversity will load as its v81-fixed copy.
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Info   : LazyMoons] Added 0 new or updated moon files to LLL's list without loading them (0 left to LLL, 13 ms).
+[Info   :     Trace] [LethalLevelLoader.Patcher] Initializing...
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :     Trace] [LethalLevelLoader.Patcher] Patching...
+[Info   :     Trace] [LethalLevelLoader.Patcher] Done!
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Info   :     Trace] [LethalLevelLoader.Patcher] Found Method 'HarmonyLib.Internal.Patching.ILManipulator+<>c__DisplayClass14_0/<ReadBody>g__ReadInstruction|0'!
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 25 plugins to load
+[Info   :   BepInEx] Loading [LCMaxSoundsFix 1.2.0]
+[Info   :LCMaxSoundsFix] Plugin LCMaxSoundsFix is loaded!
+[Debug  :LCMaxSoundsFix] Binding audio config...
+[Debug  :LCMaxSoundsFix] Applying audio settings...
+[Info   :LCMaxSoundsFix] Audio settings (numRealVoices=128; numVirtualVoices=1024) are applied.
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/SectionsDefaultClosed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/HideSearchBars"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Step Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Bool Checkbox"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Enum Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Multiline Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Hex Color Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig.ConfigItems.GenericButtonConfigItem"
+[Debug  :ainavt.lc.lethalconfig] Finished loading assets.
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [Enemy Sound Fixes 1.5.10]
+[Debug  :Enemy Sound Fixes] Transpiler (Baboon hawk): Don't play hit sound when attacking dead enemy (A)
+[Debug  :Enemy Sound Fixes] Transpiler (Baboon hawk): Don't play hit sound when attacking dead enemy (B)
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Eyeless dog): Fix overlapping breathing
+[Debug  :Enemy Sound Fixes] Transpiler (Forest Keeper): Don't interrupt voice
+[Debug  :Enemy Sound Fixes] Transpiler (Forest Keeper): Don't interrupt voice
+[Debug  :Enemy Sound Fixes] Transpiler: Don't play hit sound when attacking dead enemy
+[Debug  :Enemy Sound Fixes] Transpiler: Don't play hit sound when attacking dead enemy
+[Debug  :Enemy Sound Fixes] Transpiler (Stormy weather): No "Hey" when ship is struck
+[Debug  :Enemy Sound Fixes] Transpiler (Kidnapper fox): Don't cry when dead
+[Debug  :Enemy Sound Fixes] Transpiler (Players): Melee weapons don't stack hit sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Snare flea): Don't shriek when dead (A)
+[Debug  :Enemy Sound Fixes] Transpiler (Snare flea): Don't shriek when dead (B)
+[Info   :Enemy Sound Fixes] Enemy Sound Fixes v1.5.10 loaded
+[Info   :   BepInEx] Loading [GraphicsAPI 1.0.0]
+[Info   :GraphicsAPI] Loaded asset bundle!
+[Info   :GraphicsAPI] GraphicsAPI started.
+[Info   :   BepInEx] Loading [LCCutscene 2.0.1]
+[Info   :LCCutscene] Loaded asset bundle!
+[Info   :LCCutscene] LCCutscene started.
+[Info   :   BepInEx] Loading [Diversity Remastered 3.1.0]
+[Debug  :Diversity Remastered] Running build: 3.1.0-B.8964
+[Info   :Diversity v81 Patch] Pointed Diversity at its DiversityDungeonGen.dll (plugins\IntegrityChaos-Diversity\DiversityDungeonGen.dll).
+[Debug  :Diversity Remastered] Loading internal assets...
+[Debug  :Diversity Remastered] Internal assets loaded!
+[Debug  :Diversity Remastered] Setting up the enemies...
+[Debug  :Diversity Remastered] Watcher as been registered!
+[Debug  :Diversity Remastered] Enemies are setup!
+[Debug  :Diversity Remastered] Setting up the items...
+[Debug  :Diversity Remastered] Registered Ex-37!
+[Debug  :Diversity Remastered] Registered Ex-43!
+[Debug  :Diversity Remastered] Registered Ex-67!
+[Debug  :Diversity Remastered] Registered Ex-507!
+[Debug  :Diversity Remastered] Registered Sub-12!
+[Debug  :Diversity Remastered] Registered Sub-16!
+[Debug  :Diversity Remastered] Registered Sub-30!
+[Debug  :Diversity Remastered] Registered Sub-66!
+[Debug  :Diversity Remastered] Registered Sub-100!
+[Debug  :Diversity Remastered] Registered Sub-507!
+[Debug  :Diversity Remastered] Registered Never Stopping!
+[Debug  :Diversity Remastered] Items are setup!
+[Debug  :Diversity Remastered] Loading unlockables...
+[Debug  :Diversity Remastered] Registered Floppy Reader!
+[Debug  :Diversity Remastered] Unlockables loaded!
+[Debug  :Diversity Remastered] Patching Diversity...
+[Debug  :Diversity Remastered] Diversity is patched!
+[Info   :Diversity Remastered] Diversity started.
+[Info   :   BepInEx] Loading [MoreCompany 1.14.0]
+[Info   :MoreCompany] Loading MoreCompany...
+[Info   :MoreCompany] Loading SETTINGS...
+[Info   :MoreCompany] Checking: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins/MoreCompanyCosmetics
+[Info   :MoreCompany] Creating cosmetics directory
+[Info   :MoreCompany] Loading COSMETICS...
+[Info   :MoreCompany] Loading DEFAULT COSMETICS...
+[Info   :MoreCompany] Loaded cosmetic: builtin.3dglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.bunnyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.denimhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.gunholster from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.hardhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.jesterhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.kittyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.mimemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancypants from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.outoforder from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.plaguemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.propellerhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.eyeballs from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.rudolph from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.santahat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.slimething from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.tophat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.watch from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loading USER COSMETICS...
+[Info   :MoreCompany] Loaded MoreCompany FULLY
+[Info   :   BepInEx] Loading [LethalExpansion(core) 81.0.0]
+[Info   :LethalExpansion(core)] Plugin: LethalExpansion(core) (version: 81.0.0) is loading...
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/IgnoreRequiredBundles"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/UseOriginalLethalExpansion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/LoadDefaultBundles"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Moons & Scrap/ExcludedMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Moons & Scrap/ExcludedScrap"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Main Menu/ShowVersionNumberOnMainMenu"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Debug/DebugLogs"
+[Info   :LethalExpansion(core)] LethalExpansion already loaded: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\9_7_8-LethalExpansion_v81_Fork\LethalExpansion_v81_Fork\LethalExpansion.dll
+[Info   :LethalExpansion(core)] Patched LethalExpansion#Awake
+[Info   :LethalExpansion(core)] Plugins folder found: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins
+[Info   :LethalExpansion(core)] Mod path is: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\9_7_8-LethalExpansionCore_v81_Fork\LethalExpansionCore_v81_Fork
+[Info   :LethalExpansion(core)] Module 'LethalField' v1.3.0.0 was loaded in 2707ms
+[Info   :LethalExpansion(core)] Module 'PlushiesPlus' v2.3.0.0 was loaded in 1501ms
+[Info   :LethalExpansion(core)] Module 'AllTheScrap' v0.0.0.0 was loaded in 8ms
+[Warning:LethalExpansion(core)] Module 'AllTheScrap' does not have a version number, this is unsafe!
+[Info   :LethalExpansion(core)] Water support applied to the HDRenderPipelineAsset.
+[Info   :LethalExpansion(core)] Plugin: LethalExpansion(core) (version: 81.0.0) is loaded.
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Lethal Company Input Utils/General/Locale"
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [Custom Sounds v81 Fork 81.1.0]
+[Info   :CustomSounds] "CustomSounds" folder not found. Creating it now.
+[Info   :CustomSounds] "HideManagerGameObject" value not correctly set. Fixing it now.
+[Info   :CustomSounds] Plugin CustomSounds is loaded!
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [LethalLevelLoader 1.7.13]
+[Info   :LethalLevelLoader] Config Level Set As: User
+[Info   :LethalLevelLoader] LethalBundleManager: Starting!
+[Info   :LethalLevelLoader] LethalBundleManger: Now Loading Bundles!
+[Info   :LethalLevelLoader] No Bundles Found!
+[Info   :LethalLevelLoader] LethalLevelLoader loaded!!
+[Info   :   BepInEx] Loading [LC Sound Tool v81 Fork 81.1.0]
+[Info   :LCSoundTool] Plugin LCSoundTool is loaded!
+[Info   :   BepInEx] Loading [LethalExpansion 81.0.0]
+[Info   :LethalExpansion(core)] Prevented LethalExpansion from initializing
+[Info   :   BepInEx] Loading [loaforcsSoundAPI 2.0.13]
+[Info   :me.loaforc.soundapi] Setting up config
+[Debug  :me.loaforc.soundapi] no DebugLogSource for AudioSourceAdditionalData.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for SoundReplacementLoader.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for SoundReplacementHandler.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for MatchStrings.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for ConditionsInfo.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for UpdateEveryFrame.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for AudioClipSpoofing.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for NativeBackend.
+[Info   :me.loaforc.soundapi] Running patches
+[Info   :me.loaforc.soundapi] Native backend is supported on 2022.3.62f2!
+[Info   :me.loaforc.soundapi] Registering data
+[Info   :me.loaforc.soundapi] Starting AudioManager.
+[Info   :me.loaforc.soundapi] me.loaforc.soundapi by loaforc has loaded :3
+[Info   :   BepInEx] Loading [loaforcsSoundAPI.LethalCompany v81 Fork 81.1.0]
+[Info   :me.loaforc.soundapi.lethalcompany] LethalLevelLoader found, registering conditions on SoundAPI side.
+[Info   :me.loaforc.soundapi.lethalcompany] Done.
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Collider Fix 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Collider Fix/General/Enabled"
+[Info   :Collider Fix] Collider Fix 0.1.1 loaded
+[Info   :   BepInEx] Loading [Company R&D 0.5.4]
+[Info   :Company R&D] Item settings: 64 on/off, 111 upgrade paths; off here: nothing
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepGear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepScrap"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepUpgrades"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepCosmetics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/ResearchInProgress"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/HeadlampKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowEffects"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/EffectsKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowUsesLeft"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Upgrades/BuyStockVersion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Multiplayer/AnyoneCanUse"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/CostCurveBase"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/PriceMultiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/GlobalPriceMultiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/Spoilers"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/TestLog"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/Commands"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Modded scrap/ExtraTags"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Robot repair/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken robot"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken teleporter core"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Cracked jetpack thruster"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hoarding bug specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Spore lizard specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hygrodere specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Snare flea specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Bracken specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Coil-head specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Jester specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Earth Leviathan tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Forest Keeper tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Old Bird tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Eyeless dog tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed turret"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed landmine"
+[Info   :Company R&D] Robot paint shop ready: 164 colours
+[Info   :Company R&D] Asset bundle loaded: station=True, 164 robot colours
+[Info   :Company R&D] Broken robot scrap registered
+[Info   :Company R&D] Company R&D 0.5.4 loaded
+[Info   :   BepInEx] Loading [Suit Tailor 0.2.1]
+[Info   :Suit Tailor] [ST] regions loaded: 491991 painted texels, body height 15.52
+[Info   :Suit Tailor] [ST] loaded 1 saved designs, 164 presets; wearing 'Night Sky Foxglov2'
+[Info   :Suit Tailor] [ST] texture 'heart' 128x128
+[Info   :Suit Tailor] [ST] texture 'star' 128x128
+[Info   :Suit Tailor] Suit Tailor 0.2.1 loaded
+[Info   :   BepInEx] Loading [Crew Expendable 0.1.2]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MaxBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/SmallInterior"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/LargeInterior"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/SizeCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/Spread"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/RiskBonus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/Spacing"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinFromMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinFromFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightNearMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightFarFromMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightNearFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightFarFromFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinValue"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MaxValue"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/LockedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/BannedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/SuitTailorChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/SavedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/CosmeticsChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/MaxCosmetics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/CausesOfDeath"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/PlainChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/MatchMonsters"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/OtherDeaths"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/DeathsByMonster"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/FliesChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/HeavyFliesChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfOne"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfTwo"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfThree"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfFour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/DistanceBonus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/TicketScale"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MaxCopies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MaxCharge"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/FarChargeShare"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ListMode"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/List"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ExtraItems"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/CompanyRnDGear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/Prices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MissingPrices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/MaxRaised"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Chance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Distance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Delay"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseInShip"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaisedCanRaise"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseDamagedBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/RaiseBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/LooksFrom"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/Voices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/UseMiragesLimit"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/LettersCanPickMimics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/Bodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/Gear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/LettersByTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/FamilyLettersForTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/MimicsRaiseTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/Chance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/SaveToTerminal"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/WarningChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/NotDangerous"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/MaxLetters"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/LetterSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/Canon"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FillInTheGaps"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FanTheories"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FoundLetterChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FamilyLetterChance"
+[Info   :Crew Expendable] Crew Expendable 0.1.2 loaded
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [Firing & Team Wipe Patcher 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenEveryoneDies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenFired"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenFiredSeparately"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/Access"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/RequirePin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/Pin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/OnlyAtStartOfRun"
+[Info   :Firing & Team Wipe Patcher] Firing & Team Wipe Patcher 0.1.1 loaded
+[Info   :   BepInEx] Loading [Kill Enemies Harmonizer 0.1.0]
+[Info   :Kill Enemies Harmonizer] None of the mods it supports are installed, so it does nothing.
+[Info   :   BepInEx] Loading [Pegasus in a Jar 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/Price"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/NewJarsHaveAPegasus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/PutAwayWhenLeaving"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/Speed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/WeightEffect"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToFullSpeed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToStopOnGround"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToStopInAir"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/TurnOnGround"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/TurnInAir"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/ClimbSpeed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/FlyingSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/RestSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/MaxHeight"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/SaddlebagPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/BagKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/UnloadKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/RidingHunger"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/IdleHunger"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/GrazingPerTrip"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/HayPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CarrotPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CarrotFood"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/HealingPerMinute"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/LightningDamage"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CrewCanHurtIt"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ChanceOnSafestMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ChanceOnRiskiestMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/MoonChances"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/TameChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/TameChanceAfterEachThrow"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ThrowHeightAtLeast"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ThrowHeightAtMost"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Sounds/Volume"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/Distance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/ReturnAfterAtLeast"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/ReturnAfterAtMost"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/WaitAtJar"
+[Debug  :Enemy Sound Fixes] Transpiler (Players): Melee weapons don't stack hit sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Stormy weather): No "Hey" when ship is struck
+[Info   :Pegasus in a Jar] Pegasus in a Jar 0.1.1 loaded
+[Info   :me.loaforc.soundapi] Starting Sound-pack loading pipeline
+[Warning:soundpack.LethalResonance] 1 warning(s) while loading '%USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\LethalResonance-LETHALRESONANCE\LethalResonance\sound_pack.json': 
+[Warning:soundpack.LethalResonance] WARN: 'version' should not be empty, defaulting to '1.0.0' (needed by MetadataSpoofing config)
+[Debug  :me.loaforc.soundapi] handling config
+[Info   :me.loaforc.soundapi] (Step 1) Loading Sound-pack definitions took 44ms
+[Info   :me.loaforc.soundapi] (Step 2) Loading Sound-pack mappings ('0') took 0ms
+[Error  :soundpack.LethalResonance] 2 fail(s) while loading 'plugins\LethalResonance-LETHALRESONANCE\LethalResonance\replacers\meltdown.json': 
+[Error  :soundpack.LethalResonance] FAIL: Mapping: '#FacilityMeltdown:warning_voice' has not been found. If it's part of a soft dependency, make sure to use a 'mod_installed' condition with 'constant' enabled.
+[Error  :soundpack.LethalResonance] FAIL: Mapping: '#FacilityMeltdown:music' has not been found. If it's part of a soft dependency, make sure to use a 'mod_installed' condition with 'constant' enabled.
+[Info   :me.loaforc.soundapi] (Step 3) Skipped 0 collection(s), 0 replacement(s), 0 sound(s)
+[Info   :me.loaforc.soundapi] (Step 3) Loading sound replacement collections took 443ms
+[Info   :me.loaforc.soundapi] (Step 4) Started loading 961 audio file(s)
+[Info   :me.loaforc.soundapi] Waiting for splash screens to complete to continue...
+[Message:   BepInEx] Chainloader startup complete
+[Info   :LethalLevelLoader] Patching TimeOfDay speed multipliers!
+[Info   :LethalLevelLoader] LethalLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav with length of 21.803!
+[Info   :CustomSounds] Sound replaced: Angered (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav with length of 0.096!
+[Info   :CustomSounds] Sound replaced: CrackNeck (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav with length of 0.096!
+[Info   :CustomSounds] Sound replaced: Found1 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav with length of 2.81!
+[Info   :CustomSounds] Sound replaced: Chitter1 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav with length of 2.793!
+[Info   :CustomSounds] Sound replaced: Chitter2 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav with length of 6.732!
+[Info   :CustomSounds] Sound replaced: Chitter3 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods-Client\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav with length of 1.128!
+[Info   :CustomSounds] Sound replaced: Fly (File Extension = wav)
+[Debug  :me.loaforc.soundapi] manager disabled
+[Debug  :me.loaforc.soundapi] manager destroyed
+[Info   :LethalExpansion(core)] Loading scene 'InitSceneLaunchOptions'
+[Info   :me.loaforc.soundapi] Starting AudioManager.
+[Info   :me.loaforc.soundapi] Splash screens done! Continuing pipeline
+[Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[Info   :me.loaforc.soundapi] (Step 5) Queued half of the needed operations!
+[Info   :me.loaforc.soundapi] (Step 5) All file reads are done, waiting for the audio clips conversions.
+[Info   :me.loaforc.soundapi] (Step 6) Took 1384ms to finish loading audio clips from files
+[Debug  :me.loaforc.soundapi] Active Threads that are left over: 0
+[Info   :me.loaforc.soundapi] Entire load process took an effective 1877ms
+[Info   : Unity Log] Saving changed settings
+[Info   :LethalExpansion(core)] Unloading scene: InitSceneLaunchOptions
+[Info   :LethalExpansion(core)] Loading scene 'InitSceneLANMode'
+[Info   :LethalExpansion(core)] Registered prefab 'itemshipanimcontainer' from 'LethalExpansion'
+[Warning:LethalExpansion(core)] Removed illegal component 'SI_ItemDropship' from prefab 'ItemShip (UnityEngine.Transform)'
+[Warning:LethalExpansion(core)] Removed illegal component 'NavMeshObstacle' from prefab 'ItemShip (UnityEngine.Transform)'
+[Warning:LethalExpansion(core)] Removed illegal component 'NavMeshModifier' from prefab 'ItemShip (UnityEngine.Transform)'
+[Info   :LethalExpansion(core)] Registered prefab 'itemshipanimcontainer' from 'LethalField'
+[Info   :LethalExpansion(core)] Registered moon 'simpsons_springfield' from 'LethalField'
+[Info   :LethalExpansion(core)] Registered scrap 'Bear Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Blacksheep Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Lamb Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Monkey Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Penguin Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Piggie Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Bunny Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Gold Penguin' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Rabbit-o-Matic' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Blackbear Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Molten Piggie' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Rupert Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Sheepie Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Cow Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'REDACTED Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Mine Sheep' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Kingsley' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Franken Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'J. Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Anti-piglet Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Yellow Bear' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Gold Ingots' from 'AllTheScrap'
+[Info   :LethalExpansion(core)] Registered scrap 'OJs Glove' from 'AllTheScrap'
+[Info   :LethalExpansion(core)] Registered scrap 'Smart Phone' from 'AllTheScrap'
+[Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
+[Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
+[Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
+[Info   :LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+[Info   :LethalLevelLoader] Registering Bundle Content!
+[Info   :LethalLevelLoader] Skipped Registering 0 NetworkObjects As They Were Already Registered.
+[Info   : Unity Log] Facepunch transport is disabled.
+[Debug  :Diversity Remastered] Watcher Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Walker Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-37 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-43 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-67 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-12 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-16 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-30 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-66 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-100 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Never Stopping Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Floppy Reader Has been registered as a network prefab!
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :CustomSounds] Adding the restart note to the Host button...
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+[Info   :LethalExpansion(core)] Unloading scene: InitSceneLANMode
+[Info   :MoreCompany] LANMenu startLAN Patched
+[Info   :Suit Tailor] [ST] template 'DefaultPlayerSuit' texture 'ScavengerPlayerModel' 2048x2048; reference brightness 0.46 0.46 0.05 0.24 0.13 0.27 0.40 0.02 0.02
+[Info   :Suit Tailor] [ST] Suits tab added to MoreCompany's cosmetics screen
+[Info   :LethalExpansion(core)] Loading scene 'MainMenu'
+[Info   : Unity Log] Returning week num: 155
+[Info   : Unity Log] week num: 155
+[Info   :Suit Tailor] [ST] suit keywords: _DISABLE_SSR_TRANSPARENT _DOUBLESIDED_ON _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE; glowing suits use: _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :ainavt.lc.lethalconfig] 25 mods loaded: .LCMaxSoundsFix;ainavt.lc.lethalconfig;butterystancakes.lethalcompany.enemysoundfixes;Chaos.GraphicsAPI;Chaos.LCCutscene;Chaos.Diversity;me.swipez.melonloader.morecompany;com.github.lethalmods.lethalexpansioncore;com.rune580.LethalCompanyInputUtils;CustomSounds;evaisa.lethallib;imabatby.lethallevelloader;LCSoundTool;LethalExpansion;me.loaforc.soundapi;me.loaforc.soundapi.lethalcompany;modpackbuilder.smoketest;nine78.colliderfix;nine78.companyrnd;nine78.suittailor;nine78.crewexpendable;WhiteSpike.InteractiveTerminalAPI;nine78.firingteamwipepatcher;nine78.killenemiesharmonizer;nine78.pegasusinajar
+[Debug  :ainavt.lc.lethalconfig] .LCMaxSoundsFix : LCMaxSoundsFix : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] ainavt.lc.lethalconfig : LethalConfig : 1.4.6
+[Debug  :ainavt.lc.lethalconfig] butterystancakes.lethalcompany.enemysoundfixes : Enemy Sound Fixes : 1.5.10
+[Debug  :ainavt.lc.lethalconfig] Chaos.GraphicsAPI : GraphicsAPI : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] Chaos.LCCutscene : LCCutscene : 2.0.1
+[Debug  :ainavt.lc.lethalconfig] Chaos.Diversity : Diversity Remastered : 3.1.0
+[Debug  :ainavt.lc.lethalconfig] me.swipez.melonloader.morecompany : MoreCompany : 1.14.0
+[Debug  :ainavt.lc.lethalconfig] com.github.lethalmods.lethalexpansioncore : LethalExpansion(core) : 81.0.0
+[Debug  :ainavt.lc.lethalconfig] com.rune580.LethalCompanyInputUtils : Lethal Company Input Utils : 0.7.14
+[Debug  :ainavt.lc.lethalconfig] CustomSounds : Custom Sounds v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] evaisa.lethallib : LethalLib : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] imabatby.lethallevelloader : LethalLevelLoader : 1.7.13
+[Debug  :ainavt.lc.lethalconfig] LCSoundTool : LC Sound Tool v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] LethalExpansion : LethalExpansion : 81.0.0
+[Debug  :ainavt.lc.lethalconfig] me.loaforc.soundapi : loaforcsSoundAPI : 2.0.13
+[Debug  :ainavt.lc.lethalconfig] me.loaforc.soundapi.lethalcompany : loaforcsSoundAPI.LethalCompany v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] modpackbuilder.smoketest : Modpack Builder smoke test : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] nine78.colliderfix : Collider Fix : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] nine78.companyrnd : Company R&D : 0.5.4
+[Debug  :ainavt.lc.lethalconfig] nine78.suittailor : Suit Tailor : 0.2.1
+[Debug  :ainavt.lc.lethalconfig] nine78.crewexpendable : Crew Expendable : 0.1.2
+[Debug  :ainavt.lc.lethalconfig] WhiteSpike.InteractiveTerminalAPI : Interactive Terminal API : 1.3.3
+[Debug  :ainavt.lc.lethalconfig] nine78.firingteamwipepatcher : Firing & Team Wipe Patcher : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] nine78.killenemiesharmonizer : Kill Enemies Harmonizer : 0.1.0
+[Debug  :ainavt.lc.lethalconfig] nine78.pegasusinajar : Pegasus in a Jar : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] Generated 7 mod entries.
+[Debug  :ainavt.lc.lethalconfig] Generated 527 configs, of which 70 were missing and registered.
+[Debug  :CustomSounds] Adding the restart note to the Host button...
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 1; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 2; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 3; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 4; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 5; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 6; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 7; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 8; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 9; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: False; ishost: False; isConnectedClient: False
+[Info   : Unity Log] Local client connection denied; clientId: 10; reason: 
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Failed loading; displaying notification
+[Info   : Unity Log] result: Error
+[Info   : Unity Log] Displaying menu notification: An error occured!
+[Info   :MoreCompany] Unregistered Named Message Handlers
+[Info   : Unity Log] Clicked allow remote connections
+[Info   : Unity Log] Game version: 10031
+[Info   : Unity Log] Started a client
+[Info   : Unity Log] Displaying menu message
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.
+[Warning: Unity Log] Socket error encountered; attempting recovery by creating a new one.

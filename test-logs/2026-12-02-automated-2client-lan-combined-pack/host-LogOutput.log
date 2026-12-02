@@ -1,0 +1,2141 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [LethalLevelLoader.Patcher 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [DiversityV81Patch 81.1.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [LazyMoons 0.1.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 7 patcher plugins loaded
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :Diversity v81 Patch] Fixed Diversity 3.0.0.8964 for v81 (15 changes); cached as 721BCD763F0C0521.
+[Info   :Diversity v81 Patch] Pointed FixPluginTypesSerialization at the fixed Diversity, so only one copy loads.
+[Info   :Diversity v81 Patch] Ready: Diversity will load as its v81-fixed copy.
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Info   : LazyMoons] Added 0 new or updated moon files to LLL's list without loading them (0 left to LLL, 13 ms).
+[Info   :     Trace] [LethalLevelLoader.Patcher] Initializing...
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :     Trace] [LethalLevelLoader.Patcher] Patching...
+[Info   :     Trace] [LethalLevelLoader.Patcher] Done!
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Info   :     Trace] [LethalLevelLoader.Patcher] Found Method 'HarmonyLib.Internal.Patching.ILManipulator+<>c__DisplayClass14_0/<ReadBody>g__ReadInstruction|0'!
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 25 plugins to load
+[Info   :   BepInEx] Loading [LCMaxSoundsFix 1.2.0]
+[Info   :LCMaxSoundsFix] Plugin LCMaxSoundsFix is loaded!
+[Debug  :LCMaxSoundsFix] Binding audio config...
+[Debug  :LCMaxSoundsFix] Applying audio settings...
+[Info   :LCMaxSoundsFix] Audio settings (numRealVoices=128; numVirtualVoices=1024) are applied.
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/SectionsDefaultClosed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/HideSearchBars"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Step Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Bool Checkbox"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Enum Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Multiline Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Hex Color Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig.ConfigItems.GenericButtonConfigItem"
+[Debug  :ainavt.lc.lethalconfig] Finished loading assets.
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [Enemy Sound Fixes 1.5.10]
+[Debug  :Enemy Sound Fixes] Transpiler (Baboon hawk): Don't play hit sound when attacking dead enemy (A)
+[Debug  :Enemy Sound Fixes] Transpiler (Baboon hawk): Don't play hit sound when attacking dead enemy (B)
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Cruiser): Reset engine rev sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Eyeless dog): Fix overlapping breathing
+[Debug  :Enemy Sound Fixes] Transpiler (Forest Keeper): Don't interrupt voice
+[Debug  :Enemy Sound Fixes] Transpiler (Forest Keeper): Don't interrupt voice
+[Debug  :Enemy Sound Fixes] Transpiler: Don't play hit sound when attacking dead enemy
+[Debug  :Enemy Sound Fixes] Transpiler: Don't play hit sound when attacking dead enemy
+[Debug  :Enemy Sound Fixes] Transpiler (Stormy weather): No "Hey" when ship is struck
+[Debug  :Enemy Sound Fixes] Transpiler (Kidnapper fox): Don't cry when dead
+[Debug  :Enemy Sound Fixes] Transpiler (Players): Melee weapons don't stack hit sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Snare flea): Don't shriek when dead (A)
+[Debug  :Enemy Sound Fixes] Transpiler (Snare flea): Don't shriek when dead (B)
+[Info   :Enemy Sound Fixes] Enemy Sound Fixes v1.5.10 loaded
+[Info   :   BepInEx] Loading [GraphicsAPI 1.0.0]
+[Info   :GraphicsAPI] Loaded asset bundle!
+[Info   :GraphicsAPI] GraphicsAPI started.
+[Info   :   BepInEx] Loading [LCCutscene 2.0.1]
+[Info   :LCCutscene] Loaded asset bundle!
+[Info   :LCCutscene] LCCutscene started.
+[Info   :   BepInEx] Loading [Diversity Remastered 3.1.0]
+[Debug  :Diversity Remastered] Running build: 3.1.0-B.8964
+[Info   :Diversity v81 Patch] Pointed Diversity at its DiversityDungeonGen.dll (plugins\IntegrityChaos-Diversity\DiversityDungeonGen.dll).
+[Debug  :Diversity Remastered] Loading internal assets...
+[Debug  :Diversity Remastered] Internal assets loaded!
+[Debug  :Diversity Remastered] Setting up the enemies...
+[Debug  :Diversity Remastered] Watcher as been registered!
+[Debug  :Diversity Remastered] Enemies are setup!
+[Debug  :Diversity Remastered] Setting up the items...
+[Debug  :Diversity Remastered] Registered Ex-37!
+[Debug  :Diversity Remastered] Registered Ex-43!
+[Debug  :Diversity Remastered] Registered Ex-67!
+[Debug  :Diversity Remastered] Registered Ex-507!
+[Debug  :Diversity Remastered] Registered Sub-12!
+[Debug  :Diversity Remastered] Registered Sub-16!
+[Debug  :Diversity Remastered] Registered Sub-30!
+[Debug  :Diversity Remastered] Registered Sub-66!
+[Debug  :Diversity Remastered] Registered Sub-100!
+[Debug  :Diversity Remastered] Registered Sub-507!
+[Debug  :Diversity Remastered] Registered Never Stopping!
+[Debug  :Diversity Remastered] Items are setup!
+[Debug  :Diversity Remastered] Loading unlockables...
+[Debug  :Diversity Remastered] Registered Floppy Reader!
+[Debug  :Diversity Remastered] Unlockables loaded!
+[Debug  :Diversity Remastered] Patching Diversity...
+[Debug  :Diversity Remastered] Diversity is patched!
+[Info   :Diversity Remastered] Diversity started.
+[Info   :   BepInEx] Loading [MoreCompany 1.14.0]
+[Info   :MoreCompany] Loading MoreCompany...
+[Info   :MoreCompany] Loading SETTINGS...
+[Info   :MoreCompany] Checking: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins/MoreCompanyCosmetics
+[Info   :MoreCompany] Creating cosmetics directory
+[Info   :MoreCompany] Loading COSMETICS...
+[Info   :MoreCompany] Loading DEFAULT COSMETICS...
+[Info   :MoreCompany] Loaded cosmetic: builtin.3dglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.bunnyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.denimhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.gunholster from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.hardhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.jesterhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.kittyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.mimemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancypants from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.outoforder from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.plaguemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.propellerhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.eyeballs from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.rudolph from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.santahat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.slimething from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.tophat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.watch from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loading USER COSMETICS...
+[Info   :MoreCompany] Loaded MoreCompany FULLY
+[Info   :   BepInEx] Loading [LethalExpansion(core) 81.0.0]
+[Info   :LethalExpansion(core)] Plugin: LethalExpansion(core) (version: 81.0.0) is loading...
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/IgnoreRequiredBundles"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/UseOriginalLethalExpansion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Core/LoadDefaultBundles"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Moons & Scrap/ExcludedMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Moons & Scrap/ExcludedScrap"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Main Menu/ShowVersionNumberOnMainMenu"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalExpansion(core)/Debug/DebugLogs"
+[Info   :LethalExpansion(core)] LethalExpansion already loaded: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\9_7_8-LethalExpansion_v81_Fork\LethalExpansion_v81_Fork\LethalExpansion.dll
+[Info   :LethalExpansion(core)] Patched LethalExpansion#Awake
+[Info   :LethalExpansion(core)] Plugins folder found: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins
+[Info   :LethalExpansion(core)] Mod path is: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\9_7_8-LethalExpansionCore_v81_Fork\LethalExpansionCore_v81_Fork
+[Info   :LethalExpansion(core)] Module 'LethalField' v1.3.0.0 was loaded in 2392ms
+[Info   :LethalExpansion(core)] Module 'PlushiesPlus' v2.3.0.0 was loaded in 1507ms
+[Info   :LethalExpansion(core)] Module 'AllTheScrap' v0.0.0.0 was loaded in 8ms
+[Warning:LethalExpansion(core)] Module 'AllTheScrap' does not have a version number, this is unsafe!
+[Info   :LethalExpansion(core)] Water support applied to the HDRenderPipelineAsset.
+[Info   :LethalExpansion(core)] Plugin: LethalExpansion(core) (version: 81.0.0) is loaded.
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Lethal Company Input Utils/General/Locale"
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [Custom Sounds v81 Fork 81.1.0]
+[Info   :CustomSounds] "CustomSounds" folder not found. Creating it now.
+[Info   :CustomSounds] "HideManagerGameObject" value not correctly set. Fixing it now.
+[Info   :CustomSounds] Plugin CustomSounds is loaded!
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [LethalLevelLoader 1.7.13]
+[Info   :LethalLevelLoader] Config Level Set As: User
+[Info   :LethalLevelLoader] LethalBundleManager: Starting!
+[Info   :LethalLevelLoader] LethalBundleManger: Now Loading Bundles!
+[Info   :LethalLevelLoader] No Bundles Found!
+[Info   :LethalLevelLoader] LethalLevelLoader loaded!!
+[Info   :   BepInEx] Loading [LC Sound Tool v81 Fork 81.1.0]
+[Info   :LCSoundTool] Plugin LCSoundTool is loaded!
+[Info   :   BepInEx] Loading [LethalExpansion 81.0.0]
+[Info   :LethalExpansion(core)] Prevented LethalExpansion from initializing
+[Info   :   BepInEx] Loading [loaforcsSoundAPI 2.0.13]
+[Info   :me.loaforc.soundapi] Setting up config
+[Debug  :me.loaforc.soundapi] no DebugLogSource for AudioSourceAdditionalData.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for SoundReplacementLoader.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for SoundReplacementHandler.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for MatchStrings.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for ConditionsInfo.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for UpdateEveryFrame.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for AudioClipSpoofing.
+[Debug  :me.loaforc.soundapi] no DebugLogSource for NativeBackend.
+[Info   :me.loaforc.soundapi] Running patches
+[Info   :me.loaforc.soundapi] Native backend is supported on 2022.3.62f2!
+[Info   :me.loaforc.soundapi] Registering data
+[Info   :me.loaforc.soundapi] Starting AudioManager.
+[Info   :me.loaforc.soundapi] me.loaforc.soundapi by loaforc has loaded :3
+[Info   :   BepInEx] Loading [loaforcsSoundAPI.LethalCompany v81 Fork 81.1.0]
+[Info   :me.loaforc.soundapi.lethalcompany] LethalLevelLoader found, registering conditions on SoundAPI side.
+[Info   :me.loaforc.soundapi.lethalcompany] Done.
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Collider Fix 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Collider Fix/General/Enabled"
+[Info   :Collider Fix] Collider Fix 0.1.1 loaded
+[Info   :   BepInEx] Loading [Company R&D 0.5.4]
+[Info   :Company R&D] Item settings: 64 on/off, 111 upgrade paths; off here: nothing
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepGear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepScrap"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepUpgrades"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepCosmetics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/ResearchInProgress"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/HeadlampKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowEffects"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/EffectsKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowUsesLeft"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Upgrades/BuyStockVersion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Multiplayer/AnyoneCanUse"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/CostCurveBase"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/PriceMultiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/GlobalPriceMultiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/Spoilers"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/TestLog"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/Commands"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Modded scrap/ExtraTags"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Robot repair/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/Scope"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken robot"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken teleporter core"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Cracked jetpack thruster"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hoarding bug specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Spore lizard specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hygrodere specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Snare flea specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Bracken specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Coil-head specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Jester specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Earth Leviathan tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Forest Keeper tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Old Bird tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Eyeless dog tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed turret"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed landmine"
+[Info   :Company R&D] Robot paint shop ready: 164 colours
+[Info   :Company R&D] Asset bundle loaded: station=True, 164 robot colours
+[Info   :Company R&D] Broken robot scrap registered
+[Info   :Company R&D] Company R&D 0.5.4 loaded
+[Info   :   BepInEx] Loading [Suit Tailor 0.2.1]
+[Info   :Suit Tailor] [ST] regions loaded: 491991 painted texels, body height 15.52
+[Info   :Suit Tailor] [ST] loaded 1 saved designs, 164 presets; wearing 'Night Sky Foxglov2'
+[Info   :Suit Tailor] [ST] texture 'heart' 128x128
+[Info   :Suit Tailor] [ST] texture 'star' 128x128
+[Info   :Suit Tailor] Suit Tailor 0.2.1 loaded
+[Info   :   BepInEx] Loading [Crew Expendable 0.1.2]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MaxBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/SmallInterior"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/LargeInterior"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/SizeCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/Spread"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/RiskBonus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/Spacing"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinFromMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinFromFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightNearMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightFarFromMainEntrance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightNearFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/WeightFarFromFireExits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MinValue"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Bodies/MaxValue"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/LockedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/BannedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/SuitTailorChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/SavedSuits"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/CosmeticsChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/MaxCosmetics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/CausesOfDeath"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/PlainChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/MatchMonsters"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/OtherDeaths"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/DeathsByMonster"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/FliesChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Looks/HeavyFliesChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfOne"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfTwo"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfThree"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ChanceOfFour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/DistanceBonus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/TicketScale"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MaxCopies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MaxCharge"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/FarChargeShare"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ListMode"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/List"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/ExtraItems"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/CompanyRnDGear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/Prices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Gear/MissingPrices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/MaxRaised"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Chance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Distance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/Delay"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseInShip"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaisedCanRaise"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mimics/RaiseDamagedBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/RaiseBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/LooksFrom"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/Voices"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/UseMiragesLimit"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Mirage/LettersCanPickMimics"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/Bodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/Gear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/LettersByTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/FamilyLettersForTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Remnants/MimicsRaiseTheirBodies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/Chance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/SaveToTerminal"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/WarningChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Found letters/NotDangerous"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/MaxLetters"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Family letters/LetterSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/Canon"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FillInTheGaps"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FanTheories"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FoundLetterChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Lore/FamilyLetterChance"
+[Info   :Crew Expendable] Crew Expendable 0.1.2 loaded
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [Firing & Team Wipe Patcher 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenEveryoneDies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenFired"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/In charge/WhenFiredSeparately"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/Access"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/RequirePin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/Pin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Firing & Team Wipe Patcher/Terminal/OnlyAtStartOfRun"
+[Info   :Firing & Team Wipe Patcher] Firing & Team Wipe Patcher 0.1.1 loaded
+[Info   :   BepInEx] Loading [Kill Enemies Harmonizer 0.1.0]
+[Info   :Kill Enemies Harmonizer] None of the mods it supports are installed, so it does nothing.
+[Info   :   BepInEx] Loading [Pegasus in a Jar 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/Price"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/NewJarsHaveAPegasus"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Jar/PutAwayWhenLeaving"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/Speed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/WeightEffect"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToFullSpeed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToStopOnGround"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/SecondsToStopInAir"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/TurnOnGround"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/TurnInAir"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/ClimbSpeed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/FlyingSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/RestSeconds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Riding/MaxHeight"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/SaddlebagPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/BagKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Saddlebags/UnloadKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/RidingHunger"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/IdleHunger"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/GrazingPerTrip"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/HayPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CarrotPrice"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CarrotFood"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/HealingPerMinute"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/LightningDamage"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Food and health/CrewCanHurtIt"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ChanceOnSafestMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ChanceOnRiskiestMoons"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/MoonChances"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/TameChance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/TameChanceAfterEachThrow"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ThrowHeightAtLeast"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wild pegasi/ThrowHeightAtMost"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Sounds/Volume"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/Distance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/ReturnAfterAtLeast"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/ReturnAfterAtMost"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Pegasus in a Jar/Wandering/WaitAtJar"
+[Debug  :Enemy Sound Fixes] Transpiler (Players): Melee weapons don't stack hit sounds
+[Debug  :Enemy Sound Fixes] Transpiler (Stormy weather): No "Hey" when ship is struck
+[Info   :Pegasus in a Jar] Pegasus in a Jar 0.1.1 loaded
+[Info   :me.loaforc.soundapi] Starting Sound-pack loading pipeline
+[Warning:soundpack.LethalResonance] 1 warning(s) while loading '%USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\LethalResonance-LETHALRESONANCE\LethalResonance\sound_pack.json': 
+[Warning:soundpack.LethalResonance] WARN: 'version' should not be empty, defaulting to '1.0.0' (needed by MetadataSpoofing config)
+[Debug  :me.loaforc.soundapi] handling config
+[Info   :me.loaforc.soundapi] (Step 1) Loading Sound-pack definitions took 45ms
+[Info   :me.loaforc.soundapi] (Step 2) Loading Sound-pack mappings ('0') took 0ms
+[Error  :soundpack.LethalResonance] 2 fail(s) while loading 'plugins\LethalResonance-LETHALRESONANCE\LethalResonance\replacers\meltdown.json': 
+[Error  :soundpack.LethalResonance] FAIL: Mapping: '#FacilityMeltdown:warning_voice' has not been found. If it's part of a soft dependency, make sure to use a 'mod_installed' condition with 'constant' enabled.
+[Error  :soundpack.LethalResonance] FAIL: Mapping: '#FacilityMeltdown:music' has not been found. If it's part of a soft dependency, make sure to use a 'mod_installed' condition with 'constant' enabled.
+[Info   :me.loaforc.soundapi] (Step 3) Skipped 0 collection(s), 0 replacement(s), 0 sound(s)
+[Info   :me.loaforc.soundapi] (Step 3) Loading sound replacement collections took 388ms
+[Info   :me.loaforc.soundapi] (Step 4) Started loading 961 audio file(s)
+[Info   :me.loaforc.soundapi] Waiting for splash screens to complete to continue...
+[Message:   BepInEx] Chainloader startup complete
+[Info   :LethalLevelLoader] Patching TimeOfDay speed multipliers!
+[Info   :LethalLevelLoader] LethalLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Angered.wav with length of 21.803!
+[Info   :CustomSounds] Sound replaced: Angered (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\CrackNeck.wav with length of 0.096!
+[Info   :CustomSounds] Sound replaced: CrackNeck (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\Crazybloglog-Horrifying_Bracken\CustomSounds\Horrifying_Bracken\Found1.wav with length of 0.096!
+[Info   :CustomSounds] Sound replaced: Found1 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter1.wav with length of 2.81!
+[Info   :CustomSounds] Sound replaced: Chitter1 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter2.wav with length of 2.793!
+[Info   :CustomSounds] Sound replaced: Chitter2 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Chitter3.wav with length of 6.732!
+[Info   :CustomSounds] Sound replaced: Chitter3 (File Extension = wav)
+[Debug  :LCSoundTool] Loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav from path: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav
+[Debug  :LCSoundTool] Finished loading AudioClip %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-AllOurMods\BepInEx\plugins\HoffmanTV-angry_british_bug\CustomSounds\BugSound\Fly.wav with length of 1.128!
+[Info   :CustomSounds] Sound replaced: Fly (File Extension = wav)
+[Debug  :me.loaforc.soundapi] manager disabled
+[Debug  :me.loaforc.soundapi] manager destroyed
+[Info   :LethalExpansion(core)] Loading scene 'InitSceneLaunchOptions'
+[Info   :me.loaforc.soundapi] Starting AudioManager.
+[Info   :me.loaforc.soundapi] Splash screens done! Continuing pipeline
+[Warning:me.loaforc.soundapi] The game will freeze for a moment!
+[Info   :me.loaforc.soundapi] (Step 5) Queued half of the needed operations!
+[Info   :me.loaforc.soundapi] (Step 5) All file reads are done, waiting for the audio clips conversions.
+[Info   :me.loaforc.soundapi] (Step 6) Took 1096ms to finish loading audio clips from files
+[Debug  :me.loaforc.soundapi] Active Threads that are left over: 0
+[Info   :me.loaforc.soundapi] Entire load process took an effective 1535ms
+[Info   : Unity Log] Saving changed settings
+[Info   :LethalExpansion(core)] Unloading scene: InitSceneLaunchOptions
+[Info   :LethalExpansion(core)] Loading scene 'InitSceneLANMode'
+[Info   :LethalExpansion(core)] Registered prefab 'itemshipanimcontainer' from 'LethalExpansion'
+[Warning:LethalExpansion(core)] Removed illegal component 'SI_ItemDropship' from prefab 'ItemShip (UnityEngine.Transform)'
+[Warning:LethalExpansion(core)] Removed illegal component 'NavMeshObstacle' from prefab 'ItemShip (UnityEngine.Transform)'
+[Warning:LethalExpansion(core)] Removed illegal component 'NavMeshModifier' from prefab 'ItemShip (UnityEngine.Transform)'
+[Info   :LethalExpansion(core)] Registered prefab 'itemshipanimcontainer' from 'LethalField'
+[Info   :LethalExpansion(core)] Registered moon 'simpsons_springfield' from 'LethalField'
+[Info   :LethalExpansion(core)] Registered scrap 'Bear Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Blacksheep Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Lamb Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Monkey Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Penguin Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Piggie Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Bunny Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Gold Penguin' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Rabbit-o-Matic' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Blackbear Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Molten Piggie' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Rupert Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Sheepie Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Cow Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'REDACTED Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Mine Sheep' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Kingsley' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Franken Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'J. Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Anti-piglet Plush' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Yellow Bear' from 'PlushiesPlus'
+[Info   :LethalExpansion(core)] Registered scrap 'Gold Ingots' from 'AllTheScrap'
+[Info   :LethalExpansion(core)] Registered scrap 'OJs Glove' from 'AllTheScrap'
+[Info   :LethalExpansion(core)] Registered scrap 'Smart Phone' from 'AllTheScrap'
+[Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
+[Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
+[Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
+[Info   :LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+[Info   :LethalLevelLoader] Registering Bundle Content!
+[Info   :LethalLevelLoader] Skipped Registering 0 NetworkObjects As They Were Already Registered.
+[Info   : Unity Log] Facepunch transport is disabled.
+[Debug  :Diversity Remastered] Watcher Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Walker Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-37 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-43 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-67 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Ex-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-12 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-16 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-30 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-66 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-100 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Sub-507 Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Never Stopping Has been registered as a network prefab!
+[Debug  :Diversity Remastered] Floppy Reader Has been registered as a network prefab!
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :CustomSounds] Adding the restart note to the Host button...
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+[Info   :LethalExpansion(core)] Unloading scene: InitSceneLANMode
+[Info   :MoreCompany] LANMenu startLAN Patched
+[Info   :Suit Tailor] [ST] template 'DefaultPlayerSuit' texture 'ScavengerPlayerModel' 2048x2048; reference brightness 0.46 0.46 0.05 0.24 0.13 0.27 0.40 0.02 0.02
+[Info   :Suit Tailor] [ST] Suits tab added to MoreCompany's cosmetics screen
+[Info   :LethalExpansion(core)] Loading scene 'MainMenu'
+[Info   : Unity Log] Returning week num: 155
+[Info   : Unity Log] week num: 155
+[Info   :Suit Tailor] [ST] suit keywords: _DISABLE_SSR_TRANSPARENT _DOUBLESIDED_ON _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE; glowing suits use: _DISABLE_SSR_TRANSPARENT _EMISSIVE_COLOR_MAP _MASKMAP _NORMALMAP _NORMALMAP_TANGENT_SPACE
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :ainavt.lc.lethalconfig] 25 mods loaded: .LCMaxSoundsFix;ainavt.lc.lethalconfig;butterystancakes.lethalcompany.enemysoundfixes;Chaos.GraphicsAPI;Chaos.LCCutscene;Chaos.Diversity;me.swipez.melonloader.morecompany;com.github.lethalmods.lethalexpansioncore;com.rune580.LethalCompanyInputUtils;CustomSounds;evaisa.lethallib;imabatby.lethallevelloader;LCSoundTool;LethalExpansion;me.loaforc.soundapi;me.loaforc.soundapi.lethalcompany;modpackbuilder.smoketest;nine78.colliderfix;nine78.companyrnd;nine78.suittailor;nine78.crewexpendable;WhiteSpike.InteractiveTerminalAPI;nine78.firingteamwipepatcher;nine78.killenemiesharmonizer;nine78.pegasusinajar
+[Debug  :ainavt.lc.lethalconfig] .LCMaxSoundsFix : LCMaxSoundsFix : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] ainavt.lc.lethalconfig : LethalConfig : 1.4.6
+[Debug  :ainavt.lc.lethalconfig] butterystancakes.lethalcompany.enemysoundfixes : Enemy Sound Fixes : 1.5.10
+[Debug  :ainavt.lc.lethalconfig] Chaos.GraphicsAPI : GraphicsAPI : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] Chaos.LCCutscene : LCCutscene : 2.0.1
+[Debug  :ainavt.lc.lethalconfig] Chaos.Diversity : Diversity Remastered : 3.1.0
+[Debug  :ainavt.lc.lethalconfig] me.swipez.melonloader.morecompany : MoreCompany : 1.14.0
+[Debug  :ainavt.lc.lethalconfig] com.github.lethalmods.lethalexpansioncore : LethalExpansion(core) : 81.0.0
+[Debug  :ainavt.lc.lethalconfig] com.rune580.LethalCompanyInputUtils : Lethal Company Input Utils : 0.7.14
+[Debug  :ainavt.lc.lethalconfig] CustomSounds : Custom Sounds v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] evaisa.lethallib : LethalLib : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] imabatby.lethallevelloader : LethalLevelLoader : 1.7.13
+[Debug  :ainavt.lc.lethalconfig] LCSoundTool : LC Sound Tool v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] LethalExpansion : LethalExpansion : 81.0.0
+[Debug  :ainavt.lc.lethalconfig] me.loaforc.soundapi : loaforcsSoundAPI : 2.0.13
+[Debug  :ainavt.lc.lethalconfig] me.loaforc.soundapi.lethalcompany : loaforcsSoundAPI.LethalCompany v81 Fork : 81.1.0
+[Debug  :ainavt.lc.lethalconfig] modpackbuilder.smoketest : Modpack Builder smoke test : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] nine78.colliderfix : Collider Fix : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] nine78.companyrnd : Company R&D : 0.5.4
+[Debug  :ainavt.lc.lethalconfig] nine78.suittailor : Suit Tailor : 0.2.1
+[Debug  :ainavt.lc.lethalconfig] nine78.crewexpendable : Crew Expendable : 0.1.2
+[Debug  :ainavt.lc.lethalconfig] WhiteSpike.InteractiveTerminalAPI : Interactive Terminal API : 1.3.3
+[Debug  :ainavt.lc.lethalconfig] nine78.firingteamwipepatcher : Firing & Team Wipe Patcher : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] nine78.killenemiesharmonizer : Kill Enemies Harmonizer : 0.1.0
+[Debug  :ainavt.lc.lethalconfig] nine78.pegasusinajar : Pegasus in a Jar : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] Generated 7 mod entries.
+[Debug  :ainavt.lc.lethalconfig] Generated 527 configs, of which 70 were missing and registered.
+[Debug  :CustomSounds] Adding the restart note to the Host button...
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Connection approval callback! Game version of client request: 
+[Info   : Unity Log] Joining client id: 0; Local/host client id: 0
+[Info   : Unity Log] Stopped connection approval callback, as the client in question was the host!
+[Warning: Unity Log] [Netcode] You cannot decline the host connection. The connection was automatically approved.
+[Info   : Unity Log] started host!
+[Info   : Unity Log] are we in a server?: True
+[Warning: Unity Log] [Dissonance:Recording] (20:46:37.864) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.1666868)
+[Info   :LethalExpansion(core)] Unloading scene: MainMenu
+[Debug  :Diversity Remastered] Added StartOfRoundRevamp to: PlayersManager / HUDManager
+[Debug  :Diversity Remastered] Added DiversityAIManager!
+[Warning: Unity Log] DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+[Warning: Unity Log] DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+[Info   :Collider Fix] Fixed 148 box colliders on prefabs (as the ship loads)
+[Info   :LethalLevelLoader] LethalLevelLoaderNetworkManager Spawned.
+[Info   :LethalLevelLoader] LethalLevelLoader Loaded The Following ExtendedLevels:
+1. 41 Experimentation (Vanilla)
+2. 220 Assurance (Vanilla)
+3. 56 Vow (Vanilla)
+4. 71 Gordion (Vanilla)
+5. 61 March (Vanilla)
+6. 20 Adamance (Vanilla)
+7. 85 Rend (Vanilla)
+8. 7 Dine (Vanilla)
+9. 21 Offense (Vanilla)
+10. 8 Titan (Vanilla)
+11. 68 Artifice (Vanilla)
+12. 44 Liquidation (Vanilla)
+13. 5 Embrion (Vanilla)
+LethalLevelLoader Loaded The Following ExtendedDungeonFlows:
+1. Facility (Level1Flow) (Vanilla)
+2. Haunted Mansion (Level2Flow) (Vanilla)
+3. FacilityExtraLarge (Level1FlowExtraLarge) (Vanilla)
+4. Facility3Exits (Level1Flow3Exits) (Vanilla)
+5. Mineshaft (Level3Flow) (Vanilla)
+
+[Info   :LethalLevelLoader] Initialized LLL Save File, Current Level Was: (Empty), Current Vanilla Save Is: MBSmokeTest
+[Info   :LethalLevelLoader] LethalLevelLoader Has Finished Initializing.
+[Info   :LethalLevelLoader] NetworkBundleManager Initializing.
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Debug  :Diversity Remastered] Isnt in StartOfRound.
+[Debug  :Diversity Remastered] Prefab isnt null.
+[Debug  :Diversity Remastered] PlaceableShipObject found.
+[Debug  :Diversity Remastered] Floppy Reader has been applied!
+[Info   :LethalExpansion(core)] Added scrap 'Bear Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Blacksheep Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Lamb Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Monkey Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Penguin Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Piggie Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Bunny Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Gold Penguin'
+[Info   :LethalExpansion(core)] Added scrap 'Rabbit-o-Matic'
+[Info   :LethalExpansion(core)] Added scrap 'Blackbear Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Molten Piggie'
+[Info   :LethalExpansion(core)] Added scrap 'Rupert Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Sheepie Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Cow Plush'
+[Info   :LethalExpansion(core)] Added scrap 'REDACTED Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Mine Sheep'
+[Info   :LethalExpansion(core)] Added scrap 'Kingsley'
+[Info   :LethalExpansion(core)] Added scrap 'Franken Plush'
+[Info   :LethalExpansion(core)] Added scrap 'J. Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Anti-piglet Plush'
+[Info   :LethalExpansion(core)] Added scrap 'Yellow Bear'
+[Info   :LethalExpansion(core)] Added scrap 'Gold Ingots'
+[Info   :LethalExpansion(core)] Added scrap 'OJs Glove'
+[Info   :LethalExpansion(core)] Added scrap 'Smart Phone'
+[Warning:LethalExpansion(core)] Scrap 'battery' on moon 'simpsons_springfield' could not be found, it has not been registered
+[Warning:LethalExpansion(core)] Scrap 'cannedfood' on moon 'simpsons_springfield' could not be found, it has not been registered
+[Warning:LethalExpansion(core)] Scrap 'matchbox' on moon 'simpsons_springfield' could not be found, it has not been registered
+[Warning:LethalExpansion(core)] Scrap 'pills' on moon 'simpsons_springfield' could not be found, it has not been registered
+[Warning:LethalExpansion(core)] Scrap 'tape' on moon 'simpsons_springfield' could not be found, it has not been registered
+[Info   :LethalExpansion(core)] Added moon 'simpsons_springfield'
+[Info   :LethalExpansion(core)] Finished adding moons and scrap
+[Info   : Unity Log] Enabling connection callbacks in StartOfRound
+[Info   : Unity Log] Began listening to SceneManager_OnLoadComplete1 on this client
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (1)
+[Debug  :LCCutscene] Player #1 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (3)
+[Debug  :LCCutscene] Player #3 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player (2)
+[Debug  :LCCutscene] Player #2 is setup? : False
+[Info   :Diversity Remastered] Added PlayerRevamp to: Player
+[Debug  :LCCutscene] Player #0 is setup? : False
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 3 items to terminal
+[Debug  :Diversity Remastered] Added HUDManagerRevamp to: PlayersManager / HUDManager
+[Info   : Unity Log] item awake: LightSwitchContainer; id: 11
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Bunkbeds; id: 15
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: FileCabinet; id: 8
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: StorageCloset; id: 7
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Terminal; id: 16
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   :LethalExpansion(core)] Loading scene 'SampleSceneRelay'
+[Info   :MoreCompany] Resizing arrays from 4 to 32 with difference of 28
+[Debug  :LCCutscene] Player #3 is setup? : True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #4'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Debug  :LCCutscene] Player #3 is setup? : True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #5'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Debug  :LCCutscene] Player #3 is setup? : True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #6'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Debug  :LCCutscene] Player #3 is setup? : True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #7'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Debug  :LCCutscene] Player #3 is setup? : True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #8'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #9'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #10'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #11'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #12'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #13'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #14'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #15'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #16'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #17'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #18'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #19'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #20'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #21'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #22'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #23'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #24'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #25'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #26'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #27'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #28'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #29'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #30'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #31'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Warning: Unity Log] damageTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Info   : LethalLib] Found 0 prefabs to fix
+[Debug  :Diversity Remastered] Checking if Ex-37 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-37 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-43 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-43 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-67 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-67 exist? : False
+[Debug  :Diversity Remastered] Checking if Ex-507 has saved data... (Load)
+[Debug  :Diversity Remastered] Ex-507 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-12 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-12 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-16 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-16 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-30 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-30 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-66 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-66 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-100 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-100 exist? : False
+[Debug  :Diversity Remastered] Checking if Sub-507 has saved data... (Load)
+[Debug  :Diversity Remastered] Sub-507 exist? : False
+[Debug  :Diversity Remastered] Checking if Never Stopping has saved data... (Load)
+[Debug  :Diversity Remastered] Never Stopping exist? : False
+[Info   :Diversity Remastered] Added Walker to 41 Experimentation with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 220 Assurance with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 56 Vow with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 71 Gordion with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 61 March with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 20 Adamance with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 85 Rend with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 7 Dine with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 21 Offense with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 8 Titan with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 68 Artifice with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 44 Liquidation with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to 5 Embrion with chance of 10 (inside)
+[Info   :Diversity Remastered] Added Walker to springfield with chance of 10 (inside)
+[Debug  :Diversity Remastered] Watcher has been registered to 41 Experimentation with a weight of 30! Calculated spawn chance: 11.15242%
+[Debug  :Diversity Remastered] Watcher has been registered to 220 Assurance with a weight of 30! Calculated spawn chance: 7.692308%
+[Debug  :Diversity Remastered] Watcher has been registered to 56 Vow with a weight of 30! Calculated spawn chance: 7.159904%
+[Debug  :Diversity Remastered] Watcher has been registered to 71 Gordion with a weight of 30! Calculated spawn chance: 75%
+[Debug  :Diversity Remastered] Watcher has been registered to 61 March with a weight of 30! Calculated spawn chance: 7.444169%
+[Debug  :Diversity Remastered] Watcher has been registered to 20 Adamance with a weight of 30! Calculated spawn chance: 5.253941%
+[Debug  :Diversity Remastered] Watcher has been registered to 85 Rend with a weight of 30! Calculated spawn chance: 6.423983%
+[Debug  :Diversity Remastered] Watcher has been registered to 7 Dine with a weight of 30! Calculated spawn chance: 20.83333%
+[Debug  :Diversity Remastered] Watcher has been registered to 21 Offense with a weight of 30! Calculated spawn chance: 10.60071%
+[Debug  :Diversity Remastered] Watcher has been registered to 8 Titan with a weight of 30! Calculated spawn chance: 4.615385%
+[Debug  :Diversity Remastered] Watcher has been registered to 68 Artifice with a weight of 30! Calculated spawn chance: 2.307692%
+[Debug  :Diversity Remastered] Watcher has been registered to 44 Liquidation with a weight of 30! Calculated spawn chance: 5.226481%
+[Debug  :Diversity Remastered] Watcher has been registered to 5 Embrion with a weight of 30! Calculated spawn chance: 8.403361%
+[Debug  :Diversity Remastered] Watcher has been registered to springfield with a weight of 30! Calculated spawn chance: 11.2782%
+[Debug  :Diversity Remastered] Checking for WiderShip!
+[Debug  :Diversity Remastered] Spawning the disks!
+[Debug  :Diversity Remastered] Never Stopping disk is spawned!
+[Info   :Suit Tailor] [ST] Tailored Suit registered as unlockable #35
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] level id: 0
+[Info   : Unity Log] Changing level
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   :LethalLevelLoader] Saving Current SelectableLevel: 41 Experimentation
+[Info   : Unity Log] Loading from data: for 41 Experimentation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 220 Assurance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 56 Vow: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 71 Gordion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 61 March: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 20 Adamance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 85 Rend: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 7 Dine: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 21 Offense: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 8 Titan: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 68 Artifice: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 44 Liquidation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 5 Embrion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for springfield: iterations at 0, starting at node #-1
+[Info   : Unity Log] Weather chance: 0.3604835; 1
+[Info   : Unity Log] Item sales percentages #0: 0
+[Info   : Unity Log] Item sales percentages #1: 0
+[Info   : Unity Log] Item sales percentages #2: 0
+[Info   : Unity Log] Item sales percentages #3: 0
+[Info   : Unity Log] Item sales percentages #4: 0
+[Info   : Unity Log] Item sales percentages #5: 0
+[Info   : Unity Log] Item sales percentages #6: 0
+[Info   : Unity Log] Item sales percentages #7: 0
+[Info   : Unity Log] Item sales percentages #8: 0
+[Info   : Unity Log] Item sales percentages #9: 0
+[Info   : Unity Log] Item sales percentages #10: 0
+[Info   : Unity Log] Item sales percentages #11: 0
+[Info   : Unity Log] Item sales percentages #12: 0
+[Info   : Unity Log] Item sales percentages #13: 0
+[Info   : Unity Log] Item sales percentages #14: 0
+[Info   : Unity Log] Item sales percentages #15: 0
+[Info   : Unity Log] Item sales percentages #16: 0
+[Info   : Unity Log] Item sales percentages #17: 0
+[Info   : Unity Log] Item sales percentages #18: 0
+[Info   : Unity Log] unlockable index: 0; Orange suit
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] Suits: 1
+[Info   : Unity Log] Suit #0: 0
+[Info   : Unity Log] pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+[Info   : Unity Log] unlockable index: 35; Tailored Suit
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] Suits: 2
+[Info   : Unity Log] Suit #0: 0
+[Info   : Unity Log] pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+[Info   : Unity Log] Suit #1: 0
+[Info   : Unity Log] pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+[Info   : Unity Log] Key 'shipGrabbableItems' does not exist
+[Info   : Unity Log] Loaded vehicle ID: -1
+[Info   : Unity Log] april 1 date: Wednesday, April 1, 2026
+[Info   : Unity Log] DateTime.Today: Wednesday, December 2, 2026
+[Debug  :Diversity Remastered] Am I the host? : True
+[Debug  :Diversity Remastered] True
+[Debug  :Diversity Remastered] Is Floppy Reader already spawned? : False
+[Debug  :Diversity Remastered] Trying to spawn Floppy Reader.
+[Info   : Unity Log] item awake: Floppy Reader(Clone); id: -1
+[Debug  :Diversity Remastered] Floppy Reader has been spawned!
+[Debug  :Diversity Remastered] Floppy Reader main mesh state : True
+[Info   :Company R&D] Material Bench0: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Bench1: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ArcRifle: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_BreachingHammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FlarePack: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FragGrenade: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FreezeRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GearKit: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleClaw: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleHook: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_JetThruster: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_LidarDevice: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_MusicBox: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_PortableMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RecallBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RelayBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SampleVial: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ScareHorn: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShadeCloak: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShrinkRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SlimeTrap: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SpecimenJar: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SporeBomb: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StasisMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StimShot: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TeleporterCore: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TrapJammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Robot_factory: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Broken robot held like the Cash register: offset (-0.35, 0.10, -0.10), rotation (-34.40, -167.80, -245.00), anim HoldLung
+[Info   :Company R&D] New game in this slot: R&D data reset.
+[Info   :Company R&D] Loaded R&D save from %USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company\CompanyRnD\MBSmokeTest.json
+[Info   :Company R&D] Scrap items in this game: Apparatus | Magic 7 ball | Airhorn | Bell | Big bolt | Bottles | Brush | Candy | Cash register | Chemical jug | Clown horn | Large axle | Teeth | Dust pan | Egg beater | V-type engine | Golden cup | Fancy lamp | Painting | Plastic fish | Laser pointer | Gold bar | Hairdryer | Magnifying glass | Metal sheet | Cookie pan | Mug | Perfume bottle | Old phone | Jar of pickles | Pill bottle | Remote | Ring | Toy robot | Rubber Ducky | Red soda | Steering wheel | Stop sign | Tea kettle | Toothpaste | Toy cube | Hive | Yield sign | Shotgun | Homemade flashbang | Gift | Flask | Tragedy | Comedy | Whoopie cushion | Kitchen knife | Easter egg | Soccer ball | Control pad | Garbage lid | Plastic cup | Toilet paper | Clock | Toy train | Zed Dog | Egg | Hand | Bone | Ribcage | Ear | Foot | Knee | Heart | Tongue | Bear Plush | Blacksheep Plush | Lamb Plush | Monkey Plush | Penguin Plush | Piggie Plush | Bunny Plush | Gold Penguin | Rabbit-o-Matic | Blackbear Plush | Molten Piggie | Rupert Plush | Sheepie Plush | Cow Plush | REDACTED Plush | Mine Sheep | Kingsley | Franken Plush | J. Plush | Anti-piglet Plush | Yellow Bear | Gold Ingots | OJs Glove | Smart Phone | Broken robot | Broken teleporter core | Cracked jetpack thruster | Hoarding bug specimen | Spore lizard specimen | Hygrodere specimen | Snare flea specimen | Bracken specimen | Coil-head specimen | Jester specimen | Earth Leviathan tissue sample | Forest Keeper tissue sample | Old Bird tissue sample | Eyeless dog tissue sample | Disarmed turret | Disarmed landmine | Body
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/41 Experimentation amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/41 Experimentation most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/220 Assurance amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/220 Assurance most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/56 Vow amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/56 Vow most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/61 March amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/61 March most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/20 Adamance amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/20 Adamance most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/85 Rend amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/85 Rend most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/7 Dine amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/7 Dine most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/21 Offense amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/21 Offense most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/8 Titan amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/8 Titan most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/68 Artifice amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/68 Artifice most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/44 Liquidation amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/44 Liquidation most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/5 Embrion amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/5 Embrion most"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/springfield amount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Crew Expendable/Moons/springfield most"
+[Warning:Firing & Team Wipe Patcher] Not supported: Diversity Remastered, LethalLevelLoader. They might conflict with other mods. We haven't switched off their patches.
+[Info   :LCCutscene] Cutscene Manager initialized!
+[Debug  :LethalExpansion(core)] Hotfix: Removing duplicated routes
+[Debug  :LethalExpansion(core)] 7route duplicated route removed.
+[Debug  :LethalExpansion(core)] Hotfix: 1 duplicated route(s) removed
+[Info   :LethalExpansion(core)] Terminal reset.
+[Info   :LethalExpansion(core)] Added terminal entry for moon 'simpsons_springfield'
+[Info   : Unity Log] Weather chance: 0.3604835; 1
+[Info   :LethalExpansion(core)] Finished updating terminal
+[Info   : Unity Log] Group credits: 60
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into quick menu...
+[Debug  :Enemy Sound Fixes] Cached generic damage sound
+[Debug  :Enemy Sound Fixes] Remove thunder sound from thumper
+[Debug  :Enemy Sound Fixes] Loop snare flea walking and clinging
+[Debug  :Enemy Sound Fixes] Fix forest giant global audio volume
+[Debug  :Enemy Sound Fixes] Overwritten missing forest giant hit sound
+[Debug  :Enemy Sound Fixes] Fix forest giant burning volume fade
+[Debug  :Enemy Sound Fixes] Cached baboon hawk damage sound
+[Debug  :Enemy Sound Fixes] Overwritten baboon hawk damage sound
+[Debug  :Enemy Sound Fixes] Overwritten missing baboon hawk death sound
+[Debug  :Enemy Sound Fixes] Overwritten missing eyeless dog hit sound
+[Warning: Unity Log] Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+[Info   :Suit Tailor] [ST] Suits tab added to MoreCompany's cosmetics screen
+[Info   :GraphicsAPI] Custom Post Processing Manager initialized!
+[Info   :MoreCompany] Setting initial volume for 0 to 16
+[Info   :MoreCompany] Setting initial volume for 1 to 16
+[Info   :MoreCompany] Setting initial volume for 2 to 16
+[Info   :MoreCompany] Setting initial volume for 3 to 16
+[Info   : Unity Log] planet mold states length: 14
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/LightSwitchContainer/PlacementCollider"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/AnimatedShipDoor/HangarDoorLeft (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ControlDesk.001"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (3)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (7)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/StorageCloset/Cube.000/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (6)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (8)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (5)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (4)"
+[Info   : Unity Log] Current lobby is null. (Attempted to set lobby joinable True.)
+[Info   : Unity Log] Taking control of player Player and enabling camera!
+[Info   : Unity Log] Switch camera to 'MainCamera'
+[Info   :MoreCompany] Server received 1 cosmetics from 0 | Request All: True
+[Info   :MoreCompany] Sending 1 cosmetics to the server | Request All: True
+[Info   : Unity Log] !!!! ENABLING CAMERA FOR PLAYER: Player
+[Info   : Unity Log] !!!! connectedPlayersAmount: 0
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Message:GraphicsAPI] Added 'GlitchPass' to the custom passes!
+[Message:GraphicsAPI] Added 'VignettePass' to the custom passes!
+[Message:GraphicsAPI] Added 'EyePass' to the custom passes!
+[Message:GraphicsAPI] Added 'CameraPass' to the custom passes!
+[Message:GraphicsAPI] Added 'WalkerPass' to the custom passes!
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Warning: Unity Log] [Dissonance:Recording] (20:46:48.530) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:1.299752)
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Warning: Unity Log] [Dissonance:Recording] (20:46:48.857) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.3858711)
+[Warning: Unity Log] [Dissonance:Recording] (20:46:51.090) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+[Info   : Unity Log] Joining client id: 1; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:IL_0008)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_007E)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_005D)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0093)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0110)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00D8)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_002D)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_015A)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0353)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 1
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:IL_0008)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_007E)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_005D)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0093)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0110)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00D8)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_002D)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_015A)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0353)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+[Info   : Unity Log] Joining client id: 2; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:IL_0008)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_007E)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_005D)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0093)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0110)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00D8)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_002D)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_015A)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0353)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 2)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 2
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:IL_0008)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_007E)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_005D)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0093)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0110)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00D8)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_002D)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_015A)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0353)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+[Info   : Unity Log] Joining client id: 3; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+Stack trace:
+System.Nullable`1[T].get_Value () (at <1071a2cb0cb3433aae80a793c277a048>:IL_0008)
+Unity.Netcode.NetworkObject.HostCheckForGlobalObjectIdHashOverride () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_007E)
+Unity.Netcode.NetworkObject.GetMessageSceneObject (System.UInt64 targetClientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_005D)
+Unity.Netcode.SceneEventData.WriteSceneSynchronizationData (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0093)
+Unity.Netcode.SceneEventData.Serialize (Unity.Netcode.FastBufferWriter writer) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0110)
+Unity.Netcode.SceneEventMessage.Serialize (Unity.Netcode.FastBufferWriter writer, System.Int32 targetVersion) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+Unity.Netcode.NetworkMessageManager.SendMessage[TMessageType,TClientIdListType] (TMessageType& message, Unity.Netcode.NetworkDelivery delivery, TClientIdListType& clientIds) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00D8)
+Unity.Netcode.NetworkMessageManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+Unity.Netcode.NetworkConnectionManager.SendMessage[T] (T& message, Unity.Netcode.NetworkDelivery delivery, System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_002D)
+Unity.Netcode.NetworkSceneManager.SynchronizeNetworkObjects (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_015A)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0353)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 3)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 3
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Debug  :Diversity Remastered] You are not going insane... Yet...
+[Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+[Info   : Unity Log] Joining client id: 4; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 4)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 4
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+[Info   : Unity Log] Joining client id: 5; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 5)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 5
+[Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+[Info   : Unity Log] Joining client id: 6; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 6)
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 6
+[Info   : Unity Log] Joining client id: 7; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 7)
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 7
+[Info   : Unity Log] Joining client id: 8; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 8)
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 8
+[Info   : Unity Log] Joining client id: 9; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 9)
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 9
+[Info   : Unity Log] Joining client id: 10; Local/host client id: 0
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+Stack trace:
+System.Collections.Generic.Dictionary`2[TKey,TValue].TryInsert (TKey key, TValue value, System.Collections.Generic.InsertionBehavior behavior) (at <1071a2cb0cb3433aae80a793c277a048>:IL_00DD)
+System.Collections.Generic.Dictionary`2[TKey,TValue].Add (TKey key, TValue value) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0000)
+Unity.Netcode.NetworkConnectionManager.AddClient (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0026)
+Unity.Netcode.NetworkConnectionManager.HandleConnectionApproval (System.UInt64 ownerClientId, Unity.Netcode.NetworkManager+ConnectionApprovalResponse response) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0023)
+Unity.Netcode.NetworkConnectionManager.ProcessPendingApprovals () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0031)
+UnityEngine.Debug:LogException(Exception)
+Unity.Netcode.NetworkConnectionManager:ProcessPendingApprovals()
+Unity.Netcode.NetworkManager:NetworkUpdate(NetworkUpdateStage)
+Unity.Netcode.NetworkUpdateLoop:RunNetworkUpdateStage(NetworkUpdateStage)
+Unity.Netcode.<>c:<CreateLoopSystem>b__0_0()
+
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 10)
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 10
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: False
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 0
+[Info   : Unity Log] Disconnect callback called for local client; ignoring.
+[Info   : Unity Log] Disconnecting and setting networkobjects to destroy with owner
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly LethalLevelLoader, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c:<>9__7_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c__DisplayClass10_0:dawnDungeonInfo' (0) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c__DisplayClass11_0:dawnItemInfo' (0) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c:<>9__7_0' (1) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c__DisplayClass10_0:dawnDungeonInfo' (0) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'LethalLevelLoader.Compatibility.DawnLibCompatibility+<>c__DisplayClass11_0:dawnItemInfo' (0) due to: Could not load file or assembly 'com.github.teamxiaolan.dawnlib, Version=0.9.25.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Info   : Unity Log] saved vehicle: -1
+[Info   : Unity Log] SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Info   : Unity Log] Got no ship grabbable items to save.
+[Info   : Unity Log] Server is not active; quitting to main menu
+[Info   : Unity Log] Resetting unlockables list!
+[Info   : Unity Log] DISABLING connection callbacks in round manager
+[Info   : Unity Log] Interact trigger destroying! name: ScreenFocus
+[Info   : Unity Log] Interact trigger destroying! name: FloppySlot
+[Info   : Unity Log] Terminal disabled, disabling ESC key listener
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (1)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: TerminalScript
+[Info   : Unity Log] Interact trigger destroying! name: Poster3(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: StartGameLever
+[Info   : Unity Log] Interact trigger destroying! name: Trigger
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LightSwitch
+[Info   : Unity Log] Interact trigger destroying! name: KillTrigger
+[Info   : Unity Log] Interact trigger destroying! name: MagnetLever
+[Info   : Unity Log] Interact trigger destroying! name: Poster(Clone)
+[Info   :
+
+=== trim_log.py: identical entries after the first 5 copies were removed to keep this file small ===
+27758 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 1
+24218 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 2
+20863 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 3
+17726 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 4
+14777 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 5
+12029 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 6
+9407 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 7
+6887 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 8
+4407 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 9
+2015 more copies of: [Error  : Unity Log] ArgumentException: An item with the same key has already been added. Key: 10
+23 more copies of: [Debug  :LCCutscene] Player #3 is setup? : True
+23 more copies of: [Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+23 more copies of: [Info   : Unity Log] Item slot #0 null?: True
+23 more copies of: [Info   : Unity Log] Item slot #1 null?: True
+23 more copies of: [Info   : Unity Log] Item slot #2 null?: True
+23 more copies of: [Info   : Unity Log] Item slot #3 null?: True
+15 more copies of: [Error  : Unity Log] InvalidOperationException: Nullable object must have a value.
+9 more copies of: [Debug  :Diversity Remastered] You are not going insane... Yet...
+7 more copies of: [Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+7 more copies of: [Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+6 more copies of: [Info   : Unity Log] Disconnect callback called
+5 more copies of: [Info   : Unity Log] Connection approval callback! Game version of client request: 10031,maxslots:32
+5 more copies of: [Info   : Unity Log] Approved connection?: True. Connected players #: 1
+5 more copies of: [Info   : Unity Log] Disapproval reason:
+5 more copies of: [Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+5 more copies of: [Info   : Unity Log] A Player disconnected but they were not in clientplayerlist
+1 more copies of: [Info   :   Console] [MonoMod]
+1 more copies of: [Info   :   Console] Reading input file into module.
+1 more copies of: [Info   :HookGenPatcher] Starting HookGenerator
+1 more copies of: [Info   :HookGenPatcher] Done.
