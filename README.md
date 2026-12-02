@@ -38,6 +38,8 @@ New jars are empty, so you need to find a pegasus. If you'd rather start with on
 
 ## Testing
 
+**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+
 **Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has only been through our automated checks in the game, on Lethal Company v81, on one Windows PC, with one player (the host). They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it.
 
 ### How a test run works
