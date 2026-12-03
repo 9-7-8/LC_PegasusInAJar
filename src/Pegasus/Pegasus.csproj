@@ -16,6 +16,9 @@
     <!-- Coroner (soft dependency, not shipped): any profile that has it -->
     <CoronerDll Condition="'$(CoronerDll)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\CE-SelfTest-Pack\BepInEx\plugins\EliteMasterEric-Coroner\Coroner.dll</CoronerDll>
     <LethalConfigDll Condition="'$(LethalConfigDll)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-PreV81\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
+    <!-- if those profiles are gone (Perdix), the copies in the 2026.11.27.01 pack: only read from, never written to -->
+    <CoronerDll Condition="!Exists('$(CoronerDll)')">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01\BepInEx\plugins\EliteMasterEric-Coroner\Coroner.dll</CoronerDll>
+    <LethalConfigDll Condition="!Exists('$(LethalConfigDll)')">$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01\BepInEx\plugins\AinaVT-LethalConfig\LethalConfig\LethalConfig.dll</LethalConfigDll>
     <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev</Profile>
   </PropertyGroup>
 

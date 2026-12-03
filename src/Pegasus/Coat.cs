@@ -515,6 +515,7 @@ namespace PegasusMod
             return Clamp(white);
         }
 
+#if DEBUG || COAT_PREVIEW // only the self-test and tools/coat_preview use it
         /// <summary>In a few words, for the wiki and the test.</summary>
         internal string Describe()
         {
@@ -523,5 +524,6 @@ namespace PegasusMod
             s += Dilute == Dilution.None ? Colour.ToString().ToLowerInvariant() : $"{Colour.ToString().ToLowerInvariant()} {Dilute.ToString().ToLowerInvariant()}";
             return Pattern == White.None ? s : s + " " + Pattern.ToString().ToLowerInvariant();
         }
+#endif
     }
 }
