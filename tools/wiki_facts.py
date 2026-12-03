@@ -31,7 +31,7 @@ def load():
 
 
 def settings(code):
-    p = code["Plugin.cs"]
+    p = code["Cfg.cs"]
     sections = dict(re.findall(r'const string (\w) = "([^"]+)";', p))
     rows = []
     for m in re.finditer(r'F\((\w), "(\w+)", ([\d.]+)f, [\d.]+f?, [\d.]+f?, "([^"]+)"\)|c\.Bind\((\w), "(\w+)", (""|[\w.]+), (?:new ConfigDescription\()?"([^"]+)"', p):
@@ -64,8 +64,8 @@ def facts(code):
     s = {r[1]: r[2] for r in settings(code)}
     n = lambda k: f"{float(s[k]):g}"
     num = {k: one(code, f, p) for k, (f, p) in {
-        "reach": ("Jar.cs", r"Reach = ([\d.]+)f"), "item": ("Jar.cs", r"Item\.weight = ([\d.]+)f"), "ahead": ("Net.cs", r"ahead \* ([\d.]+)f"),
-        "edge": ("Pegasus.cs", r"Edge = ([\d.]+)f"), "graze": ("Pegasus.cs", r"waitFrom \+ ([\d.]+)f"), "scan": ("Hud.cs", r"ScanUntil = Time\.time \+ ([\d.]+)f"),
+        "reach": ("Jar.cs", r"Reach = ([\d.]+)f"), "item": ("Jar.cs", r"Item\.weight = ([\d.]+)f"), "ahead": ("NetHost.cs", r"ahead \* ([\d.]+)f"),
+        "edge": ("Area.cs", r"Edge = ([\d.]+)f"), "graze": ("Mind.cs", r"waitFrom \+ ([\d.]+)f"), "scan": ("Hud.cs", r"ScanUntil = Time\.time \+ ([\d.]+)f"),
         "takeoff": ("Riding.cs", r"k\.Up && !down && p\.Stamina > ([\d.]+)f"), "sink": ("Riding.cs", r"want\.y = -([\d.]+)f"),
         "off": ("Riding.cs", r"Ground\(p\.transform\.position, 0\.5f, ([\d.]+)f"), "radius": ("Pegasus.cs", r"Radius = ([\d.]+)f"),
         "tall": ("Pegasus.cs", r"float Radius = [\d.]+f, Tall = ([\d.]+)f"), "ridden": ("Pegasus.cs", r"TallRidden = ([\d.]+)f"), "step": ("Pegasus.cs", r"StepUp = ([\d.]+)f"),
@@ -100,8 +100,8 @@ def facts(code):
         (CAR, f"| Price | {s['CarrotPrice']} credits |"), ("Getting-Started.md", f"({s['CarrotPrice']} credits)"), (CAR, f"it gets {n('CarrotFood')}% food"), (CAR, f"within {reach:g} m of a pegasus"),
         (HAY, f"with no weight | Loses {ride:g}% a minute"), (HAY, f"with {heavy:g} lb"), (HAY, f"Loses {ride * 2:g}% a minute"), (HAY, f"Gains {n('GrazingPerTrip')}% over a whole trip"),
         (HAY, f"| Loses {n('IdleHunger')}% a minute |"), (HAY, f"It costs {s['HayPrice']} credits"), (HAY, f"at least {f('Riding.cs', r'LeastFood = ([0-9.]+)f'):.0%}"),
-        (HAY, f"below {f('Care.cs', r'p.Data.Food < ([0-9.]+)f && sor'):.0%} food, within {f('Care.cs', r'Near = ([0-9.]+)f, EatSeconds'):g} m"),
-        (HAY, f"its {n('Distance')} m wandering distance"), (HAY, f"about {f('Care.cs', r'EatSeconds = ([0-9.]+)f'):g} second,"),
+        (HAY, f"below {f('Haynet.cs', r'p.Data.Food < ([0-9.]+)f && sor'):.0%} food, within {f('Haynet.cs', r'Near = ([0-9.]+)f, EatSeconds'):g} m"),
+        (HAY, f"its {n('Distance')} m wandering distance"), (HAY, f"about {f('Haynet.cs', r'EatSeconds = ([0-9.]+)f'):g} second,"),
         (WILD, f"| D | {n('ChanceOnSafestMoons')}% |"), (WILD, f"| S+++ | {n('ChanceOnRiskiestMoons')}% |"),
         (WILD, f"climbs {n('ThrowHeightAtLeast')} to {n('ThrowHeightAtMost')} m"), (WILD, f"first try has a {n('TameChance')}% chance"), (WILD, f"goes up by {n('TameChanceAfterEachThrow')}%"),
         (WILD, f"bucks for about {f('Wild.cs', r'BuckSeconds = ([0-9.]+)f'):g} seconds"), (WILD, f"less than about {f('Wild.cs', r'BailHeight = ([0-9.]+)f'):g} m up"),
@@ -117,7 +117,7 @@ def facts(code):
     out.append((WILD, f"| Anything else | {(low + high) / 2:g}% |"))
     for lb in (0, 105, 200, 300):
         out.append(("Riding-and-Flying.md", f"| {lb} lb | {100 / (1 + per * lb / 105):.0f}% | {100 / (1 + lb / 105):.0f}% |"))
-    names = re.search(r"static readonly string\[\] names = \{([^}]+)\}", code["Net.cs"]).group(1)
+    names = re.search(r"static readonly string\[\] names = \{([^}]+)\}", code["Store.cs"]).group(1)
     out += [("Creature-Pegasus.md", x) for x in re.findall(r'"([^"]+)"', names)]
     # The chances in Coat.cs are running totals, so each one is the difference between two of them
     coat = code["Coat.cs"]
@@ -181,7 +181,7 @@ def selftest(code, wiki, cover):
         except AssertionError: return True
     base = check(code, wiki, cover)
     tests = {
-        "a changed default": change("code", "Plugin.cs", '"FlyingSeconds", 90f', '"FlyingSeconds", 80f'),
+        "a changed default": change("code", "Cfg.cs", '"FlyingSeconds", 90f', '"FlyingSeconds", 80f'),
         "a changed fixed number": change("code", "Jar.cs", "Reach = 6f", "Reach = 7f"),
         "a new message": change("code", "Jar.cs", 'Hud.Say("Get off first");', 'Hud.Say("Get off first"); Hud.Say("Something new");'),
         "a new item": change("code", "Jar.cs", 'Item.itemName = "Pegasus jar";', 'Item.itemName = "Pegasus jar"; X.itemName = "Horseshoe";'),
