@@ -66,9 +66,14 @@ If any of these sound like your runs, this mod is for you:
 
 ## Every pegasus is one of a kind
 
+<details>
+<summary>Spoiler: every coat in one picture (part of the fun is finding them yourself)</summary>
+
 ![Twelve pegasi with different coats](https://raw.githubusercontent.com/9-7-8/LC_PegasusInAJar/main/docs/wiki-images/coats.jpg)
 
 *Rendered in Blender, not taken in the game. The wings are shrunk, so you can see the coats.*
+
+</details>
 
 - **Its own name and coat:** bay, dapple grey, spotted, pinto, magical and many more. The coats are painted with code adapted from [Procedural Horse Coats](https://github.com/9-7-8/Procedural-Horse-Coats).
 - **Easy to find again.** It wanders up to 40 m from its jar and goes back to it every 1 to 3 minutes. By itself, it stays out of water and quicksand, away from deadly places, and off the edge of the map. Scanning shows where your tame ones are, anywhere on the map.

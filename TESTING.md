@@ -12,8 +12,11 @@ These are our own automated checks in the game (a self-test driver that only exi
 | 2026-11-29 | 0.1.0 (rider fix) | None | Riders faced backwards when they looked behind them. Fixed, then features 134/134. The other tests weren't run again: the fix only changes which way riders face |
 | 2026-12-01 | 0.1.1 | None | Features 134/134, without Company R&D 55/55 |
 | 2026-12-01 | 0.1.1 | LethalConfig, Coroner, Company R&D 0.5.4, Crew Expendable 0.1.2, Collider Fix 0.1.1, Firing & Team Wipe Patcher 0.1.1 | Smoke test: 6 of 6 steps, 0 errors, 0 exceptions. All 38 settings were registered with LethalConfig, and Coroner loaded the pegasus death lines |
+| 2026-12-02 | 0.1.1 | None (two copies on one PC, LAN, automated) | Two-client LAN smoke test: pass, 0 host/client differences |
+| 2026-12-02 | 0.1.1 | All our mods and forks (37 packages) | Two-client LAN: the client couldn't join because of the Diversity v81 Patch 81.1.0 (fixed in 81.1.1), not this mod |
+| 2026-12-03 | 0.1.2 | Company R&D 0.5.5, Crew Expendable 0.1.3, Collider Fix 0.1.2, Suit Tailor 0.2.1, LazyMoons 0.1.0 | Two-client LAN smoke test: pass, 0 host/client differences |
 
-## Every test run (35)
+## Every test run (38)
 
 Launches that never started (not enough memory) aren't listed. The crash and quit test is four launches; where the records give them together, they're one row.
 
@@ -54,3 +57,6 @@ Launches that never started (not enough memory) aren't listed. The crash and qui
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | Features | 134/134 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | The basics | 55/55 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | LethalConfig, Coroner, Company R&D 0.5.4, Crew Expendable 0.1.2, Collider Fix 0.1.1, Firing & Team Wipe Patcher 0.1.1 | Smoke test: menu, new save, land on Experimentation, die, take off, back in orbit; LethalConfig and Coroner | 6/6 steps, 0 errors, 0 exceptions; 38 settings registered with LethalConfig; Coroner loaded the death lines |
+| 2026-12-02 | 0.1.1 | v81 | 2 (two copies on one PC, LAN, automated) | None | Two-client LAN smoke test: host lands, collects scrap, takes off; client joins, dies, is alive again in orbit (`test-logs/2026-12-02-automated-2client-lan/`) | Pass, 0 host/client differences; only the game's own 2 errors |
+| 2026-12-02 | 0.1.1 | v81 | 2 (two copies on one PC, LAN, automated) | All our mods and forks plus popular mods using the forks (37 packages) | Same, combined pack (`test-logs/2026-12-02-automated-2client-lan-combined-pack/`) | Client couldn't join: Diversity v81 Patch 81.1.0's unspawned posters (fixed in 81.1.1). Not this mod |
+| 2026-12-03 | 0.1.2 | v81 | 2 (two copies on one PC, LAN, automated) | Company R&D 0.5.5, Crew Expendable 0.1.3, Collider Fix 0.1.2, Suit Tailor 0.2.1, LazyMoons 0.1.0, MoreCompany | Same, our six mods together (`test-logs/2026-12-03-automated-2client-lan-our-six-mods/`) | Pass, 0 host/client differences |

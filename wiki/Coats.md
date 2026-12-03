@@ -2,9 +2,14 @@
 
 > **Spoilers:** this page explains how everything works.
 
+<details>
+<summary>Spoiler: every coat in one picture (part of the fun is finding them yourself)</summary>
+
 ![Twelve pegasi with different coats, including bay, dapple grey, spotted, pinto and two magical ones](https://raw.githubusercontent.com/9-7-8/LC_PegasusInAJar/main/docs/wiki-images/coats.jpg)
 
 *Painted by the mod's own code and rendered in Blender, not taken in the game. The wings are shrunk so you can see the coats. The horse is from [Pegasus](https://sketchfab.com/3d-models/pegasus-2e52fb6f83d145d09e8e32d57d24b404) by Erina eka syaharani, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod.*
+
+</details>
 
 **Every pegasus has its own coat number, and all its colours come from that number.** The number never changes, so it looks the same in its jar, outdoors and for everyone in the lobby. You can't choose or change it. Until the coat has been painted, which usually takes a moment, its body is one plain colour.
 

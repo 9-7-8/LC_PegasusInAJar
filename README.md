@@ -23,9 +23,14 @@ This README is for developers, modders and reviewers: what the mod does, how it 
 
 *Both were taken in the game by automatic tests. The second one used an extra light. The horse is from [Pegasus](https://sketchfab.com/3d-models/pegasus-2e52fb6f83d145d09e8e32d57d24b404) by Erina eka syaharani, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod. See [CREDITS.md](CREDITS.md).*
 
+<details>
+<summary>Spoiler: every coat in one picture (part of the fun is finding them yourself)</summary>
+
 ![Twelve pegasi with different coats](https://raw.githubusercontent.com/9-7-8/LC_PegasusInAJar/main/docs/wiki-images/coats.jpg)
 
 *Rendered in Blender, not taken in the game. The wings are shrunk, so you can see the coats. Same model credit as above.*
+
+</details>
 
 ## Contents
 
