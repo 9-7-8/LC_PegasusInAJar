@@ -42,7 +42,7 @@ New jars are empty, so you need to find a pegasus. If you'd rather start with on
 
 **Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_PegasusInAJar/tree/main/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
 
-**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has only been through our automated checks in the game, on Lethal Company v81, on one Windows PC, with one player (the host). They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it.
+**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has only been through our automated checks in the game, on Lethal Company v81, on one Windows PC, with one player (the host). They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it. 0.1.2 is the same code as 0.1.1 without the test code (now only in Debug builds); the 0.1.2 release DLL hasn't been run in the game.
 
 ### How a test run works
 
