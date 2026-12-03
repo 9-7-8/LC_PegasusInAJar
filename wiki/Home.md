@@ -33,4 +33,4 @@ This wiki covers version 0.1.0, the first release. Numbers are the default setti
 - Everyone in the lobby needs the mod, and the same version of it.
 - It needs BepInExPack and LethalLib.
 - **Nobody has tried it with other players yet.** If something breaks, please [open an issue](https://github.com/9-7-8/LC_PegasusInAJar/issues/new).
-- These pages were written from the mod's code, with AI help (Claude). Automatic one-player tests checked a lot of this in the game, but not all of it.
+- These pages were written from the mod's code. Automatic one-player tests checked a lot of this in the game, but not all of it.

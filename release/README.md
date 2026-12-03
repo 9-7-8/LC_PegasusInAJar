@@ -104,7 +104,7 @@ The code is GPL-3.0, and it's [on GitHub](https://github.com/9-7-8/LC_PegasusInA
 - [Bag](https://poly.pizza/m/Wq1JPPqHZS) by Quaternius, CC0, changed
 - Coat colours adapted from [Procedural Horse Coats](https://github.com/9-7-8/Procedural-Horse-Coats) by 9-7-8, used with permission
 
-CREDITS.md, inside the download, says what was changed. This is an unofficial fan mod, not connected to the game's developer. Most of it was made with Claude, an AI.
+CREDITS.md, inside the download, says what was changed. This is an unofficial fan mod, not connected to the game's developer.
 
 ## Testing
 

@@ -350,4 +350,4 @@ The code is GPL-3.0, see [LICENSE](LICENSE). The horse and jar models aren't, an
 - Coat colours adapted from [Procedural Horse Coats](https://github.com/9-7-8/Procedural-Horse-Coats).
 - Carrot, haynet, wing texture and sounds are made with code for this mod.
 
-Nothing from the game is included. This is an unofficial fan mod, not connected to the game's developer. Most of it was made with Claude, an AI.
+Nothing from the game is included. This is an unofficial fan mod, not connected to the game's developer.
