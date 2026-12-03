@@ -46,7 +46,7 @@ dll = os.path.join(src, "bin", "Release", "netstandard2.1", "PegasusInAJar.dll")
 found = test_code_in(dll)
 if found: sys.exit("test code in the release DLL, not packaging: " + ", ".join(found))
 print("release DLL: no test code")
-for s in glob.glob(os.path.join(src, "*.cs")) + [os.path.join(src, "Pegasus.csproj")] + glob.glob(os.path.join(src, "Resources", "*")):
+for s in glob.glob(os.path.join(src, "**", "*.cs"), recursive=True) + [os.path.join(src, "Pegasus.csproj")] + glob.glob(os.path.join(src, "Resources", "*")):
     assert os.path.getmtime(dll) >= os.path.getmtime(s), "build again: " + os.path.basename(s) + " is newer than the DLL"
 
 out = at("release", f"PegasusInAJar-{version}.zip")

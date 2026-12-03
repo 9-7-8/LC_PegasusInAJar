@@ -5,7 +5,7 @@ $asm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly("C:\Program Files (x86)\Ste
 $all = $asm.MainModule.GetTypes()
 $src = Join-Path (Split-Path $PSScriptRoot) "src\Pegasus"
 $bad = 0; $n = 0
-foreach ($file in Get-ChildItem $src -Filter *.cs) {
+foreach ($file in Get-ChildItem $src -Filter *.cs -Recurse | Where-Object FullName -NotMatch '[\\/](bin|obj)[\\/]') {
   $class = $null
   foreach ($line in Get-Content $file.FullName) {
     if ($line -match '^\s*\[HarmonyPatch\(typeof\((\w+)\)(?:, "(\w+)")?\)') { $class = $Matches[1]; $method = $Matches[2] }

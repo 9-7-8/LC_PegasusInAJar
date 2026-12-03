@@ -5,10 +5,10 @@
     <RollForward>LatestMajor</RollForward>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <!-- Coat.Describe is left out of the mod's release builds -->
+    <!-- every file in Coats/ uses no Unity; Coat.Describe is left out of the mod's release builds -->
     <DefineConstants>$(DefineConstants);COAT_PREVIEW</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\..\src\Pegasus\Coat.cs" />
+    <Compile Include="..\..\src\Pegasus\Coats\*.cs" />
   </ItemGroup>
 </Project>

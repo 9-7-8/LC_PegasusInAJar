@@ -72,7 +72,7 @@
 
   <!-- the self-test is test code: only in Debug builds, never in a release -->
   <ItemGroup Condition="'$(Configuration)' != 'Debug'">
-    <Compile Remove="SelfTest*.cs" />
+    <Compile Remove="SelfTest\**\*.cs" />
   </ItemGroup>
 
   <!-- this never copies itself into a profile -->

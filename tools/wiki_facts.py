@@ -18,7 +18,14 @@ SRC, WIKI = os.path.join(ROOT, "src", "Pegasus"), os.path.join(ROOT, "wiki")
 
 
 def load():
-    code = {f: open(os.path.join(SRC, f), encoding="utf-8").read().replace("\r\n", "\n") for f in os.listdir(SRC) if f.endswith(".cs") and not f.startswith("SelfTest")}
+    # every source file, by its name (each name is used once across the folders); the self-test isn't part of the mod
+    code = {}
+    for d, dirs, files in os.walk(SRC):
+        dirs[:] = [x for x in dirs if x not in ("bin", "obj", "SelfTest")]
+        for f in files:
+            if f.endswith(".cs"):
+                assert f not in code, "two source files are called " + f
+                code[f] = open(os.path.join(d, f), encoding="utf-8").read().replace("\r\n", "\n")
     wiki = {f: open(os.path.join(WIKI, f), encoding="utf-8").read().replace("\r\n", "\n") for f in os.listdir(WIKI) if f.endswith(".md")}
     return code, wiki
 

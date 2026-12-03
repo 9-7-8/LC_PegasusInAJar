@@ -1,6 +1,6 @@
 """Run inside Blender, with no file open: poses the exported pegasus with its own clips, with all 8 saddlebags on, to see if they fit.
 blender --background --factory-startup --disable-autoexec --python tools/bag_view.py -- OUT.png [clip:frame ...]
-The places come from Cargo.cs (BagPlaces), and each bag follows the same bone as in the game."""
+The places come from Riding/Cargo.cs (BagPlaces), and each bag follows the same bone as in the game."""
 import bpy, sys, os, struct, re, math
 import numpy as np
 from mathutils import Vector, Matrix, Quaternion
@@ -9,7 +9,7 @@ out, *poses = sys.argv[sys.argv.index("--") + 1:]
 poses = poses or ["idle:0", "gallop:8", "fly:0"]
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, "..", "src", "Pegasus")
 SCALE = 1.45
-code = open(os.path.join(SRC, "Cargo.cs"), encoding="utf-8").read()
+code = open(os.path.join(SRC, "Riding", "Cargo.cs"), encoding="utf-8").read()
 block = re.search(r"BagPlaces =\s*\{(.*?)\};", code, re.S).group(1)
 places = [tuple(float(x) for x in re.findall(r"-?\d+(?:\.\d+)?(?=f)", line)) for line in re.findall(r"new BagPlace\(([^)]*)\)", block)]
 tall = float(re.search(r"BagTall = ([\d.]+)f", code).group(1))
