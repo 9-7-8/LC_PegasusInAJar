@@ -61,7 +61,7 @@ Three store items, one terminal command and one creature:
 
 ## Settings
 
-BepInEx config `BepInEx/config/nine78.pegasusinajar.cfg`, 38 settings. This table is generated from the `Bind` calls in [`Plugin.cs`](src/Pegasus/Plugin.cs). The jar, saddlebag and carrot prices are read once, when the items are registered (restart after changing them); the hay price is read each time hay is bought. Settings are not synced over the network: each game reads its own file. Things the host decides (hunger, health, wild spawns, taming, throws, wandering, hay price) use the host's values; riding physics (`Riding` section) runs on the rider's game and uses theirs; keys and volume are per player.
+BepInEx config `BepInEx/config/nine78.pegasusinajar.cfg`, 38 settings. This table is generated from the `Bind` calls in [`Cfg.cs`](src/Pegasus/Cfg.cs). The jar, saddlebag and carrot prices are read once, when the items are registered (restart after changing them); the hay price is read each time hay is bought. Settings are not synced over the network: each game reads its own file. Things the host decides (hunger, health, wild spawns, taming, throws, wandering, hay price) use the host's values; riding physics (`Riding` section) runs on the rider's game and uses theirs; keys and volume are per player.
 
 | Section | Key | Type | Default | Range | What it does |
 |---|---|---|---|---|---|
@@ -112,27 +112,50 @@ The **host** owns every pegasus's data and decides everything that matters: who 
 
 ### Files
 
+Everything is in one namespace, `PegasusMod`; the folders group the files by feature. Each file holds one class (or one part of a `partial` class) with one job.
+
 | File | Job |
 |---|---|
-| [`Plugin.cs`](src/Pegasus/Plugin.cs) | BepInEx entry point and `Cfg` (all settings). `Awake` binds settings, registers with LethalConfig and Coroner if present, loads models, registers the network prefabs and shop items, applies every Harmony patch with `PatchAll`, and creates a hidden `DontDestroyOnLoad` runner object with the `Hud` |
-| [`Pegasus.cs`](src/Pegasus/Pegasus.cs) | `Pegasus` (one animal outdoors: movement, collision of its whole body against walls, landing, stamina, sounds, animations), `Area` (the moon's limits from its outdoor AI nodes and the ship), `Mind` (host-side wandering, going home, going to eat), `Findable` (clears LethalLib's `HideAndDontSave` flag on spawned copies so `FindObjectsOfType` sees them) |
-| [`Riding.cs`](src/Pegasus/Riding.cs) | The rider's side: reading input, steering, getting on and off (including finding gentle ground to step off onto), keeping the rider in the seat, the seated pose, interaction prompts |
-| [`Net.cs`](src/Pegasus/Net.cs) | `PegData` and `Store` (the host's list of every pegasus, saved), `Net` (named messages, the host's request handler, letting out, putting in, `PutAway`, `LeaveBehind`), `RoundPatches` (lobby, landing, leaving, saving hooks) |
-| [`Jar.cs`](src/Pegasus/Jar.cs) | The jar item (`GrabbableObject`): what's inside, opening and closing, the tiny pegasus, its saved state. Borrows the pickle jar's icon and sounds once the game's items exist |
-| [`Goods.cs`](src/Pegasus/Goods.cs) | Base class for used-up items, plus `Saddlebag` and `Carrot` |
-| [`Cargo.cs`](src/Pegasus/Cargo.cs) | Saddlebag contents: packing, taking out, unloading into the ship (with scrap credited to the player), dropping everything, weight |
-| [`Care.cs`](src/Pegasus/Care.cs) | `Care` (hunger, grazing, healing, damage, death) and `Haynet` (the net on the hull, the terminal command and store line) |
-| [`Wild.cs`](src/Pegasus/Wild.cs) | Spawning wild ones, taming, bucking, climbing and throwing |
-| [`Hazard.cs`](src/Pegasus/Hazard.cs) | Finding water, quicksand, deadly triggers and edges, and the checks `Mind` uses so it never wanders into them |
-| [`Storm.cs`](src/Pegasus/Storm.cs) | Lightning on pegasi and their bags; `Fox` (the kidnapper fox pulls its target off the pegasus) |
-| [`Hud.cs`](src/Pegasus/Hud.cs) | IMGUI: stamina, food and health bars, short messages, scan markers |
-| [`CompanyStay.cs`](src/Pegasus/CompanyStay.cs) | Company R&D integration |
-| [`CoronerSupport.cs`](src/Pegasus/CoronerSupport.cs), [`LethalConfigSupport.cs`](src/Pegasus/LethalConfigSupport.cs) | Soft integrations |
-| [`Model.cs`](src/Pegasus/Model.cs) | Loads `pegasus.bytes` and `jar.bytes` (formats described in `tools/export.py` and `tools/export_jar.py`), builds skinned meshes, plays and cross-fades the animation clips, hangs saddlebags from bones, and applies coats (texture painted on a worker thread, applied on the main thread) |
-| [`Coat.cs`](src/Pegasus/Coat.cs) | The coat painter. It uses no Unity types, so `tools/coat_preview` can run the same code outside the game |
-| [`Shapes.cs`](src/Pegasus/Shapes.cs) | Small models made of plain-coloured parts (saddlebag, carrot, haynet) |
-| [`Sounds.cs`](src/Pegasus/Sounds.cs) | Every sound is synthesised at start-up from a fixed seed; they play through the game's sound-effects volume and are not audible to enemies |
-| `SelfTest*.cs` | The in-game test driver. **Compiled only in Debug** (see [Building it](#building-it)) |
+| [`Plugin.cs`](src/Pegasus/Plugin.cs) | BepInEx entry point. `Awake` binds settings, registers with LethalConfig and Coroner if present, loads models, registers the network prefabs and shop items, applies every Harmony patch with `PatchAll`, and creates a hidden `DontDestroyOnLoad` runner object with the `Hud` |
+| [`Cfg.cs`](src/Pegasus/Cfg.cs) | `Cfg`: every setting (`Plugin.C`) |
+| **`Creature/`** | **One pegasus outdoors** |
+| [`Pegasus.cs`](src/Pegasus/Creature/Pegasus.cs) | `Pegasus`: its state, starting and ending, the frame update, following the state it hears from others, messages and sounds for what changed, animations and beats |
+| [`PegasusBody.cs`](src/Pegasus/Creature/PegasusBody.cs) | `Pegasus` (second part): movement, collision of its whole body against walls, the ground under it, landing, the moon's limits |
+| [`Mind.cs`](src/Pegasus/Creature/Mind.cs) | `Mind`: host-side wandering, going home, going to eat, staying out of hazards |
+| [`Area.cs`](src/Pegasus/Creature/Area.cs) | `Area`: the moon's limits from its outdoor AI nodes and the ship |
+| [`Hazard.cs`](src/Pegasus/Creature/Hazard.cs) | Finding water, quicksand, deadly triggers and edges, and the checks `Mind` uses so it never wanders into them |
+| [`Findable.cs`](src/Pegasus/Creature/Findable.cs) | Clears LethalLib's `HideAndDontSave` flag on spawned copies so `FindObjectsOfType` sees them (pegasus, jar and goods prefabs) |
+| **`Care/`** | **Food, health, taming and weather** |
+| [`Care.cs`](src/Pegasus/Care/Care.cs) | `Care`: hunger, grazing, healing, damage, death, and the patches that pass a rider's hits on to the pegasus |
+| [`Haynet.cs`](src/Pegasus/Care/Haynet.cs) | `Haynet`: the net on the hull, the terminal command and store line |
+| [`Wild.cs`](src/Pegasus/Care/Wild.cs) | Spawning wild ones, taming, bucking, climbing and throwing |
+| [`Storm.cs`](src/Pegasus/Care/Storm.cs) | Lightning on pegasi and their bags; `Fox` (the kidnapper fox pulls its target off the pegasus) |
+| **`Riding/`** | **The rider's side** |
+| [`Riding.cs`](src/Pegasus/Riding/Riding.cs) | Reading input, steering, getting on and off (including finding gentle ground to step off onto), keeping the rider in the seat, the seated pose, interaction prompts |
+| [`Cargo.cs`](src/Pegasus/Riding/Cargo.cs) | Saddlebag contents: packing, taking out, unloading into the ship (with scrap credited to the player), dropping everything, weight |
+| **`Items/`** | **Things you buy and carry** |
+| [`Jar.cs`](src/Pegasus/Items/Jar.cs) | The jar item (`GrabbableObject`): what's inside, opening and closing, the tiny pegasus, its saved state. Borrows the pickle jar's icon and sounds once the game's items exist |
+| [`Goods.cs`](src/Pegasus/Items/Goods.cs) | Base class for used-up items, plus `Saddlebag` and `Carrot` |
+| **`Network/`** | **Messages, saving and the round** |
+| [`Net.cs`](src/Pegasus/Network/Net.cs) | `Net`: the named messages, reading and sending them, and asking the host to act |
+| [`NetHost.cs`](src/Pegasus/Network/NetHost.cs) | `Net` (second part): the host's request handler, letting out, putting in, `PutAway`, `LeaveBehind` |
+| [`PegData.cs`](src/Pegasus/Network/PegData.cs) | One pegasus's saved details |
+| [`Store.cs`](src/Pegasus/Network/Store.cs) | The host's list of every pegasus, and saving and loading it |
+| [`RoundPatches.cs`](src/Pegasus/Network/RoundPatches.cs) | Lobby, landing, leaving and saving hooks |
+| **`Display/`** | **What you see and hear** |
+| [`Model.cs`](src/Pegasus/Display/Model.cs) | Loads `pegasus.bytes` and `jar.bytes` (formats described in `tools/export.py` and `tools/export_jar.py`), builds skinned meshes, hangs saddlebags from bones, and applies coats (texture painted on a worker thread, applied on the main thread) |
+| [`PegAnim.cs`](src/Pegasus/Display/PegAnim.cs) | Plays and cross-fades the animation clips on one pegasus |
+| [`Shapes.cs`](src/Pegasus/Display/Shapes.cs) | Small models made of plain-coloured parts (saddlebag, carrot, haynet) |
+| [`Sounds.cs`](src/Pegasus/Display/Sounds.cs) | Every sound is synthesised at start-up from a fixed seed; they play through the game's sound-effects volume and are not audible to enemies |
+| [`Hud.cs`](src/Pegasus/Display/Hud.cs) | IMGUI: stamina, food and health bars, short messages, scan markers |
+| **`Coats/`** | **The coat painter.** Nothing here uses Unity, so `tools/coat_preview` compiles the same files outside the game |
+| [`Coat.cs`](src/Pegasus/Coats/Coat.cs) | One coat from its number: colour, dilution, pattern, markings, and painting the texture |
+| [`CoatMap.cs`](src/Pegasus/Coats/CoatMap.cs) | Where each texture pixel is on the body, and which part it's on |
+| [`BodyNoise.cs`](src/Pegasus/Coats/BodyNoise.cs) | Noise from a place on the body, so patterns cross the texture's seams |
+| **`Compat/`** | **Other mods** |
+| [`CompanyStay.cs`](src/Pegasus/Compat/CompanyStay.cs) | Company R&D integration |
+| [`CoronerSupport.cs`](src/Pegasus/Compat/CoronerSupport.cs), [`LethalConfigSupport.cs`](src/Pegasus/Compat/LethalConfigSupport.cs) | Soft integrations |
+| **`SelfTest/`** | The in-game test driver. **Compiled only in Debug** (see [Building it](#building-it)) |
 
 ### Flow
 
@@ -219,7 +242,7 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 ## Building it
 
 - Requirements: .NET SDK (the project targets netstandard2.1), Lethal Company installed (references come from `Lethal Company_Data/Managed`, publicised by `BepInEx.AssemblyPublicizer.MSBuild`), and a Thunderstore Mod Manager profile with BepInEx and LethalLib (the `Profile` property, `HomeBase-dev` by default). LethalConfig and Coroner are compile-time references for the soft integrations: set `LethalConfigDll` and `CoronerDll` (environment or `-p:`) if the default profile paths don't exist. Paths in [`Pegasus.csproj`](src/Pegasus/Pegasus.csproj) will need changing on another computer.
-- `dotnet build -c Release src/Pegasus` builds what ships. Release builds exclude `SelfTest*.cs` and every `#if DEBUG` block, so they contain no test code.
+- `dotnet build -c Release src/Pegasus` builds what ships. Release builds exclude the `SelfTest/` folder and every `#if DEBUG` block, so they contain no test code.
 - `dotnet build -c Debug src/Pegasus` builds it with the self-test, which `tools/selftest.sh` uses.
 - The build never copies itself into a mod manager profile. `tools/selftest.sh` copies a Debug build into the dedicated test profile, and refuses to run while the game is open.
 - `python -I tools/package_release.py` builds Release, decompiles the whole DLL with `ilspycmd` and refuses to package if any test-code pattern (`SelfTest`, `--pegasus-`, the test-only helpers) is found, checks the version matches `Plugin.cs` and the changelog, checks the coats are locked, then writes `release/PegasusInAJar-<version>.zip` (manifest, icon, README, CHANGELOG, LICENSE, CREDITS, the DLL and the Coroner strings) and scans it for private names. It never uploads anything and never overwrites an existing package. `--check <dll>` runs only the test-code check.
