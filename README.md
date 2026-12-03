@@ -1,10 +1,21 @@
 # Pegasus in a Jar
 
-A Lethal Company mod: **a pegasus you keep in a jar, and ride outdoors.** Tame a wild one, give it saddlebags, and fly your scrap from the front door to the ship. Keep it fed, and put it back in its jar when you're done.
+A Lethal Company (v81) BepInEx mod: **a pegasus you keep in a jar, and ride outdoors.** Tame a wild one, give it saddlebags, and fly your scrap from the front door to the ship. Keep it fed, and put it back in its jar when you're done.
 
-**[Get it on Thunderstore](https://thunderstore.io/c/lethal-company/p/9_7_8/PegasusInAJar/).** Nobody has tried it with friends yet: see [Testing](#testing).
+This README is for developers, modders and reviewers: what the mod does, how it works, every game method it patches, and how it has been tested.
 
-**[Read the wiki](wiki/Home.md)** for how everything works (spoilers!).
+- **Players:** [Thunderstore page](https://thunderstore.io/c/lethal-company/p/9_7_8/PegasusInAJar/). Thunderstore page text: [release/README.md](release/README.md). Changes: [release/CHANGELOG.md](release/CHANGELOG.md).
+- **Wiki (spoilers):** [wiki/Home.md](wiki/Home.md).
+- **Status:** 0.1.2. Nobody has played it by hand, and it has had no human multiplayer test yet: see [Testing](#testing).
+
+| | |
+|---|---|
+| GUID | `nine78.pegasusinajar` |
+| Assembly | `PegasusInAJar.dll` (namespace `PegasusMod`), netstandard2.1 |
+| Hard dependencies | BepInEx 5 (BepInExPack 5.4.2305), [LethalLib](https://thunderstore.io/c/lethal-company/p/Evaisa/LethalLib/) 1.2.0 (`evaisa.lethallib`) |
+| Soft dependencies | LethalConfig (`ainavt.lc.lethalconfig`), Coroner (`com.elitemastereric.coroner`), Company R&D (`nine78.companyrnd`) |
+| Must every player have it? | Yes. It adds network prefabs (registered through LethalLib) and named messages |
+| Asset bundles | None. Models are custom binary files embedded in the DLL; sounds are generated in code |
 
 ![A player gliding on a pegasus with its wings spread, high above Experimentation](https://raw.githubusercontent.com/9-7-8/LC_PegasusInAJar/main/docs/wiki-images/gliding-in-game.jpg)
 
@@ -14,35 +25,212 @@ A Lethal Company mod: **a pegasus you keep in a jar, and ride outdoors.** Tame a
 
 ![Twelve pegasi with different coats](https://raw.githubusercontent.com/9-7-8/LC_PegasusInAJar/main/docs/wiki-images/coats.jpg)
 
-*Rendered in Blender, not taken in the game. The wings are shrunk, so you can see the coats. The horse is from [Pegasus](https://sketchfab.com/3d-models/pegasus-2e52fb6f83d145d09e8e32d57d24b404) by Erina eka syaharani, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod. See [CREDITS.md](CREDITS.md).*
+*Rendered in Blender, not taken in the game. The wings are shrunk, so you can see the coats. Same model credit as above.*
 
-## What's in it
+## Contents
 
-- **Wild pegasi:** any outdoor moon might have one, and riskier moons are likelier to. Feed it a carrot to tame it, or jump on and hope. It might climb up and throw you off, and **the fall can kill you**.
-- **The jar:** open it outdoors to let your pegasus out, then use it again near your pegasus to put it back. It's a tiny pegasus, flying around in there.
-- **Riding:** it moves as fast as a running player, on the ground and in the air, with momentum like a real horse. It can hover, but takes a while to stop. The weight of what you and its saddlebags are carrying slows it a quarter as much as it would slow you. Flying uses stamina.
-- **Wandering:** it stays within 40 m of its jar, and goes back exactly to it every 1 to 3 minutes. By itself, it stays out of water and quicksand, away from deadly places, and off the edge of the map. If its jar is in a hazard, it hovers above it. Scanning shows where it is and how it's doing, anywhere on the map.
-- **Saddlebags:** buy up to 8, and each holds one item, even a two-handed one. One key unloads them all into the ship.
-- **Hunger:** riding makes it hungry, and heavy loads make it hungrier. It grazes when you're not riding. For more, buy hay for the haynet on the outside of the ship. At 0%, nobody can ride it.
-- **Health:** hits on its rider hurt it, and it can die for good. If it's in the air, it lands you safely first. In storms, lightning can strike it if its rider or its bags have metal scrap.
-- **Names and coats:** each one has a name and its own coat. Bay, dapple grey, spotted, pinto and magical ones can all turn up. The colours are painted with code adapted from [Procedural Horse Coats](https://github.com/9-7-8/Procedural-Horse-Coats).
-- **With [Company R&D](https://github.com/9-7-8/company-rnd):** leave one at the Company, and it's still there when you come back.
+- [What it does](#what-it-does)
+- [Settings](#settings)
+- [How it works](#how-it-works)
+- [Game methods it patches](#game-methods-it-patches)
+- [Building it](#building-it)
+- [Testing](#testing)
+- [Known limits and compatibility](#known-limits-and-compatibility)
+- [Licence and credits](#licence-and-credits)
 
-**Leave one behind anywhere else, and it's gone for good.** The host can turn on a setting that puts pegasi into empty jars in the ship when you leave. It's off by default.
+## What it does
 
-New jars are empty, so you need to find a pegasus. If you'd rather start with one, turn on `NewJarsHaveAPegasus`.
+Three store items, one terminal command and one creature:
 
-## Known problems
+| Thing | How it's added | What it does |
+|---|---|---|
+| **Pegasus jar** | LethalLib shop item, `Jar.Price` credits | Holds one pegasus (or is empty). Using a full jar outdoors lets the pegasus out 2.5 m ahead; using an empty jar near your tame pegasus puts it back (not while it's ridden, dying, or has anything in its bags). Shows a tiny animated pegasus inside. Only opens outdoors. New jars are empty unless `NewJarsHaveAPegasus` is on |
+| **Saddlebag** | LethalLib shop item, `SaddlebagPrice` credits | Used on a tame pegasus, it's fitted (up to 8). Each bag holds one item, two-handed ones included. `BagKey` (default B) packs the held item, or takes the last one out with empty hands; `UnloadKey` (default U) empties every bag onto the ship's floor when the pegasus is within 12 m of the ship |
+| **Carrot** | LethalLib shop item, `CarrotPrice` credits | Feeds a tame pegasus `CarrotFood` %, or tames a wild one at once |
+| **Hay** | Terminal: `hay` or `buy hay` | Fills the haynet on the outside of the ship for `HayPrice`. A full net feeds an empty pegasus completely. It's also listed in the store. Hay left in the net disappears when the ship leaves |
+| **Pegasus** | Network prefab (`Pegasus_Pegasus`) | The animal itself, outdoors only |
 
-- Its wings can go through walls. The rest of its body can't, unless it's stuck on the way home with no rider, or its jar is right next to a wall. Its tail can too.
+- **Wild pegasi.** When the ship lands on a moon (never the Company), the host rolls once: the chance is interpolated by the moon's risk level from `ChanceOnSafestMoons` (D) to `ChanceOnRiskiestMoons` (S+++), unless `MoonChances` overrides that moon. At most one a day. It appears at an outdoor AI node away from the ship and hazards. Jumping on it tames it with `TameChance`, plus `TameChanceAfterEachThrow` for each earlier throw; otherwise it bucks, climbs to between `ThrowHeightAtLeast` and `ThrowHeightAtMost` above the ground and throws the rider, who takes the game's normal fall damage (deadly from about 31 m). A carrot tames it outright.
+- **Riding.** Look at it and press Interact (E). Move keys steer (it turns towards where you push, then goes the way it faces), Jump takes off and climbs, Crouch sinks; E gets off near the ground. Top speed is a running player's (`movementSpeed` x 2.25 x `Speed`), slowed by the rider's carry weight plus the bags' weight, at `WeightEffect` of the player's own slowdown. Acceleration and braking use the `SecondsTo...` settings; it can hover. Flying (hovering included) uses stamina (`FlyingSeconds`); with none left, too hungry, or dying, it glides down. Height is capped at `MaxHeight` above the highest outdoor AI node, and it slows and turns back near the moon's edges.
+- **Wandering.** With no rider, the host moves it: it wanders up to `Distance` from its jar, goes back exactly to it every `ReturnAfterAtLeast` to `ReturnAfterAtMost` seconds and waits there `WaitAtJar` seconds. It avoids water, quicksand, deadly or "send back" triggers, cliff edges and places with no ground below, keeping 1.5 m from them; flood water is re-checked during the day. If its jar is in a hazard, it hovers 2 m above it.
+- **Hunger and health.** Food and health run from 0 to 100 %. Riding uses `RidingHunger` per minute (doubling at 200 lb of load), idling in the air or at the Company `IdleHunger`; on the ground with no rider it grazes `GrazingPerTrip` spread over a trip; it walks to the haynet to eat when hungry. At 0 % food nobody can ride it. Damage to its rider also hurts it (hits from other players only with `CrewCanHurtIt`). It heals `HealingPerMinute` while more than half fed. At 0 health it glides down, lands its rider safely and dies for good; its bags and cargo stay where it died.
+- **Lightning.** In stormy weather, it can be targeted when its rider holds metal scrap or there is metal scrap in its bags (non-scrap metal in bags is ignored). The game's own warning, timing and strike are used; a strike that lands within 3.5 m of its back takes `LightningDamage` %. A roof or rock above takes the strike instead.
+- **Scan.** For 5 s after a scan, every tame pegasus on the map gets a marker with its name, distance, food and health (wild ones are left out).
+- **Coats and names.** Each pegasus gets a name from a fixed list and a random coat number; its colours (bay, dapple grey, spotted, pinto, "magical" and others) are derived deterministically from that number. The coats are locked: a number must always look the same, because saves keep only the number.
+- **Leaving.** A pegasus left outdoors when the ship leaves is gone for good, with any cargo dropped where it stood. With `PutAwayWhenLeaving`, the host first puts outdoor pegasi into empty jars in the ship (each one's own jar first). With Company R&D installed, pegasi left at the Company stay there instead (see [Integrations](#integrations)).
+
+## Settings
+
+BepInEx config `BepInEx/config/nine78.pegasusinajar.cfg`, 38 settings. This table is generated from the `Bind` calls in [`Plugin.cs`](src/Pegasus/Plugin.cs). The jar, saddlebag and carrot prices are read once, when the items are registered (restart after changing them); the hay price is read each time hay is bought. Settings are not synced over the network: each game reads its own file. Things the host decides (hunger, health, wild spawns, taming, throws, wandering, hay price) use the host's values; riding physics (`Riding` section) runs on the rider's game and uses theirs; keys and volume are per player.
+
+| Section | Key | Type | Default | Range | What it does |
+|---|---|---|---|---|---|
+| Jar | `Price` | int | `120` | 0 to 10000 | What a jar costs in the store. Restart the game after changing it. |
+| Jar | `NewJarsHaveAPegasus` | bool | `false` |  | New jars come with a tame pegasus inside, instead of being empty. With this on, you don't need to find and tame a wild one. |
+| Jar | `PutAwayWhenLeaving` | bool | `false` |  | When the ship leaves, pegasi that are still outdoors go into empty jars in the ship, one in each. Any without a jar are left behind. It doesn't do anything at the Company if Company R&D is installed, because they stay there. |
+| Riding | `Speed` | float | `1` | 0.1 to 5 | How fast it goes, compared with a running player who isn't carrying anything. It's the same on the ground and in the air. |
+| Riding | `WeightEffect` | float | `0.25` | 0 to 2 | How much weight slows it, compared with how much it slows a player. 0.25 = a quarter as much, so 105 lb leaves it at 80% speed. |
+| Riding | `SecondsToFullSpeed` | float | `1.5` | 0.1 to 10 | How long it takes to reach full speed. |
+| Riding | `SecondsToStopOnGround` | float | `1.5` | 0.1 to 10 | How long it takes to stop from full speed on the ground. |
+| Riding | `SecondsToStopInAir` | float | `3.5` | 0.1 to 20 | How long it takes to stop from full speed in the air, before it hovers. |
+| Riding | `TurnOnGround` | float | `120` | 10 to 720 | How fast it turns on the ground, in degrees a second. |
+| Riding | `TurnInAir` | float | `75` | 10 to 720 | How fast it turns in the air, in degrees a second. |
+| Riding | `ClimbSpeed` | float | `0.6` | 0.1 to 2 | How fast it rises and sinks, compared with how fast it goes forwards. |
+| Riding | `FlyingSeconds` | float | `90` | 1 to 3600 | How long it can stay in the air, including hovering. When it runs out, it glides down. |
+| Riding | `RestSeconds` | float | `30` | 1 to 3600 | How long it takes to get all its stamina back on the ground. |
+| Riding | `MaxHeight` | float | `60` | 5 to 300 | How far above the highest outdoor monster point on the moon it can fly (m). |
+| Saddlebags | `SaddlebagPrice` | int | `60` | 0 to 10000 | What a saddlebag costs in the store. Restart the game after changing it. |
+| Saddlebags | `BagKey` | Key | `B` |  | The key that puts what you're holding in a saddlebag. With empty hands, it takes the last item out. Each player can choose their own. |
+| Saddlebags | `UnloadKey` | Key | `U` |  | The key that unloads every saddlebag into the ship, when the pegasus is close to it. Each player can choose their own. |
+| Food and health | `RidingHunger` | float | `12` | 0 to 100 | How much of its food it uses each minute while it's being ridden with no weight (%). It's twice as much at 200 lb, and keeps going up after that. |
+| Food and health | `IdleHunger` | float | `2` | 0 to 100 | How much of its food it uses each minute when nobody is riding it and it can't graze: in the air, or at the Company (%). |
+| Food and health | `GrazingPerTrip` | float | `50` | 0 to 1000 | How much food it would get from grazing for a whole trip, after its normal hunger (%). It grazes when nobody is riding it and it's on the ground, but never at the Company. |
+| Food and health | `HayPrice` | int | `50` | 0 to 10000 | What it costs to fill the haynet. A full net can feed an empty pegasus completely, or be shared. |
+| Food and health | `CarrotPrice` | int | `30` | 0 to 10000 | What a carrot costs in the store. Restart the game after changing it. |
+| Food and health | `CarrotFood` | float | `10` | 0 to 100 | How much food a carrot gives a tame pegasus (%). It tames a wild one instead. |
+| Food and health | `HealingPerMinute` | float | `5` | 0 to 100 | How much health it gets back each minute when it's more than half full (%). |
+| Food and health | `LightningDamage` | float | `80` | 0 to 100 | How much health lightning takes when it strikes the pegasus (%). Anyone close by is hurt or killed by it as usual. |
+| Food and health | `CrewCanHurtIt` | bool | `false` |  | Hits from other players on its rider hurt it too. |
+| Wild pegasi | `ChanceOnSafestMoons` | float | `3` | 0 to 100 | The chance each day that there's a wild pegasus on a moon with the safest risk level, D (%). Moons in between get a chance in between. There's never more than one a day, and never any at the Company. |
+| Wild pegasi | `ChanceOnRiskiestMoons` | float | `15` | 0 to 100 | The same, for a moon with the riskiest level, S+++ (%). |
+| Wild pegasi | `MoonChances` | string | `""` |  | Your own chances for some moons, which replace the ones above. For example: Experimentation:10, March:0 |
+| Wild pegasi | `TameChance` | float | `25` | 0 to 100 | The chance that jumping on a wild one tames it the first time (%). |
+| Wild pegasi | `TameChanceAfterEachThrow` | float | `15` | 0 to 100 | How much that chance goes up each time it throws someone off (%). Jumping off early doesn't change it. |
+| Wild pegasi | `ThrowHeightAtLeast` | float | `18` | 0 to 100 | The lowest it climbs before it throws its rider off (m). The fall does normal damage: the game starts hurting you at about 19 m, and about 31 m kills you. |
+| Wild pegasi | `ThrowHeightAtMost` | float | `34` | 0 to 100 | The highest it climbs before it throws its rider off (m). |
+| Sounds | `Volume` | float | `0.6` | 0 to 1 | How loud its sounds are. 0 turns them off. Each player can choose their own, and monsters can't hear them. |
+| Wandering | `Distance` | float | `40` | 2 to 200 | How far it goes from its jar when nobody is riding it, in any direction (m). |
+| Wandering | `ReturnAfterAtLeast` | float | `60` | 5 to 3600 | The shortest time before it goes back to its jar (seconds). |
+| Wandering | `ReturnAfterAtMost` | float | `180` | 5 to 3600 | The longest time before it goes back to its jar (seconds). |
+| Wandering | `WaitAtJar` | float | `10` | 0 to 600 | How long it stays by its jar each time it's back (seconds). |
+
+## How it works
+
+### Authority
+
+The **host** owns every pegasus's data and decides everything that matters: who rides, what's in each jar and each saddlebag, food, health, taming, deaths and saving. **Movement** belongs to whoever is riding (the rider's game simulates it and sends its state); with no rider, the host moves it. Every other game interpolates towards the last state it heard. Clients send requests; the host validates them (distance, who is riding, whether it's wild, dying and so on) before acting.
+
+### Files
+
+| File | Job |
+|---|---|
+| [`Plugin.cs`](src/Pegasus/Plugin.cs) | BepInEx entry point and `Cfg` (all settings). `Awake` binds settings, registers with LethalConfig and Coroner if present, loads models, registers the network prefabs and shop items, applies every Harmony patch with `PatchAll`, and creates a hidden `DontDestroyOnLoad` runner object with the `Hud` |
+| [`Pegasus.cs`](src/Pegasus/Pegasus.cs) | `Pegasus` (one animal outdoors: movement, collision of its whole body against walls, landing, stamina, sounds, animations), `Area` (the moon's limits from its outdoor AI nodes and the ship), `Mind` (host-side wandering, going home, going to eat), `Findable` (clears LethalLib's `HideAndDontSave` flag on spawned copies so `FindObjectsOfType` sees them) |
+| [`Riding.cs`](src/Pegasus/Riding.cs) | The rider's side: reading input, steering, getting on and off (including finding gentle ground to step off onto), keeping the rider in the seat, the seated pose, interaction prompts |
+| [`Net.cs`](src/Pegasus/Net.cs) | `PegData` and `Store` (the host's list of every pegasus, saved), `Net` (named messages, the host's request handler, letting out, putting in, `PutAway`, `LeaveBehind`), `RoundPatches` (lobby, landing, leaving, saving hooks) |
+| [`Jar.cs`](src/Pegasus/Jar.cs) | The jar item (`GrabbableObject`): what's inside, opening and closing, the tiny pegasus, its saved state. Borrows the pickle jar's icon and sounds once the game's items exist |
+| [`Goods.cs`](src/Pegasus/Goods.cs) | Base class for used-up items, plus `Saddlebag` and `Carrot` |
+| [`Cargo.cs`](src/Pegasus/Cargo.cs) | Saddlebag contents: packing, taking out, unloading into the ship (with scrap credited to the player), dropping everything, weight |
+| [`Care.cs`](src/Pegasus/Care.cs) | `Care` (hunger, grazing, healing, damage, death) and `Haynet` (the net on the hull, the terminal command and store line) |
+| [`Wild.cs`](src/Pegasus/Wild.cs) | Spawning wild ones, taming, bucking, climbing and throwing |
+| [`Hazard.cs`](src/Pegasus/Hazard.cs) | Finding water, quicksand, deadly triggers and edges, and the checks `Mind` uses so it never wanders into them |
+| [`Storm.cs`](src/Pegasus/Storm.cs) | Lightning on pegasi and their bags; `Fox` (the kidnapper fox pulls its target off the pegasus) |
+| [`Hud.cs`](src/Pegasus/Hud.cs) | IMGUI: stamina, food and health bars, short messages, scan markers |
+| [`CompanyStay.cs`](src/Pegasus/CompanyStay.cs) | Company R&D integration |
+| [`CoronerSupport.cs`](src/Pegasus/CoronerSupport.cs), [`LethalConfigSupport.cs`](src/Pegasus/LethalConfigSupport.cs) | Soft integrations |
+| [`Model.cs`](src/Pegasus/Model.cs) | Loads `pegasus.bytes` and `jar.bytes` (formats described in `tools/export.py` and `tools/export_jar.py`), builds skinned meshes, plays and cross-fades the animation clips, hangs saddlebags from bones, and applies coats (texture painted on a worker thread, applied on the main thread) |
+| [`Coat.cs`](src/Pegasus/Coat.cs) | The coat painter. It uses no Unity types, so `tools/coat_preview` can run the same code outside the game |
+| [`Shapes.cs`](src/Pegasus/Shapes.cs) | Small models made of plain-coloured parts (saddlebag, carrot, haynet) |
+| [`Sounds.cs`](src/Pegasus/Sounds.cs) | Every sound is synthesised at start-up from a fixed seed; they play through the game's sound-effects volume and are not audible to enemies |
+| `SelfTest*.cs` | The in-game test driver. **Compiled only in Debug** (see [Building it](#building-it)) |
+
+### Flow
+
+1. **Load** (`Plugin.Awake`): settings, integrations, models, prefabs `Pegasus_Pegasus`, `Pegasus_Jar`, `Pegasus_Saddlebag`, `Pegasus_Carrot` (LethalLib `NetworkPrefabs`), shop items (LethalLib `Items.RegisterShopItem`), Harmony.
+2. **Lobby** (`StartOfRound.Awake` prefix): clears the live list; the host loads `Store` from the save file *before* the ship's items load, so jars can be told what's inside. `StartOfRound.Start` postfix: registers the named-message handlers, borrows the pickle jar's icon and sounds, builds this game's haynet.
+3. **Landing** (`StartOfRound.OnShipLandedMiscEvents` postfix): works out the moon's limits, clears the hazard cache, and the host rolls for a wild pegasus. With Company R&D at the Company, pegasi that stayed there are let out again about 3.5 s after the level loads (after Company R&D has restored its items).
+4. **Round:** the rider's game steers; the host runs wandering, hunger, health, taming and the haynet, and handles requests. Clients ask for the details of any pegasus or jar they haven't heard about (`ask`, `askjar`).
+5. **Leaving** (`StartOfRound.ShipHasLeft` postfix, and `RoundManager.DespawnPropsAtEndOfRound` prefix so jars still exist): the haynet is emptied; the host runs `PutAway` if enabled, then `LeaveBehind`: at the Company with Company R&D, pegasi are remembered (`Stays`) and jars kept there marked (`Kept`); anywhere else they're removed from `Store`. Riders are dismounted, cargo dropped, and the network objects despawned.
+6. **Save** (`GameNetworkManager.SaveGame` prefix, host only): only in orbit (`inShipPhase`), because the game only saves the ship's items then. It prunes `Store` to pegasi in a jar on the ship or kept at the Company, then writes it. A save during a visit is skipped on purpose, so after a crash or quit everything goes back to the last orbit save.
+7. **Fired** (`StartOfRound.playersFiredGameOver` prefix, host): pegasi staying at the Company are dropped from the save, unless Company R&D's `Getting fired / KeepScrap` keeps stored items.
+
+### Saving
+
+Two ES3 keys in the current save file, written by the host:
+
+| Key | Value |
+|---|---|
+| `Pegasus_Pegasi` | JSON list of `PegData`: `Id`, `Name`, `Coat`, `Stamina`, `Food`, `Health`, `Bags`, `Wild`, `Tries`, `Stays`, `Kept`, `X`, `Y`, `Z`, `Yaw` |
+| `Pegasus_NextId` | The next pegasus number |
+
+A jar saves one integer through the game's own item save data: above 0 is the pegasus inside, -1 is empty, and -2 or less is empty but home to pegasus 1, 2, 3...
+
+### Networking
+
+All traffic uses Netcode `CustomMessagingManager` named messages. JSON payloads (`Msg`, serialised with Newtonsoft.Json) unless noted.
+
+| Message | Direction | Delivery | Content |
+|---|---|---|---|
+| `Pegasus.Act` | client to host (the host calls its handler directly for itself) | reliable sequenced | A request: `ask`, `askjar`, `ride`, `bail`, `thrown`, `hurt`, `load`, `takeout`, `unload`, `fit`, `feed`, `hay`, `off`, `open`, `close` |
+| `Pegasus.Info` | host to clients | reliable sequenced | One pegasus's rider, `PegData`, bag contents, items dropped, dying/dead state, taming state |
+| `Pegasus.Jar` | host to clients | reliable sequenced | A jar's contents (pegasus number and its `PegData`) |
+| `Pegasus.Care` | host to clients | reliable sequenced | Food and health |
+| `Pegasus.Hay` | host to clients | reliable sequenced | How much hay is in the net |
+| `Pegasus.Away` | host to clients | reliable sequenced | How many pegasi `PutAway` put into jars (an int), for the message |
+| `Pegasus.State` | mover to host, host to everyone else | **unreliable** sequenced | Binary: network id, position, velocity, yaw, in-air flag, stamina. The host only accepts it from the current rider; NaN or infinite values are dropped |
+
+Riding does not use the game's seated flags (`inSpecialInteractAnimation`, `inVehicleAnimation`): they change how enemies treat the rider and block items and scanning. Only `disableMoveInput` is set, and the `LateUpdate` patches keep the rider in the seat on every game.
+
+### Assets
+
+Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasus.bytes` (mesh, skeleton, animation clips), `jar.bytes`, `bag.bytes`, `carrot.bytes`, `haynet.bytes`, `wings.jpg`, `saddlebag_icon.png`, `carrot_icon.png`. There is no Unity project and no asset bundle. Materials are made at run time from the game's own shaders once they're loaded. The jar, saddlebag and carrot borrow the game's own item sounds; the jar also borrows the pickle jar's icon. The pipeline that makes the `.bytes` files is in `tools/` (Blender 4.4): `rig.py` joins the skeletons, `clips.py` makes the animations, `export.py`, `export_jar.py` and `export_goods.py` export; `make_wings.py` paints the wing texture with code.
+
+### Integrations
+
+- **LethalConfig** (soft). Every setting is added with a matching control (ranged numbers as sliders, bools as checkboxes, keys as enum dropdowns, text as input fields) and its description; all are marked "requires restart". Only `LethalConfigSupport.Register` touches LethalConfig types, behind a `Chainloader.PluginInfos` check and `NoInlining`, so the mod loads without it.
+- **Coroner** (soft). Registers three causes of death: `DeathPegasusTaming` (gravity death within 15 s of leaving a wild pegasus in the air), `DeathPegasusFellOff` (the same for a tame one) and `DeathPegasusLightning` (blast, electrocution or burning within 3 s and 12 m of a strike on a pegasus). A prefix on `PlayerControllerB.KillPlayer` sets the cause on the dying player's own game. The text lines ship in `BepInEx/config/EliteMasterEric-Coroner/Strings_en-us_pegasusinajar.xml` (source: [release/coroner](release/coroner)).
+- **[Company R&D](https://github.com/9-7-8/company-rnd)** (soft). At the Company, Company R&D keeps items left there; this mod keeps the pegasi to match (`CompanyStay`): outdoor pegasi are remembered with their position and put back on the next visit, and jars Company R&D keeps are marked `Kept`. It reads Company R&D's `Getting fired / KeepScrap` setting from its config for the fired case. No Company R&D types are referenced.
+- **Enemies.** Hits on the rider are detected through `DamagePlayer`, so any enemy works. The kidnapper fox (`BushWolfEnemy`) is checked by the host and pulls its target off the pegasus. Riders stay normal players to the game; while an enemy has a rider in a kill animation (`inAnimationWithEnemy`), the seat is not enforced. None of this has been tested with real enemies.
+
+## Game methods it patches
+
+**22 game methods, 27 patches.** Generated from the built Release DLL (`PegasusInAJar.dll` 0.1.2) with a Mono.Cecil inventory of Harmony attributes, manual `Harmony.Patch` calls and MonoMod `On.`/`IL.` hooks, and checked against the `[HarmonyPatch]` attributes in the source. All are Harmony attribute patches applied by one `Harmony.PatchAll` in `Plugin.Awake`. There are **no transpilers, no manual patches and no MonoMod hooks**. `PlayerControllerB` is in `GameNetcodeStuff`; the other types are in the global namespace of `Assembly-CSharp`. The Coroner prefix is applied whether or not Coroner is installed, but returns at once without it.
+
+| # | Game method | Patch | Can skip the original? | Patch method | Why |
+|---|---|---|---|---|---|
+| 1 | `PlayerControllerB::DamagePlayerFromOtherClientClientRpc` | Prefix | No | `Care/HurtPatches.Before` | Marks that the damage now being applied came from another player (sets a flag) |
+| 1 | `PlayerControllerB::DamagePlayerFromOtherClientClientRpc` | Finalizer | No | `Care/HurtPatches.After` | Clears that flag even if the RPC throws; passes the exception through unchanged |
+| 2 | `PlayerControllerB::DamagePlayer` | Prefix | No | `Care/HurtPatches.Damage` | Records the local player's health and the pegasus they're riding before the hit |
+| 2 | `PlayerControllerB::DamagePlayer` | Postfix | No | `Care/HurtPatches.Damaged` | If the rider really lost health (or died), asks the host to hurt the pegasus by the same amount; hits from other players only with `CrewCanHurtIt` |
+| 3 | `Terminal::ParsePlayerSentence` | Prefix | Yes (returns bool) | `Haynet/TerminalPatches.Buy` | `HarmonyPriority.High`. If the typed text is exactly `hay` or `buy hay` (and no confirmation is pending), returns its own node and **skips the original**; otherwise runs the original |
+| 4 | `Terminal::TextPostProcess` | Prefix | No | `Haynet/TerminalPatches.List` | Adds the hay line after `[buyableItemsList]` on the store page |
+| 5 | `StartOfRound::playersFiredGameOver` | Prefix | No | `CompanyStay/FiredPatch.Prefix` | Host: when the crew is fired, forgets pegasi staying at the Company unless Company R&D keeps stored items, then saves |
+| 6 | `PlayerControllerB::KillPlayer` | Prefix | No | `CoronerSupport/Patches.Before` | Only when Coroner is installed: sets a pegasus cause of death on the local player's game (taming throw, falling off, lightning) |
+| 7 | `HUDManager::PingScan_performed` | Prefix | No | `Hud/ScanPatch.Prefix` | Remembers `playerPingingScan` before the scan input is handled |
+| 7 | `HUDManager::PingScan_performed` | Postfix | No | `Hud/ScanPatch.Postfix` | If a scan really started, shows the pegasus markers for 5 s |
+| 8 | `StartOfRound::Awake` | Prefix | No | `RoundPatches.Early` | Clears the live list; host loads the saved pegasi before the ship's items (and jars) load |
+| 9 | `StartOfRound::Start` | Postfix | No | `RoundPatches.Begin` | Registers the named-message handlers, borrows the pickle jar's icon and sounds, builds the haynet |
+| 10 | `StartOfRound::OnShipLandedMiscEvents` | Postfix | No | `RoundPatches.Landed` | Works out the moon's limits, forgets cached hazards, host rolls for a wild pegasus |
+| 11 | `StartOfRound::ShipHasLeft` | Postfix | No | `RoundPatches.Left` | Empties the haynet; host puts away or leaves behind pegasi still outdoors |
+| 12 | `RoundManager::DespawnPropsAtEndOfRound` | Prefix | No | `RoundPatches.Cleared` | Same leave-behind pass, before the game despawns what was left outside, so jars still exist to check |
+| 13 | `GameNetworkManager::SaveGame` | Prefix | No | `RoundPatches.Saving` | Host, in orbit only: prunes and writes the saved pegasi (`Pegasus_Pegasi`, `Pegasus_NextId`) |
+| 14 | `PlayerControllerB::LateUpdate` | Prefix | No | `Riding/Patches.KeepOn` | Puts every rider in their seat before the game places the camera; for the local rider, zeroes fall value and external forces |
+| 14 | `PlayerControllerB::LateUpdate` | Postfix | No | `Riding/Patches.SitDown` | After the game's animation: seated pose (legs around the pegasus, hips facing forward, only chest and head follow the look) |
+| 15 | `PlayerControllerB::Jump_performed` | Prefix | Yes (returns bool) | `Riding/Patches.NoJump` | **Skips the original** for the local rider (Jump climbs instead) |
+| 16 | `PlayerControllerB::Crouch_performed` | Prefix | Yes (returns bool) | `Riding/Patches.NoCrouch` | **Skips the original** for the local rider (Crouch sinks instead) |
+| 17 | `PlayerControllerB::Interact_performed` | Prefix | Yes (returns bool) | `Riding/Patches.Interact` | **Skips the original** when E is used to get on, get off, or jump off a wild one; otherwise runs it |
+| 18 | `PlayerControllerB::SetHoverTipAndCurrentInteractTrigger` | Postfix | No | `Riding/Patches.ShowTip` | If the game shows no tip, shows the pegasus prompts (ride, jump on, saddlebag keys) |
+| 19 | `PlayerControllerB::TeleportPlayer` | Prefix | No | `Riding/Patches.Teleported` | Something else moved the local rider (teleporter etc.): dismounts them |
+| 20 | `StormyWeather::Update` | Prefix | No | `Storm/Patches.Before` | Remembers the metal object the storm is aiming at (the game forgets it as it strikes) |
+| 20 | `StormyWeather::Update` | Postfix | No | `Storm/Patches.After` | Host: drops the target if it's non-scrap metal packed in a saddlebag |
+| 21 | `StormyWeather::PlayThunderEffects` | Postfix | No | `Storm/Patches.Strike` | Host: after a real targeted strike, hurts the pegasus if the strike landed within 3.5 m of its back |
+| 22 | `StormyWeather::SetStaticElectricityWarning` | Postfix | No | `Storm/Patches.Warn` | Shows a warning to the rider and anyone within 30 m when the static warning is on an item hidden in a bag |
+
+## Building it
+
+- Requirements: .NET SDK (the project targets netstandard2.1), Lethal Company installed (references come from `Lethal Company_Data/Managed`, publicised by `BepInEx.AssemblyPublicizer.MSBuild`), and a Thunderstore Mod Manager profile with BepInEx and LethalLib (the `Profile` property, `HomeBase-dev` by default). LethalConfig and Coroner are compile-time references for the soft integrations: set `LethalConfigDll` and `CoronerDll` (environment or `-p:`) if the default profile paths don't exist. Paths in [`Pegasus.csproj`](src/Pegasus/Pegasus.csproj) will need changing on another computer.
+- `dotnet build -c Release src/Pegasus` builds what ships. Release builds exclude `SelfTest*.cs` and every `#if DEBUG` block, so they contain no test code.
+- `dotnet build -c Debug src/Pegasus` builds it with the self-test, which `tools/selftest.sh` uses.
+- The build never copies itself into a mod manager profile. `tools/selftest.sh` copies a Debug build into the dedicated test profile, and refuses to run while the game is open.
+- `python -I tools/package_release.py` builds Release, decompiles the whole DLL with `ilspycmd` and refuses to package if any test-code pattern (`SelfTest`, `--pegasus-`, the test-only helpers) is found, checks the version matches `Plugin.cs` and the changelog, checks the coats are locked, then writes `release/PegasusInAJar-<version>.zip` (manifest, icon, README, CHANGELOG, LICENSE, CREDITS, the DLL and the Coroner strings) and scans it for private names. It never uploads anything and never overwrites an existing package. `--check <dll>` runs only the test-code check.
+- `tools/check_patches.ps1` checks that every game method the mod patches still exists in the game's `Assembly-CSharp.dll`.
+- The models' original downloads aren't in this repo. To rebuild the animations, get them from the links in [CREDITS.md](CREDITS.md), then use Blender 4.4 with `--background --factory-startup --disable-autoexec` (never turn on scripts in the downloaded files). `tools/coat_preview` paints coats without the game.
 
 ## Testing
 
+**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has been through our automated checks in the game, on Lethal Company v81, on one Windows PC, mostly with one player (the host), plus automated two-client LAN checks. They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it. 0.1.2 is the same code as 0.1.1 without the test code (now only in Debug builds); the 0.1.2 release DLL hasn't been run in the game.
+
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_PegasusInAJar/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
-
-**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_PegasusInAJar/tree/main/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
-
-**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has only been through our automated checks in the game, on Lethal Company v81, on one Windows PC, with one player (the host). They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it. 0.1.2 is the same code as 0.1.1 without the test code (now only in Debug builds); the 0.1.2 release DLL hasn't been run in the game.
 
 ### How a test run works
 
@@ -72,6 +260,13 @@ Some of what was measured:
 - **Hazards:** in 210 seconds of wandering, it was never in a hazard or over nothing. Without the new checks, many of the places on the ground it could have chosen were in hazards (143 of 297 near water on March).
 - **Getting off on steep ground:** a player put straight on a steep slope slid 6.7 m or more in 1.5 seconds. Getting off there put them on gentler ground, and they didn't slide.
 
+### Automated two-client LAN checks
+
+[test-logs/](test-logs): two copies of the game on one PC, connected over LAN and driven by a test plugin that lives only in test profiles. The host lands, brings a piece of scrap to the ship and takes off; the client joins, dies on the moon and is alive again in orbit. Each folder has a `summary.md` and both sides' logs. They catch basic multiplayer errors; **they are not human play, and don't count as a multiplayer test.**
+
+- [2026-12-02-automated-2client-lan](test-logs/2026-12-02-automated-2client-lan): Pegasus in a Jar 0.1.1. Result: PASS (one `NullReferenceException` on each side, at the main menu).
+- [2026-12-02-automated-2client-lan-combined-pack](test-logs/2026-12-02-automated-2client-lan-combined-pack): all our mods and forks together, with Pegasus in a Jar 0.1.1. Result: PROBLEMS; the client never joined, so the run didn't complete.
+
 ### Not tested
 
 - playing with other people
@@ -85,14 +280,74 @@ Some of what was measured:
 - the Coroner death lines in a real death (being thrown off, falling off, lightning): they were loaded, but none of those deaths has happened in a test
 - the LethalConfig menu itself, opened and changed by hand
 
-Every run and its result: [TESTING.md](TESTING.md).
+### Every test run
 
-## Building it
+Copied from [TESTING.md](TESTING.md), which also has a summary by version. Every run was with one player, the host. Launches that never started (not enough memory) aren't listed. The crash and quit test is four launches; where the records give them together, they're one row.
 
-- `dotnet build -c Release src/Pegasus` builds it for release, without any test code; `-c Debug` builds it with the self-test, which `tools/selftest.sh` uses. The paths in the project file may need changing for your computer.
-- The models' original downloads aren't in this repo. To rebuild the animations, get them from the links in [CREDITS.md](CREDITS.md), then use Blender 4.4 with scripts turned off (see the top of each script in `tools/`).
-- `tools/make_wings.py` paints the wing texture with code alone. `tools/export_goods.py` makes the carrot and the haynet, and exports the saddlebag. `tools/coat_preview` paints coats without the game.
+<details>
+<summary>Every test run (35)</summary>
 
-## Licence
+| Date | Mod version | Game | Players | Other mods installed | What was done | Result |
+|---|---|---|---|---|---|---|
+| 2026-11-29 | First version (before 0.1.0) | v81 | 1 | None (LethalLib only) | Self-test: jar, riding, wandering | 41/45: new items count as indoors, grazing lowered its head, it hovered instead of walking; fixed |
+| 2026-11-29 | First version | v81 | 1 | None | Self-test | 46/46 |
+| 2026-11-29 | First version | v81 | 1 | None | Self-test, with higher wings and the seat further back | 47/47 |
+| 2026-11-29 | First version | v81 | 1 | Company R&D | Self-test, then the Company: a pegasus left there while the ship went to another moon | 77/77 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Self-test with putting away and saving | 82/84: the rider landed 5.1 m away after getting off, and it never walked in 110 s; fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Self-test | 84/84, but the rider still moved 1.9 m after getting off; looked into |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Self-test, logging the rider after getting off | 53/53 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Not recorded | Getting off beside a steep slope | 55/56: the slope was too short to make the player slide; test changed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Not recorded | Getting off beside a steep slope at least 2.5 m long | 56/56: a player slid 7.21 m on 56 degrees; getting off there put them on 35 degrees, and they didn't slide |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Self-test with every fix | 87/87 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Crash and quit test, first launch | 8/9: the test put the jar's resting place in the ship, and stopped before the crash; test fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Crash and quit test, first launch | Failed before the crash: the pegasus outdoors had wandered off and didn't go into its jar; test fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Crash and quit test, first launch | 10/10, but it stopped before the crash; test fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Crash and quit test, all four launches | All passed: pegasi came back after a real crash and after quitting |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Really leaving with `PutAwayWhenLeaving` on while riding, then being fired | 20/20 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Features: coats, sitting, whole-body collision | 26/26 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Features, with everything new | 95/98: all 3 failures were in the test; a throw couldn't kill, so throws go higher now |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Features | 104/108: lightning hurt it when the strike hit a rock above, and throws measured height wrongly; both fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Features, with a roof test | 109/110: the roof check was under a rock, so it proved nothing; test fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Features | 111/111 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Everything with Company R&D, with saddlebags, food and hay | 90/92: both failures were in the test; fixed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Everything with Company R&D | 91/91 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | Leaving and being fired | 20/20 |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | Company R&D | Crash and quit test, all four launches (three used an in-between build) | All passed |
+| 2026-11-29 | Before 0.1.0 | v81 | 1 | None | The basics | 55/55 |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | None | Hazards: made-up ones on Assurance, real ones on March and Adamance | 40/40 |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | None | Features | 111/111 |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | Company R&D | Everything with Company R&D | 91/91 |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | None | Leaving and being fired | 20/20 |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | Company R&D | Crash and quit test, all four launches | 10 + 10 + 11 + 10, all passed |
+| 2026-11-29 | 0.1.0 code, before the rider fix | v81 | 1 | None | The basics | 55/55 |
+| 2026-11-29 | 0.1.0 | v81 | 1 | None | Features, with new checks that riders face forward | 134/134 |
+| 2026-12-01 | 0.1.1 | v81 | 1 | None | Features | 134/134 |
+| 2026-12-01 | 0.1.1 | v81 | 1 | None | The basics | 55/55 |
+| 2026-12-01 | 0.1.1 | v81 | 1 | LethalConfig, Coroner, Company R&D 0.5.4, Crew Expendable 0.1.2, Collider Fix 0.1.1, Firing & Team Wipe Patcher 0.1.1 | Smoke test: menu, new save, land on Experimentation, die, take off, back in orbit; LethalConfig and Coroner | 6/6 steps, 0 errors, 0 exceptions; 38 settings registered with LethalConfig; Coroner loaded the death lines |
 
-The code is GPL-3.0, see [LICENSE](LICENSE). The horse and jar models aren't, and the saddlebag is CC0; see [CREDITS.md](CREDITS.md). This is an unofficial fan mod, not connected to the game's developer. Most of it was made with Claude, an AI.
+</details>
+
+## Known limits and compatibility
+
+- Its wings can go through walls. The rest of its body can't, unless it's stuck on the way home with no rider, or its jar is right next to a wall. Its tail can too.
+- Outdoors only: a jar only opens on a moon after landing, outside the facility and the ship, and not while you're riding.
+- Leaving one behind anywhere but the Company (with Company R&D) loses it for good, unless `PutAwayWhenLeaving` is on and there's an empty jar in the ship.
+- Saving happens only in orbit (by design, matching the game). A crash or quit during a visit rolls pegasi back to the last orbit save.
+- Settings are not synced; give every player the same config.
+- Bodies don't fit in saddlebags. Unusual modded items in bags haven't been tested.
+- The haynet is placed at a fixed point on the vanilla ship's hull (`Haynet.At`); mods that change the ship's shape may put it in the wrong place (untested).
+- Mods that replace player models: the seated pose needs the vanilla thigh, shin and foot bones; a model without them isn't posed (untested).
+- `Terminal.ParsePlayerSentence` is patched at high priority and returns its own node only for exactly `hay` or `buy hay` (and not while the terminal is waiting for another confirmation); everything else falls through to the game and other terminal mods.
+- The rider's `Jump_performed`, `Crouch_performed` and `Interact_performed` are skipped while riding; other mods that hook those inputs won't see them then.
+
+## Licence and credits
+
+The code is GPL-3.0, see [LICENSE](LICENSE). The horse and jar models aren't, and the saddlebag is CC0; see [CREDITS.md](CREDITS.md):
+
+- "Pegasus" by Erina eka syaharani, CC BY 4.0, changed (skeletons joined, at most 4 bones per vertex, new body texture layout, new animations).
+- "Transparent Glass Jar with Green Lid - 3D Model" by Cygnos, CC BY 4.0, resized with new materials.
+- "Bag" by Quaternius, CC0.
+- Coat colours adapted from [Procedural Horse Coats](https://github.com/9-7-8/Procedural-Horse-Coats).
+- Carrot, haynet, wing texture and sounds are made with code for this mod.
+
+Nothing from the game is included. This is an unofficial fan mod, not connected to the game's developer. Most of it was made with Claude, an AI.
