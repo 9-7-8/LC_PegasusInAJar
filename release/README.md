@@ -113,13 +113,13 @@ CREDITS.md, inside the download, says what was changed. This is an unofficial fa
 
 ## Testing
 
-**Nobody has played it by hand yet, and nobody has played it with other people.** So far it has been through our own automated checks in the game, on Lethal Company v81, with one player (the host): the jar, riding and flying, the saddlebags, food and hay, wild pegasi, hazards, lightning, saving after a crash or quitting, and Company R&D. 0.1.2 is the same code as 0.1.1 without the test code; the 0.1.2 download itself hasn't been run in the game.
+**Nobody has played it by hand yet, and nobody has played it with other people.** So far it has been through our own automated checks in the game, on Lethal Company v81, with one player (the host): the jar, riding and flying, the saddlebags, food and hay, wild pegasi, hazards, lightning, saving after a crash or quitting, and Company R&D. 0.1.3 fixes an error Coroner logged on every pegasus death; we checked it with a real fall from a pegasus, with Coroner installed: the right line on the report, and no error.
 
 On 2026-12-02 we also ran an automated two-client check over LAN (two copies of the game on one PC, driven by a test program, not people): the second player joined, died and came back in orbit, and both games saw the same pegasus. That catches basic multiplayer errors, but it isn't a multiplayer test. The logs are [on GitHub](https://github.com/9-7-8/LC_PegasusInAJar/tree/main/test-logs).
 
 Not tested yet: how riding feels and sounds, monsters attacking riders, most other moons and modded moons, mods that replace player models, and big modpacks. Details are in [TESTING.md](https://github.com/9-7-8/LC_PegasusInAJar/blob/main/TESTING.md).
 
-<details><summary>Every test run (35)</summary>
+<details><summary>Every test run (37)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -158,5 +158,7 @@ Not tested yet: how riding feels and sounds, monsters attacking riders, most oth
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | Features | 134/134 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | The basics | 55/55 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | LethalConfig, Coroner, Company R&D 0.5.4, Crew Expendable 0.1.2, Collider Fix 0.1.1, Firing & Team Wipe Patcher 0.1.1 | Smoke test: menu, new save, land on Experimentation, die, take off, back in orbit; LethalConfig and Coroner | 6/6 steps, 0 errors, 0 exceptions; 38 settings registered with LethalConfig; Coroner loaded the death lines |
+| 2026-12-04 | 0.1.2 (before the fix) | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1 | Smoke test (menu, new save, land on Experimentation, die, take off, back in orbit) with a test-only helper, `tools/coroner_probe`, that turns the smoke test's death into a fall just after coming off a pegasus in the air, so the mod's own Coroner code runs as in play | 6/6 steps, but **1 error**: Coroner's "Tried to register duplicate Cause of Death key (DeathPegasusFellOff)!" at the death. The report line itself was right (`DeathPegasusFellOff`, "Fell off a pegasus and fell to their death.") |
+| 2026-12-04 | 0.1.3 | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1, VoodooEnemy v81 Patch | Same | 6/6 steps, **0 errors**, 0 exceptions. Coroner recorded `DeathPegasusFellOff` ("Took the scenic route down."); no duplicate-key error |
 
 </details>

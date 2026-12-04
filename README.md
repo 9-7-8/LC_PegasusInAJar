@@ -6,7 +6,7 @@ This README is for developers, modders and reviewers: what the mod does, how it 
 
 - **Players:** [Thunderstore page](https://thunderstore.io/c/lethal-company/p/9_7_8/PegasusInAJar/). Thunderstore page text: [release/README.md](release/README.md). Changes: [release/CHANGELOG.md](release/CHANGELOG.md).
 - **Wiki (spoilers):** [wiki/Home.md](wiki/Home.md).
-- **Status:** 0.1.2. Nobody has played it by hand, and it has had no human multiplayer test yet: see [Testing](#testing).
+- **Status:** 0.1.3. Nobody has played it by hand, and it has had no human multiplayer test yet: see [Testing](#testing).
 
 | | |
 |---|---|
@@ -206,7 +206,7 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 ### Integrations
 
 - **LethalConfig** (soft). Every setting is added with a matching control (ranged numbers as sliders, bools as checkboxes, keys as enum dropdowns, text as input fields) and its description; all are marked "requires restart". Only `LethalConfigSupport.Register` touches LethalConfig types, behind a `Chainloader.PluginInfos` check and `NoInlining`, so the mod loads without it.
-- **Coroner** (soft). Registers three causes of death: `DeathPegasusTaming` (gravity death within 15 s of leaving a wild pegasus in the air), `DeathPegasusFellOff` (the same for a tame one) and `DeathPegasusLightning` (blast, electrocution or burning within 3 s and 12 m of a strike on a pegasus). A prefix on `PlayerControllerB.KillPlayer` sets the cause on the dying player's own game. The text lines ship in `BepInEx/config/EliteMasterEric-Coroner/Strings_en-us_pegasusinajar.xml` (source: [release/coroner](release/coroner)).
+- **Coroner** (soft). Registers three causes of death: `DeathPegasusTaming` (gravity death within 15 s of leaving a wild pegasus in the air), `DeathPegasusFellOff` (the same for a tame one) and `DeathPegasusLightning` (blast, electrocution or burning within 3 s and 12 m of a strike on a pegasus). A prefix on `PlayerControllerB.KillPlayer` sets the cause on the dying player's own game. Each key is registered once at startup and the cause Coroner returns is kept and reused (0.1.3; until 0.1.2 each death registered it again, which Coroner logs as an error). The text lines ship in `BepInEx/config/EliteMasterEric-Coroner/Strings_en-us_pegasusinajar.xml` (source: [release/coroner](release/coroner)).
 - **[Company R&D](https://github.com/9-7-8/company-rnd)** (soft). At the Company, Company R&D keeps items left there; this mod keeps the pegasi to match (`CompanyStay`): outdoor pegasi are remembered with their position and put back on the next visit, and jars Company R&D keeps are marked `Kept`. It reads Company R&D's `Getting fired / KeepScrap` setting from its config for the fired case. No Company R&D types are referenced.
 - **Enemies.** Hits on the rider are detected through `DamagePlayer`, so any enemy works. The kidnapper fox (`BushWolfEnemy`) is checked by the host and pulls its target off the pegasus. Riders stay normal players to the game; while an enemy has a rider in a kill animation (`inAnimationWithEnemy`), the seat is not enforced. None of this has been tested with real enemies.
 
@@ -256,7 +256,7 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 
 ## Testing
 
-**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has been through our automated checks in the game, on Lethal Company v81, on one Windows PC, mostly with one player (the host), plus automated two-client LAN checks. They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it. 0.1.2 is the same code as 0.1.1 without the test code (now only in Debug builds); the 0.1.2 release DLL hasn't been run in the game.
+**Nobody has played it by hand yet, and nobody has played it with other people: human multiplayer play hasn't been done.** So far it has been through our automated checks in the game, on Lethal Company v81, on one Windows PC, mostly with one player (the host), plus automated two-client LAN checks. They're our own checks, not proof that it works in a real game with friends. The full set ran on the 0.1.0 code. 0.1.1 added LethalConfig and Coroner support; two of the checks and a smoke test were run for it. 0.1.2 is the same code as 0.1.1 without the test code (now only in Debug builds). 0.1.3 fixes Coroner support (each death line is registered once; before, every pegasus death made Coroner log a duplicate-key error); its release DLL was run in a smoke test with a real pegasus fall death, before and after the fix.
 
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_PegasusInAJar/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
@@ -305,7 +305,7 @@ Some of what was measured:
 - being fired with pegasi at the Company, or quitting or crashing anywhere else
 - the haynet with mods that change the ship, and unusual items in the bags
 - big modpacks
-- the Coroner death lines in a real death (being thrown off, falling off, lightning): they were loaded, but none of those deaths has happened in a test
+- the Coroner death lines for being thrown off while taming and for lightning (falling off a tame one was tested with a helper that sets up the fall; the wild throw and lightning use the same code but haven't happened with Coroner installed)
 - the LethalConfig menu itself, opened and changed by hand
 
 ### Every test run
@@ -313,7 +313,7 @@ Some of what was measured:
 Copied from [TESTING.md](TESTING.md), which also has a summary by version. Every run was with one player, the host. Launches that never started (not enough memory) aren't listed. The crash and quit test is four launches; where the records give them together, they're one row.
 
 <details>
-<summary>Every test run (35)</summary>
+<summary>Every test run (37)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -352,6 +352,8 @@ Copied from [TESTING.md](TESTING.md), which also has a summary by version. Every
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | Features | 134/134 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | None | The basics | 55/55 |
 | 2026-12-01 | 0.1.1 | v81 | 1 | LethalConfig, Coroner, Company R&D 0.5.4, Crew Expendable 0.1.2, Collider Fix 0.1.1, Firing & Team Wipe Patcher 0.1.1 | Smoke test: menu, new save, land on Experimentation, die, take off, back in orbit; LethalConfig and Coroner | 6/6 steps, 0 errors, 0 exceptions; 38 settings registered with LethalConfig; Coroner loaded the death lines |
+| 2026-12-04 | 0.1.2 (before the fix) | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1 | Smoke test (menu, new save, land on Experimentation, die, take off, back in orbit) with a test-only helper, `tools/coroner_probe`, that turns the smoke test's death into a fall just after coming off a pegasus in the air, so the mod's own Coroner code runs as in play | 6/6 steps, but **1 error**: Coroner's "Tried to register duplicate Cause of Death key (DeathPegasusFellOff)!" at the death. The report line itself was right (`DeathPegasusFellOff`, "Fell off a pegasus and fell to their death.") |
+| 2026-12-04 | 0.1.3 | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1, VoodooEnemy v81 Patch | Same | 6/6 steps, **0 errors**, 0 exceptions. Coroner recorded `DeathPegasusFellOff` ("Took the scenic route down."); no duplicate-key error |
 
 </details>
 

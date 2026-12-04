@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- **Fixed: a Coroner error on every pegasus death.** With Coroner installed, each death a pegasus caused (thrown off while taming, falling off, lightning) made Coroner log "Tried to register duplicate Cause of Death key" as an error. The line on the performance report was already right; now there's no error. Nothing changes without Coroner.
+
 ## 0.1.2
 
 - Test code is no longer included in the release build. No changes to how the mod plays.

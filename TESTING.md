@@ -15,8 +15,9 @@ These are our own automated checks in the game (a self-test driver that only exi
 | 2026-12-02 | 0.1.1 | None (two copies on one PC, LAN, automated) | Two-client LAN smoke test: pass, 0 host/client differences |
 | 2026-12-02 | 0.1.1 | All our mods and forks (37 packages) | Two-client LAN: the client couldn't join because of the Diversity v81 Patch 81.1.0 (fixed in 81.1.1), not this mod |
 | 2026-12-03 | 0.1.2 | Company R&D 0.5.5, Crew Expendable 0.1.3, Collider Fix 0.1.2, Suit Tailor 0.2.1, LazyMoons 0.1.0 | Two-client LAN smoke test: pass, 0 host/client differences |
+| 2026-12-04 | 0.1.2, then 0.1.3 | Coroner, MoreCompany, VoodooEnemy, VileVendingMachine, Blame Finder | A pegasus fall death with Coroner: 0.1.2 logged Coroner's duplicate-key error on the death; 0.1.3 logged none. Both gave the right report line |
 
-## Every test run (38)
+## Every test run (40)
 
 Launches that never started (not enough memory) aren't listed. The crash and quit test is four launches; where the records give them together, they're one row.
 
@@ -60,3 +61,5 @@ Launches that never started (not enough memory) aren't listed. The crash and qui
 | 2026-12-02 | 0.1.1 | v81 | 2 (two copies on one PC, LAN, automated) | None | Two-client LAN smoke test: host lands, collects scrap, takes off; client joins, dies, is alive again in orbit (`test-logs/2026-12-02-automated-2client-lan/`) | Pass, 0 host/client differences; only the game's own 2 errors |
 | 2026-12-02 | 0.1.1 | v81 | 2 (two copies on one PC, LAN, automated) | All our mods and forks plus popular mods using the forks (37 packages) | Same, combined pack (`test-logs/2026-12-02-automated-2client-lan-combined-pack/`) | Client couldn't join: Diversity v81 Patch 81.1.0's unspawned posters (fixed in 81.1.1). Not this mod |
 | 2026-12-03 | 0.1.2 | v81 | 2 (two copies on one PC, LAN, automated) | Company R&D 0.5.5, Crew Expendable 0.1.3, Collider Fix 0.1.2, Suit Tailor 0.2.1, LazyMoons 0.1.0, MoreCompany | Same, our six mods together (`test-logs/2026-12-03-automated-2client-lan-our-six-mods/`) | Pass, 0 host/client differences |
+| 2026-12-04 | 0.1.2 (before the fix) | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1 | Smoke test (menu, new save, land on Experimentation, die, take off, back in orbit) with a test-only helper, `tools/coroner_probe`, that turns the smoke test's death into a fall just after coming off a pegasus in the air, so the mod's own Coroner code runs as in play (`test-logs/2026-12-04-coroner-before-0.1.2/`) | 6/6 steps, but **1 error**: Coroner's "Tried to register duplicate Cause of Death key (DeathPegasusFellOff)!" at the death. The report line itself was right (`DeathPegasusFellOff`, "Fell off a pegasus and fell to their death.") |
+| 2026-12-04 | 0.1.3 | v81 | 1 | Coroner 2.4.2, MoreCompany 1.14.0, VoodooEnemy 2.1.0, VileVendingMachine 1.1.2, Blame Finder 0.1.1, VoodooEnemy v81 Patch | Same (`test-logs/2026-12-04-coroner-after-0.1.3/`) | 6/6 steps, **0 errors**, 0 exceptions. Coroner recorded `DeathPegasusFellOff` ("Took the scenic route down."); no duplicate-key error |

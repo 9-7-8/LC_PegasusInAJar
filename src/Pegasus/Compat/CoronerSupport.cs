@@ -46,15 +46,25 @@ namespace PegasusMod
             return null;
         }
 
+        /// <summary>Our causes as Coroner built them, by key. Held as object so this class never needs Coroner's types
+        /// unless Coroner is installed. Registering a key twice makes Coroner log an error and hand back a cause it doesn't
+        /// know, so each key is registered once here and reused for every death.</summary>
+        static readonly System.Collections.Generic.Dictionary<string, object> causes = new System.Collections.Generic.Dictionary<string, object>();
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         static void Register()
         {
             foreach (var key in new[] { Taming, FellOff, Lightning })
-                if (!Coroner.API.IsRegistered(key)) Coroner.API.Register(key);
+                if (Coroner.API.IsRegistered(key))
+                    Plugin.Log.LogWarning($"Coroner already has a death line called {key} (another copy of this mod?); its deaths won't get ours.");
+                else causes[key] = Coroner.API.Register(key);
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        static void Tell(PlayerControllerB player, string key) => Coroner.API.SetCauseOfDeath(player, Coroner.API.Register(key));
+        static void Tell(PlayerControllerB player, string key)
+        {
+            if (causes.TryGetValue(key, out var cause)) Coroner.API.SetCauseOfDeath(player, (Coroner.AdvancedCauseOfDeath)cause);
+        }
 
         [HarmonyPatch(typeof(PlayerControllerB))]
         internal static class Patches
