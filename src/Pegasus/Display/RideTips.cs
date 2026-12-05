@@ -45,7 +45,7 @@ namespace PegasusMod
         }
 
         internal static string RiseTip => $"Take off / rise : {Key("Jump", "Space")}";
-        internal static string SinkTip => $"Sink / land : {Key("Crouch", "Ctrl")}";
+        internal static string SinkTip => $"Sink / land : {Key("Crouch", "Control")}";
         internal static string OffTip => $"Get off : {Key("Interact", "E")}";
         internal static string BailTip => $"Jump off while it's low : {Key("Interact", "E")}";
 
