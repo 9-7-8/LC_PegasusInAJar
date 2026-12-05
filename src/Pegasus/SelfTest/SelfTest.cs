@@ -486,7 +486,7 @@ namespace PegasusMod
             Check("a saved jar keeps the same pegasus", () => jar.Peg == id ? null : $"holds {jar.Peg}");
 
             // ---- put away automatically, if the setting is on
-            Check("putting pegasi away when leaving is off by default", () => (bool)Plugin.C.PutAway.DefaultValue ? "it's on" : null);
+            Check("putting pegasi away when leaving is on by default (her ask, 2026-12-05)", () => (bool)Plugin.C.PutAway.DefaultValue ? null : "it's off");
             bool wasAway = Plugin.C.PutAway.Value;
             var spareGo = Object.Instantiate(Jar.Item.spawnPrefab, jar.transform.position + Vector3.right * 1.5f + Vector3.up * 0.5f, Quaternion.identity, sor.propsContainer);
             var spare = spareGo.GetComponent<Jar>();
