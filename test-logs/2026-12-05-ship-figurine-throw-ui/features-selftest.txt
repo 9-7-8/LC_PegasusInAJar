@@ -1,0 +1,198 @@
+Memory available: 5916 MB
+Starting Lethal Company (Pegasus-SelfTest) for the self-test...
+ALL PASSED: 159 passed, 0 failed  (2026-12-05 08:29:50, Pegasus in a Jar 0.1.3)
+PASS  in the ship as host
+PASS  features: land
+PASS  features: there's level ground under open sky to test on
+NOTE  testing at (-10.4, 20.1, -62.3), 59 m from the ship, with pictures at (1.3, -1.4, -21.5)
+PASS  coat: the tiny pegasus in the jar has its own coat
+PASS  features: a pegasus to test with
+PASS  coat: it's wearing its own, and the texture is on
+PASS  coat: changing it works, and it can change back
+PASS  coat: only a few that nothing is wearing are kept (7 of 15)
+PASS  ui: nothing is drawn with IMGUI (the old default font)
+PASS  ui: the terminal's font is found
+NOTE  ui: riding, it shows: FOOD 96%   HEALTH 100% | Testing the message line | STAMINA
+PASS  ui: riding, the status line and the message are showing
+PASS  ui: every text is in the terminal's font, in the orange, with no bold or italics
+PASS  ui: the stamina bar shows, in the orange
+PASS  ui: the riding panel doesn't cover the game's item slots, control tips or the middle of the view
+NOTE  ui: the riding panel is at (x:1536.00, y:424.00, width:344.00, height:112.00) on a 1920x1080 screen
+PASS  ui: a picture of the riding HUD was saved (40-hud-riding)
+NOTE  ui: the scan shows: ZEPHYR / 6 M / FOOD 96%   HEALTH 100%
+PASS  ui: the scan marker shows its name in capitals, in the terminal's font
+PASS  sit: the player's legs were found
+NOTE  sit: knees 0.38 m apart standing, 0.93 m riding (feet 0.99 m), hips 1.99 m above the ground, thighs drop 0.48 of their length
+PASS  sit: its rider's legs are either side of it
+PASS  sit: their thighs are bent forwards
+PASS  sit: they still aren't marked as seated
+PASS  sit: their head and shoulders were found
+NOTE  sit: looking 0 degrees round (player 0, camera 0): hips 0, chest 0, head 0; feet at -0.50 and 0.50 m
+PASS  sit: looking 0 degrees round, the player and their camera really face that way
+PASS  sit: looking 0 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking 0 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking 60 degrees round (player 60, camera 60): hips 0, chest 45, head 60; feet at -0.63 and 0.36 m
+PASS  sit: looking 60 degrees round, the player and their camera really face that way
+PASS  sit: looking 60 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking 60 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking 120 degrees round (player 120, camera 120): hips 0, chest 56, head 75; feet at -0.63 and 0.36 m
+PASS  sit: looking 120 degrees round, the player and their camera really face that way
+PASS  sit: looking 120 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking 120 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking 180 degrees round (player -180, camera -180): hips 0, chest 56, head 75; feet at -0.50 and 0.50 m
+PASS  sit: looking 180 degrees round, the player and their camera really face that way
+PASS  sit: looking 180 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking 180 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking -90 degrees round (player -90, camera -90): hips 0, chest -56, head -75; feet at -0.34 and 0.65 m
+PASS  sit: looking -90 degrees round, the player and their camera really face that way
+PASS  sit: looking -90 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking -90 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking -135 degrees round (player -135, camera -135): hips 0, chest -56, head -75; feet at -0.39 and 0.61 m
+PASS  sit: looking -135 degrees round, the player and their camera really face that way
+PASS  sit: looking -135 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking -135 degrees round, their chest isn't backwards, and their head turns as far as it can
+NOTE  sit: looking 0 degrees round (player 0, camera 0): hips 0, chest 0, head 0; feet at -0.50 and 0.50 m
+PASS  sit: looking 0 degrees round, the player and their camera really face that way
+PASS  sit: looking 0 degrees round, their hips still face forwards, and their feet are on their own sides
+PASS  sit: looking 0 degrees round, their chest isn't backwards, and their head turns as far as it can
+PASS  sit: getting off makes them stand normally again
+PASS  sit: after getting off, their hips turn with them again
+NOTE  walls, on the ground: its middle stopped 1.51 m from the wall, and its head was at most -0.03 m into it
+PASS  walls, on the ground: it reaches the wall, but its head doesn't go in
+PASS  walls, on the ground: turning towards 90 degrees beside it keeps all of it out
+PASS  walls, on the ground: turning towards 180 degrees beside it keeps all of it out
+PASS  walls, on the ground: turning towards 270 degrees beside it keeps all of it out
+PASS  walls, on the ground: turning towards 0 degrees beside it keeps all of it out
+NOTE  walls, flying: its middle stopped 1.51 m from the wall, and its head was at most -0.03 m into it
+PASS  walls, flying: it reaches the wall, but its head doesn't go in
+PASS  walls, flying: turning towards 90 degrees beside it keeps all of it out
+PASS  walls, flying: turning towards 180 degrees beside it keeps all of it out
+PASS  walls, flying: turning towards 270 degrees beside it keeps all of it out
+PASS  walls, flying: turning towards 0 degrees beside it keeps all of it out
+PASS  walls: facing the wall from here would put its head in it, so this test means something
+NOTE  walls: turning to face it moved it back 0.68 m. Its head was at most 0.01 m in, and it's facing 0
+PASS  walls: turning to face a wall beside it makes it step back
+NOTE  walls: in a narrow dead end it turned at most 28 degrees, got 7.0 m out, and was at most 0.03 m into a wall
+PASS  walls: it can get out of a dead end that's too narrow to turn in
+PASS  bags: the store sells saddlebags and carrots, at their prices
+PASS  bags: a tame pegasus starts with none
+PASS  bags: a saddlebag can be picked up
+PASS  bags: using it puts it on, and uses it up
+PASS  bags: only 8 fit
+PASS  bags: all 8 are showing, at the right size, and either side of it
+NOTE  bags: testing with Big bolt (19 lb) and Bottles (19 lb, two-handed True)
+PASS  bags: the prompt says what the key does
+PASS  bags: an item goes from your hands into a bag
+PASS  bags: it's hidden, and nobody can pick it up
+PASS  bags: its weight counts once
+PASS  bags: a 9th item doesn't fit
+PASS  bags: 8 items fit, and one of them is two-handed
+PASS  bags: all their weight counts
+PASS  bags: the items go along with it while it flies
+PASS  bags: with empty hands, the last item comes out, on the ground nearby
+PASS  bags: it can't go in its jar until they're empty
+PASS  bags: they can't be unloaded far from the ship
+PASS  bags: there's somewhere to stand by the ship
+NOTE  bags: 219 clear places on the ship's floor; unloading 8 items worth 121
+PASS  bags: one key unloads everything into the ship
+PASS  bags: scrap is counted once
+NOTE  bags: one put back from the ship: packed True, 1.8 m away
+PASS  bags: an item in the ship can be put back in a bag
+PASS  bags: putting one back in a bag takes it off the total
+PASS  bags: unloading it again doesn't count it twice
+PASS  bags: empty ones stay on in the jar
+PASS  food: nothing changes in the jar
+PASS  food: food, health and bags are saved
+PASS  bags: they're still on when it comes out
+PASS  features: it's still here after the bags test
+PASS  food: grazing for a whole trip gives 50%
+NOTE  food: a whole trip is 700 s
+PASS  food: it gets hungry when it's flying by itself
+PASS  food: riding uses 12% a minute with nothing, and 24% at 200 lb
+PASS  food: it really goes down while riding
+PASS  food: at 0% it glides down, even if you try to go up
+PASS  food: then it won't let you ride, and you aren't hurt
+PASS  food: you can't get on until it's eaten
+PASS  food: a carrot gives 10%, and then you can ride again
+PASS  health: a hit only hurts it if someone is riding it
+NOTE  health: after a hit from another player, the rider has 90 and it has 0.85
+PASS  health: hits from other players don't hurt it by default
+PASS  health: it heals slowly when it's more than half full
+PASS  hay: before any hay is bought, the haynet isn't there
+PASS  hay: the store lists it
+PASS  hay: only the right words buy it
+PASS  hay: you can't buy it without enough credits
+PASS  hay: buying it costs 50 and fills the net
+PASS  hay: you can't buy more when it's full
+PASS  hay: the first hay puts the haynet up
+PASS  hay: the hay is showing
+PASS  hay: nothing is in the way of the net, or of where a pegasus stands
+NOTE  hay: the bottom of the net is 1.8 m above the ground
+PASS  hay: there's ground to stand on by it
+NOTE  hay: it started 9.0 m away and had eaten after 6.9 s, 1.2 m from its place, Wait
+PASS  hay: a hungry pegasus goes to it and eats as much as it needs
+PASS  wild: the chances are 3% on D, 15% on S+++, and in between for the rest
+PASS  wild: MoonChances replaces them
+PASS  wild: none turns up if the chance is 0%
+PASS  wild: one turns up if the chance is 100%, and only one
+NOTE  wild: it's 106 m from the ship
+PASS  wild: it's standing on the ground, with a coat, and at its own home
+PASS  wild: it can't go in a jar or wear saddlebags
+PASS  wild: the first try has a 25% chance, then 40%
+PASS  wild: it bucks first
+NOTE  tips: while it bucks, the game's tips say: Jump off while it's low : [E] |  |  | 
+PASS  tips: while it bucks, the game's tips say how to jump off, with the player's key
+PASS  wild: you can jump off while it's low, and it doesn't count as a try
+PASS  wild: it needs to rest before anyone can get on again
+NOTE  wild: after jumping off, it went back 2.6 m and is 0.0 m from where the ride began
+PASS  wild: after a try that failed, it goes back to where the ride began
+PASS  tips: off it, the riding tips are gone
+PASS  wild: it climbs 18 to 34 m by default
+PASS  throw: ThrowDeathChance is 10% by default, and the host's roll decides
+PASS  throw: a deadly throw kills; otherwise it always hurts (30 to 80) and leaves them alive
+PASS  throw: the host's roll is sent with the ride (this one won't kill)
+NOTE  wild: it was going to climb 34.0 m, climbed 35.9 m (35.9 m above what was below it), and its rider fell 35.9 m (fall value -52.6)
+PASS  wild: it climbs as high as it should, and it's too high to jump off
+PASS  wild: it throws its rider, who really falls
+PASS  wild: from the top, the game's own fall damage kills (below -48.5)
+PASS  wild: being thrown counts as a try
+NOTE  throw: the landing did 80 damage; the player has 20 health
+PASS  throw: a throw that the roll spared hurts (30 to 80) but leaves the rider alive
+PASS  throw: a deadly throw kills when they land, even from low down
+NOTE  wild: after the throw, it came down 24.7 m and back 24.7 m in 5.4 s
+PASS  wild: after throwing its rider, it comes back down to where the ride began
+PASS  wild: if the try works, it's tame, and they're riding it
+PASS  wild: then it can be ridden normally
+NOTE  tips: riding, the game's tips say: Take off / rise : [Space] | Sink / land : [Control] | Get off : [E] | 
+PASS  tips: riding, the game's tips show rising, sinking and getting off, with the player's keys
+PASS  tips: they're still there later in the ride
+PASS  wild: now it can go in a jar
+PASS  wild: a carrot tames one straight away, and is used up
+PASS  lightning: there's metal scrap and a metal tool to test with
+NOTE  lightning: Big bolt is the metal scrap, and Shovel is the metal tool
+PASS  lightning: both are in its bags
+PASS  lightning: the storm is running
+PASS  lightning: a metal tool in its bags is never a target
+PASS  lightning: so nothing happens
+PASS  lightning: metal scrap in its bags is a target, with the game's warning
+NOTE  lightning: with a roof, it struck 11.2 m away, and its health was 1.00
+PASS  lightning: under a roof, the strike hits the roof and the pegasus is safe
+NOTE  lightning: it struck 0.8 m from the middle of its back, and its health went from 1.00 to 0.20
+PASS  lightning: it strikes the pegasus once, and takes 80% of its health
+PASS  lightning: the item and the bags are fine
+NOTE  death: it was 17.0 m up with 2 items and 8 bags, and came down at up to 4.0 m/s
+PASS  death: in the air, it lands its rider safely first
+PASS  death: then it dies, and it's gone for good
+PASS  death: its cargo and its bags are left there, and can be used again
+PASS  death: it can't go in a jar
+PASS  drop: there's an item to drop with the jars
+NOTE  drop: the first jar moved 1 times, the second 1; 0.56 m and 0.57 m from the Shovel
+PASS  drop: no jar ends up with the Shovel inside it
+PASS  drop: nor with the other jar inside it
+PASS  drop: they're all on the ground, close together
+PASS  drop: looking down at the Shovel, it's what you'd pick up
+PASS  sounds: every one is made, isn't too loud, and doesn't start or end with a click
+NOTE  sounds: 283 played during the test
+PASS  sounds: they played
+PASS  the new settings are off or at their planned numbers by default
+PASS  no Pegasus errors in the log
