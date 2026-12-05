@@ -12,6 +12,16 @@ namespace PegasusMod
     /// orange, no IMGUI. Part of --pegasus-features.</summary>
     internal static partial class SelfTest
     {
+        /// <summary>Where this is on the screen, in pixels, whichever kind of canvas it's on.</summary>
+        static Rect ScreenRect(RectTransform rt)
+        {
+            var canvas = rt.GetComponentInParent<Canvas>()?.rootCanvas;
+            var cam = canvas == null || canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            var c = new Vector3[4]; rt.GetWorldCorners(c);
+            Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, c[0]), b = RectTransformUtility.WorldToScreenPoint(cam, c[2]);
+            return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+        }
+
         static IEnumerator UiPart(Pegasus p, PlayerControllerB me)
         {
             var terminal = Object.FindObjectOfType<Terminal>()?.screenText?.textComponent?.font;
@@ -30,6 +40,16 @@ namespace PegasusMod
                 return bad == null ? null : $"{bad.name}: {bad.font?.name}, {bad.color}, {bad.fontStyle}";
             });
             Check("ui: the stamina bar shows, in the orange", () => Hud.Bar != null && Hud.Bar.gameObject.activeInHierarchy && Hud.Bar.color == Hud.Orange ? null : "it doesn't");
+            Check("ui: the riding panel doesn't cover the game's item slots, control tips or the middle of the view", () =>
+            {
+                var panel = ScreenRect(Hud.RidePanel);
+                var hud = HUDManager.Instance;
+                var mid = new Rect(Screen.width * 0.3f, Screen.height * 0.25f, Screen.width * 0.4f, Screen.height * 0.5f);
+                foreach (var f in hud.itemSlotIconFrames) if (f != null && panel.Overlaps(ScreenRect(f.rectTransform))) return $"over item slot {f.name}: {panel} / {ScreenRect(f.rectTransform)}";
+                foreach (var l in hud.controlTipLines) if (l != null && !string.IsNullOrEmpty(l.text) && panel.Overlaps(ScreenRect(l.rectTransform))) return $"over the tip \"{l.text}\": {panel} / {ScreenRect(l.rectTransform)}";
+                return panel.Overlaps(mid) ? $"in the middle of the view: {panel}" : null;
+            });
+            Note($"ui: the riding panel is at {ScreenRect(Hud.RidePanel)} on a {Screen.width}x{Screen.height} screen");
             ScreenCapture.CaptureScreenshot(Path.Combine(Pictures, "40-hud-riding.png"));
             yield return Wait(0.5f);
             Check("ui: a picture of the riding HUD was saved (40-hud-riding)", () => File.Exists(Path.Combine(Pictures, "40-hud-riding.png")) ? null : "no picture");

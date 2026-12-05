@@ -22,7 +22,7 @@ namespace PegasusMod
         internal static string Said => Time.time < sayUntil ? say : null;
 
         static GameObject canvasGo;
-        static TextMeshProUGUI holdOn, status, message;
+        static TextMeshProUGUI holdOn, status, message, staminaLabel;
         static Image barBack, barFill;
         static readonly List<TextMeshProUGUI> markers = new List<TextMeshProUGUI>();
         static TMP_FontAsset font;
@@ -49,6 +49,7 @@ namespace PegasusMod
         /// <summary>For the test: every piece of text this draws.</summary>
         internal static IEnumerable<TextMeshProUGUI> Texts => holdOn != null ? Texts0() : new TextMeshProUGUI[0];
         internal static Image Bar => barFill;
+        internal static RectTransform RidePanel => barBack != null ? barBack.rectTransform : null;
 #endif
 
         static void Draw()
@@ -63,13 +64,14 @@ namespace PegasusMod
             bool riding = p != null && !me.isPlayerDead;
             barBack.gameObject.SetActive(riding);
             holdOn.gameObject.SetActive(riding && p.Break != Breaking.No);
+            staminaLabel.gameObject.SetActive(riding);
             status.gameObject.SetActive(riding && p.Data != null && !p.Data.Wild);
             if (riding)
             {
-                barFill.rectTransform.sizeDelta = new Vector2(296f * p.Stamina, 6f);
+                barFill.rectTransform.sizeDelta = new Vector2(304f * p.Stamina, 6f);
                 barFill.color = p.Stamina > 0.2f ? Orange : Red;
                 // the keys are in the game's own control tips (RideTips)
-                if (status.gameObject.activeSelf) status.text = State(p) + (p.Data.Bags > 0 ? $"   BAGS {p.Bagged.Count}/{p.Data.Bags}" : "");
+                if (status.gameObject.activeSelf) status.text = State(p) + (p.Data.Bags > 0 ? $"\nBAGS {p.Bagged.Count}/{p.Data.Bags}" : "");
             }
             var said = Said;
             message.gameObject.SetActive(said != null);
@@ -97,7 +99,7 @@ namespace PegasusMod
 
         static IEnumerable<TextMeshProUGUI> Texts0()
         {
-            yield return holdOn; yield return status; yield return message;
+            yield return holdOn; yield return status; yield return message; yield return staminaLabel;
             foreach (var m in markers) yield return m;
         }
 
@@ -113,15 +115,25 @@ namespace PegasusMod
             var scaler = canvasGo.AddComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 1f;
 
-            // the stamina bar: a black panel with a 2 px orange edge, and the orange fill inside it
-            barBack = Box(canvasGo.transform, "StaminaEdge", Orange, new Vector2(304f, 14f), new Vector2(0.5f, 0f), new Vector2(0f, 120f));
-            var inner = Box(barBack.transform, "StaminaPanel", Panel, new Vector2(300f, 10f), new Vector2(0.5f, 0.5f), Vector2.zero);
-            barFill = Box(inner.transform, "Stamina", Orange, new Vector2(296f, 6f), new Vector2(0f, 0.5f), new Vector2(2f, 0f));
+            // The riding panel sits on the right edge, below the game's control tips (top right) and well above the item
+            // slots (bottom centre), so nothing of the game's HUD or the pegasus's head is under it: a near-black panel with a
+            // 2 px orange edge, holding the stamina bar and the food / health line.
+            barBack = Box(canvasGo.transform, "RidePanelEdge", Orange, new Vector2(344f, 112f), new Vector2(1f, 0.5f), new Vector2(-40f, -60f));
+            barBack.rectTransform.pivot = new Vector2(1f, 0.5f);
+            var inner = Box(barBack.transform, "RidePanel", Panel, new Vector2(340f, 108f), new Vector2(0.5f, 0.5f), Vector2.zero);
+            staminaLabel = Text("StaminaLabel", 18, new Vector2(0f, 1f), new Vector2(14f, -16f), new Vector2(300f, 24f), inner.transform, TextAlignmentOptions.Left);
+            staminaLabel.rectTransform.pivot = new Vector2(0f, 0.5f);
+            staminaLabel.text = "STAMINA";
+            var track = Box(inner.transform, "StaminaTrack", Orange, new Vector2(312f, 14f), new Vector2(0.5f, 1f), new Vector2(0f, -40f));
+            var trackInside = Box(track.transform, "StaminaTrackInside", Panel, new Vector2(308f, 10f), new Vector2(0.5f, 0.5f), Vector2.zero);
+            barFill = Box(trackInside.transform, "Stamina", Orange, new Vector2(304f, 6f), new Vector2(0f, 0.5f), new Vector2(2f, 0f));
             barFill.rectTransform.pivot = new Vector2(0f, 0.5f);
+            status = Text("Status", 18, new Vector2(0f, 0f), new Vector2(14f, 30f), new Vector2(320f, 48f), inner.transform, TextAlignmentOptions.Left);
+            status.rectTransform.pivot = new Vector2(0f, 0.5f);
 
-            holdOn = Text("HoldOn", 26, new Vector2(0.5f, 0f), new Vector2(0f, 160f), new Vector2(900f, 40f));
+            // in the middle of the view, above the crosshair's prompt line and clear of the item slots
+            holdOn = Text("HoldOn", 26, new Vector2(0.5f, 0.62f), Vector2.zero, new Vector2(900f, 40f));
             holdOn.text = "Hold on!";
-            status = Text("Status", 20, new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(900f, 30f));
             message = Text("Message", 24, new Vector2(0.5f, 0.38f), Vector2.zero, new Vector2(1400f, 40f));
         }
 
@@ -135,13 +147,13 @@ namespace PegasusMod
             return img;
         }
 
-        static TextMeshProUGUI Text(string name, float size, Vector2 anchor, Vector2 at, Vector2 box)
+        static TextMeshProUGUI Text(string name, float size, Vector2 anchor, Vector2 at, Vector2 box, Transform parent = null, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
             var go = new GameObject(name, typeof(RectTransform));
-            go.transform.SetParent(canvasGo.transform, false);
+            go.transform.SetParent(parent != null ? parent : canvasGo.transform, false);
             var t = go.AddComponent<TextMeshProUGUI>();
             if (Font != null) t.font = Font;
-            t.fontSize = size; t.color = Orange; t.alignment = TextAlignmentOptions.Center; t.raycastTarget = false;
+            t.fontSize = size; t.color = Orange; t.alignment = align; t.raycastTarget = false;
             t.fontStyle = FontStyles.Normal; t.enableWordWrapping = false; t.richText = false;
             var rt = t.rectTransform; rt.anchorMin = rt.anchorMax = anchor; rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = box; rt.anchoredPosition = at;

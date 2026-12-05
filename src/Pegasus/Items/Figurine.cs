@@ -50,6 +50,7 @@ namespace PegasusMod
 
             var f = prefab.AddComponent<Figurine>();
             f.grabbable = false; f.grabbableToEnemies = false; f.itemProperties = Item;
+            prefab.AddComponent<Findable>(); // without it, copies keep LethalLib's HideAndDontSave, and the game's save (and every search) misses them
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             Items.RegisterItem(Item); // so the game saves it with the ship's other items
         }
