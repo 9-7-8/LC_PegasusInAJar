@@ -1,0 +1,20 @@
+4 FAILED: 14 passed, 4 failed  (2026-12-05 11:02:14, Pegasus in a Jar 0.1.3)
+PASS  in the ship as host
+PASS  depart: PutAwayWhenLeaving is on by default (her ask, 2026-12-05)
+PASS  depart: land
+PASS  depart: three different pegasi are outdoors, and there are two empty jars in the ship
+PASS  depart: the player is riding
+PASS  ship: a pegasus in the ship stays put, even when it's time to wander or go home
+PASS  ship: it doesn't graze in the ship (no grass), it only gets slowly hungry
+PASS  figurine: the game will save figurines with the ship's items
+NOTE  depart: last seen, the ridden one was 19 m from the ship, and the far one 80 m
+PASS  depart: the ship left
+PASS  depart: the ridden one really was nearer
+PASS  depart: the first one is in its own jar
+FAIL  depart: the ridden one is in the spare jar  (it isn't in a jar)
+FAIL  depart: the furthest one was left behind for good  (it's still here)
+PASS  depart: none are outdoors, and only the ship's two jars are left
+FAIL  depart: the names and coats haven't changed  (they have)
+PASS  depart: the rider can move again, and isn't riding
+PASS  figurine: the one in the ship took off as a figurine, in the ship, with its coat and bags
+FAIL  depart: the save has the two in jars and the figurine  ([{"Id":1,"Name":"Mistral","Coat":968860473,"Stamina":1.0,"Food":1.0,"Health":1.0,"Bags":0,"Wild":false,"Tries":0,"Stays":false,"Kept":false,"X":0.0,"Y":0.0,"Z":0.0,"Yaw":0.0},{"Id":3,"Name":"Halo","Coat":158031842,"Stamina":1.0,"Food":0.9957151,"Health":1.0,"Bags":0,"Wild":false,"Tries":0,"Stays":false,"Kept":false,"X":0.0,"Y":0.0,"Z":0.0,"Yaw":0.0},{"Id":4,"Name":"Juniper","Coat":349777559,"Stamina":1.0,"Food":0.997006655,"Health":1.0,"Bags":2,"Wild":false,"Tries":0,"Stays":false,"Kept":false,"X":0.0,"Y":0.0,"Z":0.0,"Yaw":0.0}])

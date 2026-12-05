@@ -120,8 +120,13 @@ namespace PegasusMod
             var jars = Object.FindObjectsOfType<Jar>().Where(j => j.Peg == -1 && j.IsSpawned && j.isInShipRoom && !j.deactivated).ToList();
             var ship = StartOfRound.Instance.elevatorTransform.position;
             int done = 0;
-            foreach (var p in Pegasus.All.Where(p => p != null && p.Data != null && !p.Data.Wild && !p.Dead && !p.Dying && p.Net_ != null && p.Net_.IsSpawned)
-                .OrderByDescending(p => jars.Any(j => j.HomeOf == p.Data.Id)).ThenBy(p => Vector3.Distance(p.transform.position, ship)).ToList())
+            var order = Pegasus.All.Where(p => p != null && p.Data != null && !p.Data.Wild && !p.Dead && !p.Dying && p.Net_ != null && p.Net_.IsSpawned)
+                .OrderByDescending(p => jars.Any(j => j.HomeOf == p.Data.Id)).ThenBy(p => Vector3.Distance(p.transform.position, ship)).ToList();
+            if (order.Count > 0)
+                Plugin.Log.LogInfo($"Putting pegasi away into {jars.Count} empty jar(s), in this order: " + string.Join(", ", order.Select(p =>
+                    $"{p.Data.Name} ({(jars.Any(j => j.HomeOf == p.Data.Id) ? "own jar, " : "")}{Vector3.Distance(p.transform.position, ship):0} m)"))
+                    + $"; not counted: {string.Join(", ", Pegasus.All.Where(p => p != null && !order.Contains(p)).Select(p => $"{p.Data?.Name} (wild {p.Data?.Wild}, dead {p.Dead}, dying {p.Dying}, spawned {p.Net_ != null && p.Net_.IsSpawned})"))}");
+            foreach (var p in order)
             {
                 var jar = jars.FirstOrDefault(j => j.HomeOf == p.Data.Id) ?? jars.OrderBy(j => j.HomeOf == 0 ? 0 : 1).FirstOrDefault();
                 if (jar == null) break;
