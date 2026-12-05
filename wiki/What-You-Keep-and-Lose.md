@@ -19,7 +19,7 @@ There's no warning when the ship leaves without it.
 
 - **Its saddlebags go with it.** Empty ones stay on in its jar. If it's left behind, they're lost.
 - **Anything in its bags is dropped outdoors as the ship leaves, so it's lost,** even if the pegasus is put away automatically. At the Company with Company R&D, it's kept on the ground there, like anything else you leave. We tested that with one player and one item: it was still there after a trip to another moon, and there was only one of it. **Anywhere else, unload before you go.**
-- **Hay left in the haynet always disappears.** The haynet itself stays once you've bought hay, and comes down only if you're fired.
+- **Hay left in the haynet always disappears.** The haynet itself stays for good once you've bought hay, even if you're fired.
 - **A wild pegasus is gone** when the ship leaves, and so is a dead one.
 
 ## Putting pegasi away when you leave
@@ -36,7 +36,7 @@ There's no warning when the ship leaves without it.
 ## Riding it into the ship
 **In the ship, a pegasus stops wandering**, so it never walks out by itself. You can still ride it, from inside the ship too. There's no grass in the ship, so it doesn't graze there: it gets slowly hungry.
 
-**If the ship takes off with it inside, it becomes a little figurine of itself** on the ship's floor, with its own coat and saddlebags. It can't be picked up. Anything in its bags is unloaded onto the ship's floor first, as if you'd pressed U. **Once the ship has landed and stopped moving, it's itself again**, where the figurine stood, with the same name, food and health. This works without any jar, and with `PutAwayWhenLeaving` on or off. It's the same at the Company. Only tame pegasi do this; a wild, dying or dead one is left behind.
+**If the ship takes off with it inside, it becomes a little figurine of itself** on the ship's floor, with its own coat and saddlebags. You can pick it up and carry it; it only wakes while it's lying on the ship's floor or on the ground outdoors, so one being held or in the cupboard waits until it's put down. Anything in its bags is unloaded onto the ship's floor first, as if you'd pressed U. **Once the ship has landed and stopped moving, it's itself again**, where the figurine lies, with the same name, food and health. This works without any jar, and with `PutAwayWhenLeaving` on or off. It's the same at the Company. Only tame pegasi do this; a wild, dying or dead one is left behind.
 
 The figurine is kept and saved like the ship's other items. If the whole crew dies, it's kept (it isn't scrap). **If you're fired, it's lost** with everything else on the ship.
 

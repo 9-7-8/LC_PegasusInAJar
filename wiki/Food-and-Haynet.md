@@ -27,7 +27,7 @@ It grazes all the time it's on the ground by itself, even if its head isn't down
 - **It can't get stranded:** you can still empty its bags and put it in its jar. Carry it to the ship, then open the jar near the haynet. A [carrot](Item-Carrot.md) helps too.
 
 ## The haynet
-**It's free, and it's put up the first time you buy hay for your ship.** Until then there's no haynet. After that it stays, and it's saved with the ship. If you're fired, it comes down until you buy hay again. It's on the outside of the ship, on the side without the catwalk, round the corner from the door. It works at the Company too.
+**It's free, and it's put up the first time you buy hay for your ship.** Until then there's no haynet. After that it stays for good, saved with the ship, even if you're fired. It's on the outside of the ship, on the side without the catwalk, round the corner from the door. It works at the Company too.
 
 1. **Land, then type `hay` or `buy hay` at the terminal.** It costs 50 credits, and goes straight into the net (the first time, the net is put up and filled). The store's list shows it too.
 2. **A hungry pegasus goes to it by itself.** It has to be below 90% food, within 30 m, and not being ridden. The net also has to be within its 40 m wandering distance from its jar. **Put its jar down near the net.**

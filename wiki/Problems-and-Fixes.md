@@ -16,7 +16,7 @@
 | The keys aren't what you expect | Moving, Jump and Crouch use your game's own keys, and getting on and off uses Interact. The control tips at the top right show your own keys the whole time you ride. Looking at a pegasus shows "Ride : [E]" with your Interact key |
 | Its wings or tail go into a wall | They don't stop at walls, but the rest of its body does |
 | A bag key does nothing | Look straight at the pegasus from close by, or ride it. Another mod may use the same key, so try changing `BagKey` or `UnloadKey` |
-| There's no haynet | It only appears once you've bought hay for your ship (type `hay` at the terminal). After being fired, it's gone until you buy hay again |
+| There's no haynet | It only appears once you've bought hay for your ship (type `hay` at the terminal). After that it stays for good |
 | It won't go to the haynet | It only goes if it's below 90% food, nobody is riding it, and it's within 30 m. The net also has to be within 40 m of its jar |
 
 ## Your jar or pegasus

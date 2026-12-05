@@ -65,7 +65,7 @@ namespace PegasusMod
             var from = items?.FirstOrDefault(i => i != null && i.itemName == "Jar of pickles") ?? items?.FirstOrDefault(i => i != null && i.itemIcon != null);
             if (from == null) return;
             Item.itemIcon = from.itemIcon; Figurine.Item.itemIcon = from.itemIcon;
-            foreach (var i in new[] { Item, Saddlebag.Item, Carrot.Item }) { i.pocketSFX = from.pocketSFX; i.throwSFX = from.throwSFX; i.grabSFX = from.grabSFX; i.dropSFX = from.dropSFX; }
+            foreach (var i in new[] { Item, Saddlebag.Item, Carrot.Item, Figurine.Item }) { i.pocketSFX = from.pocketSFX; i.throwSFX = from.throwSFX; i.grabSFX = from.grabSFX; i.dropSFX = from.dropSFX; }
             // glass sounds would be wrong for these two
             var soft = items.FirstOrDefault(i => i != null && i.itemName == "Plastic fish") ?? items.FirstOrDefault(i => i != null && i.itemName == "Rubber Ducky");
             if (soft != null) foreach (var i in new[] { Saddlebag.Item, Carrot.Item }) { i.grabSFX = soft.grabSFX; i.dropSFX = soft.dropSFX; }

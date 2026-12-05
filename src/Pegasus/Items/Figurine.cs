@@ -8,7 +8,9 @@ namespace PegasusMod
 {
     /// <summary>A pegasus that was inside the ship when it took off (her ask, 2026-12-05). It becomes a little, still figurine of
     /// itself on the ship's floor, which the game keeps and saves like any ship item, and it wakes up as itself again once the
-    /// ship has fully landed and stopped moving. No jar is needed. It can't be picked up: it's a statue, not a tool.</summary>
+    /// ship has fully landed and stopped moving. No jar is needed. It can be picked up and carried (her answer, 2026-12-05); it only
+    /// wakes up while it's lying on the ship's floor or on open ground, not while someone holds it, it's in the cupboard or on
+    /// another surface, or it's inside the facility. Then it wakes as soon as it's put down somewhere that counts.</summary>
     internal class Figurine : GrabbableObject
     {
         internal static Item Item;
@@ -26,7 +28,7 @@ namespace PegasusMod
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("Pegasus_Figurine");
             int props = LayerMask.NameToLayer("Props"); if (props >= 0) prefab.layer = props;
-            // not "PhysicsProp", so the game never offers to pick it up
+            prefab.tag = "PhysicsProp"; // what the game looks for to offer to pick it up
             float tall = Pegasus.Tall * Size;
             var box = prefab.AddComponent<BoxCollider>();
             box.center = new Vector3(0f, tall / 2f, 0f); box.size = new Vector3(tall * 0.45f, tall, tall * 0.9f);
@@ -37,19 +39,20 @@ namespace PegasusMod
             int scanLayer = LayerMask.NameToLayer("ScanNode"); if (scanLayer >= 0) scan.layer = scanLayer;
             var sc = scan.AddComponent<BoxCollider>(); sc.isTrigger = true; sc.size = Vector3.one * 0.5f;
             var node = scan.AddComponent<ScanNodeProperties>();
-            node.headerText = "Pegasus"; node.subText = "Wakes up when the ship lands"; node.nodeType = 0; node.minRange = 1; node.maxRange = 20; node.requiresLineOfSight = true;
+            node.headerText = "Pegasus"; node.subText = "Wakes up on the floor once the ship has landed"; node.nodeType = 0; node.minRange = 1; node.maxRange = 20; node.requiresLineOfSight = true;
 
             Item = ScriptableObject.CreateInstance<Item>();
             Item.name = "Pegasus_FigurineItem"; Item.itemName = "Pegasus figurine"; Item.spawnPrefab = prefab;
-            Item.weight = 1f; Item.isScrap = false; Item.canBeGrabbedBeforeGameStart = false; Item.itemSpawnsOnGround = true;
+            Item.weight = 1.02f; Item.isScrap = false; Item.canBeGrabbedBeforeGameStart = false; Item.itemSpawnsOnGround = true;
             Item.saveItemVariable = true; Item.syncUseFunction = false; Item.requiresBattery = false;
+            Item.positionOffset = new Vector3(0.02f, 0.1f, -0.12f); Item.rotationOffset = new Vector3(0f, 90f, -90f); // held like the jar
             Item.restingRotation = Vector3.zero; Item.verticalOffset = 0f;
             Item.toolTips = new string[0];
             Item.meshVariants = new Mesh[0]; Item.materialVariants = new Material[0]; Item.clinkAudios = new AudioClip[0];
             Item.spawnPositionTypes = new List<ItemGroup>();
 
             var f = prefab.AddComponent<Figurine>();
-            f.grabbable = false; f.grabbableToEnemies = false; f.itemProperties = Item;
+            f.grabbable = true; f.grabbableToEnemies = false; f.itemProperties = Item;
             prefab.AddComponent<Findable>(); // without it, copies keep LethalLib's HideAndDontSave, and the game's save (and every search) misses them
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             Items.RegisterItem(Item); // so the game saves it with the ship's other items
@@ -58,7 +61,7 @@ namespace PegasusMod
         public override void Start()
         {
             base.Start();
-            grabbable = false; isInElevator = isInShipRoom = true; // it only ever exists on the ship's floor
+            grabbable = true;
             All.Add(this);
             Show();
             StartCoroutine(Net.IsHost ? Decide() : Ask());
@@ -132,7 +135,7 @@ namespace PegasusMod
                 var at = p.transform.position + Vector3.up * 0.05f;
                 var f = Object.Instantiate(Item.spawnPrefab, at, Quaternion.Euler(0f, p.Yaw, 0f), sor.elevatorTransform).GetComponent<Figurine>();
                 f.Peg = p.Data.Id; f.pegName = p.Data.Name; f.coat = p.Data.Coat; f.bags = p.Data.Bags;
-                f.isInElevator = f.isInShipRoom = true; f.scrapPersistedThroughRounds = true;
+                f.isInElevator = f.isInShipRoom = true; f.isInFactory = false; f.scrapPersistedThroughRounds = true;
                 f.NetworkObject.Spawn();
                 p.Net_.Despawn(true);
                 Plugin.Log.LogInfo($"{p.Data.Name} was in the ship as it took off, so it's a figurine until the ship lands");
@@ -155,7 +158,20 @@ namespace PegasusMod
             if (stillSince < 0f || (at - shipWas).sqrMagnitude > 0.0001f) { shipWas = at; stillSince = Time.time; }
             if (!Net.IsHost || sor.inShipPhase || !sor.shipHasLanded || sor.shipIsLeaving || !ShipStill) return;
             foreach (var f in All.ToList())
-                if (f != null && f.Peg > 0 && f.IsSpawned && !f.deactivated) Wake(f);
+                if (f != null && f.Peg > 0 && f.IsSpawned && !f.deactivated && f.OnTheFloor) Wake(f);
+        }
+
+        /// <summary>Lying still on the ship's floor or on the ground outdoors: not held or pocketed, not still falling, not in the
+        /// cupboard or on the Company's desk (those make it a child of something else), and not inside the facility.</summary>
+        internal bool OnTheFloor
+        {
+            get
+            {
+                var sor = StartOfRound.Instance;
+                if (isHeld || isPocketed || isHeldByEnemy || heldByPlayerOnServer || parentObject != null || fallTime < 1f) return false;
+                if (transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return false;
+                return isInElevator || isInShipRoom || !isInFactory;
+            }
         }
 
         static void Wake(Figurine f)

@@ -7,7 +7,8 @@ using Object = UnityEngine.Object;
 namespace PegasusMod
 {
     /// <summary>The haynet on the outside of the ship. It's free, but it's only there once hay has been bought for this ship (her
-    /// ask, 2026-12-04), and then it stays, saved with the ship, until the crew is fired. You buy its hay at the terminal, and any
+    /// ask, 2026-12-04), and then it stays for good, saved with the ship, even after
+    /// the crew is fired (her answer, 2026-12-05). You buy its hay at the terminal, and any
     /// hay left in it disappears when the ship leaves. The host decides how much hay there is and whether the net is up. Every game
     /// makes its own net, because it never moves.</summary>
     internal static class Haynet

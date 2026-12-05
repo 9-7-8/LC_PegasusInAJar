@@ -24,11 +24,10 @@ namespace PegasusMod
         [HarmonyPatch(typeof(StartOfRound), "ShipHasLeft"), HarmonyPostfix]
         static void Left() { Haynet.Set(0f); if (Net.IsHost) Net.SendHay(); Net.LeaveBehind(); } // this happens on every game
 
-        /// <summary>Before the game clears what was left outside, so the jars are still there to look at.</summary>
-        /// <summary>Fired: the ship loses what was bought for it, so the haynet comes down until hay is bought again.</summary>
-        [HarmonyPatch(typeof(StartOfRound), "ResetShip"), HarmonyPostfix]
-        static void Fired() { Haynet.Set(0f, false); if (Net.IsHost) Net.SendHay(); }
+        // Being fired doesn't take the haynet down: once hay has been bought, it stays for good (her answer, 2026-12-05).
+        // Its hay has already gone when the ship left, and the game's reset after firing keeps our save key.
 
+        /// <summary>Before the game clears what was left outside, so the jars are still there to look at.</summary>
         [HarmonyPatch(typeof(RoundManager), "DespawnPropsAtEndOfRound"), HarmonyPrefix]
         static void Cleared() => Net.LeaveBehind();
 
