@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the pegasus mod's in-game self-test: starts Lethal Company through Steam with the Pegasus-SelfTest profile and
-# --pegasus-selftest, waits for the mod to write its results and quit, then prints them. EACH RUN NEEDS THE USER'S YES.
+# --pegasus-selftest, waits for the mod to write its results and quit, then prints them. Game test runs need no per-run yes (her say, 2026-12-05); claim GAME-TURN.md first.
 # Usage: sh tools/selftest.sh [rnd]   With rnd, Company R&D (the build in its repo) is loaded too, and the test ends at the
 # Company with its bench. Without it, Company R&D is taken out of the test profile.
 # Never runs while the game is already open (someone may be playing), or with less than 5.5 GB of memory to spare.
