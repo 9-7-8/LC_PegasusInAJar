@@ -1,0 +1,44 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 10:51:35, 3 min 55 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 4.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 2 distinct errors, 2 times
+  In total: 2 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 4 DLLs in 0.1 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== No mod named: 2 distinct errors, 2 times
+[1] NullReferenceException in IngamePlayerSettings.waitToLoadSettings (coroutine): 1 time, first seen starting up at 10:47:43
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[2] [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectI…: 1 time, first seen while the ship was leaving 41 Experimentation at 10:51:03
+    Error from Unity's log: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:91] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      Unity.Netcode.NetworkLog.LogErrorServerLocal (captured)
+      Unity.Netcode.ServerLogMessage.Handle (captured)
+      Unity.Netcode.NetworkMessageManager.ReceiveMessage (captured)
+      Unity.Netcode.NetworkMessageManager.HandleMessage (captured)
+      Unity.Netcode.NetworkMessageManager.ProcessIncomingMessageQueue (captured)
+      Unity.Netcode.NetworkManager.NetworkUpdate (captured)
+      Unity.Netcode.NetworkUpdateLoop.RunNetworkUpdateStage (captured)
+      Unity.Netcode.NetworkUpdateLoop+NetworkEarlyUpdate+<>c.<CreateLoopSystem>b__0_0 (captured)
+
+PLUGINS (4)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Pegasus in a Jar 0.1.3 (nine78.pegasusinajar) from 9_7_8-PegasusInAJar 0.1.3
