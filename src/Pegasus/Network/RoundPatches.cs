@@ -19,7 +19,7 @@ namespace PegasusMod
         /// <summary>The ship starts to take off (every game runs this; ShipLeaveAutomatically goes through it too): pegasi inside it
         /// become figurines before it moves.</summary>
         [HarmonyPatch(typeof(StartOfRound), "ShipLeave"), HarmonyPostfix]
-        static void TakingOff() => Figurine.TakeOff();
+        static void TakingOff() { Net.LeftFrom = StartOfRound.Instance.elevatorTransform.position; Figurine.TakeOff(); }
 
         [HarmonyPatch(typeof(StartOfRound), "ShipHasLeft"), HarmonyPostfix]
         static void Left() { Haynet.Set(0f); if (Net.IsHost) Net.SendHay(); Net.LeaveBehind(); } // this happens on every game

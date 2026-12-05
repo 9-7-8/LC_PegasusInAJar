@@ -111,6 +111,9 @@ namespace PegasusMod
 
         static void SayPutAway() => Hud.Say("Put away in an empty jar on the ship");
 
+        /// <summary>Where the ship stood as it started to take off (set in RoundPatches.TakingOff).</summary>
+        internal static Vector3? LeftFrom;
+
         /// <summary>Host, as the ship leaves, if the setting is on: pegasi that are still outdoors go into empty jars in the
         /// ship, which the game will keep. Each one's own jar comes first. Then the ones nearest the ship get any other
         /// empty jars, and jars that are home to another pegasus are used last. Returns how many were put away.</summary>
@@ -118,7 +121,8 @@ namespace PegasusMod
         {
             if (!IsHost || !Plugin.C.PutAway.Value || CompanyStay.Here) return 0;
             var jars = Object.FindObjectsOfType<Jar>().Where(j => j.Peg == -1 && j.IsSpawned && j.isInShipRoom && !j.deactivated).ToList();
-            var ship = StartOfRound.Instance.elevatorTransform.position;
+            // where the ship stood: by now it has flown up, and distances from up there can put a far pegasus first (2026-12-05)
+            var ship = LeftFrom ?? StartOfRound.Instance.elevatorTransform.position;
             int done = 0;
             var order = Pegasus.All.Where(p => p != null && p.Data != null && !p.Data.Wild && !p.Dead && !p.Dying && p.Net_ != null && p.Net_.IsSpawned)
                 .OrderByDescending(p => jars.Any(j => j.HomeOf == p.Data.Id)).ThenBy(p => Vector3.Distance(p.transform.position, ship)).ToList();
