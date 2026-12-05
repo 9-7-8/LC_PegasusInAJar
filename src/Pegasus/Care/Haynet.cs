@@ -6,8 +6,10 @@ using Object = UnityEngine.Object;
 
 namespace PegasusMod
 {
-    /// <summary>The haynet on the outside of the ship. It's free. You buy its hay at the terminal, and any hay left in it disappears
-    /// when the ship leaves. The host decides how much hay there is. Every game makes its own net, because it never moves.</summary>
+    /// <summary>The haynet on the outside of the ship. It's free, but it's only there once hay has been bought for this ship (her
+    /// ask, 2026-12-04), and then it stays, saved with the ship, until the crew is fired. You buy its hay at the terminal, and any
+    /// hay left in it disappears when the ship leaves. The host decides how much hay there is and whether the net is up. Every game
+    /// makes its own net, because it never moves.</summary>
     internal static class Haynet
     {
         internal const float Tall = 1.15f, Near = 30f, EatSeconds = 1f;
@@ -17,12 +19,19 @@ namespace PegasusMod
         internal const float Hull = -9.6f;
 
         internal static float Hay; // 1 = enough to feed an empty pegasus completely
+        internal static bool Up;   // hay has been bought for this ship, so the net is there
+        internal static bool Heard; // a player who isn't the host: the host has told us about the net since this game started
         internal static GameObject Net_;
+        internal const string SaveKey = "Pegasus_HaynetUp";
         static Transform hay;
 
         internal static void Make()
         {
             Hay = 0f;
+            Up = Heard = false;
+            if (Net.IsHost)
+                try { Up = ES3.Load(SaveKey, GameNetworkManager.Instance.currentSaveFileName, false); }
+                catch (Exception e) { Plugin.Log.LogWarning($"Couldn't load whether the haynet is up: {e.Message}"); }
             var ship = StartOfRound.Instance.elevatorTransform;
             Net_ = new GameObject("PegasusHaynet");
             Net_.transform.SetParent(ship, false);
@@ -34,7 +43,15 @@ namespace PegasusMod
             float far = Mathf.Abs(At.z - Hull);
             Bar(new Vector3(0f, Tall, -far / 2f), new Vector3(0.05f, 0.05f, far + 0.06f));
             Bar(new Vector3(0f, Tall, -far + 0.02f), new Vector3(0.22f, 0.30f, 0.04f));
-            Set(0f);
+            Set(0f, Up);
+            if (!Net.IsHost) Net.Act("askhay", 0); // the host says whether it's up
+        }
+
+        /// <summary>Host, while saving in orbit: whether the net is up.</summary>
+        internal static void Save()
+        {
+            try { ES3.Save(SaveKey, Up, GameNetworkManager.Instance.currentSaveFileName); }
+            catch (Exception e) { Plugin.Log.LogWarning($"Couldn't save whether the haynet is up: {e.Message}"); }
         }
 
         static void Bar(Vector3 at, Vector3 size)
@@ -46,10 +63,17 @@ namespace PegasusMod
             Shape.Haynet.Paint(Net_.transform);
         }
 
+        /// <summary>Everyone: this much hay is in it now, and whether the net is there at all.</summary>
+        internal static void Set(float amount, bool up)
+        {
+            Up = up; Set(amount);
+        }
+
         /// <summary>Everyone: this much hay is in it now.</summary>
         internal static void Set(float amount)
         {
             Hay = Mathf.Clamp01(amount);
+            if (Net_ != null) Net_.SetActive(Up);
             if (hay == null) return;
             hay.gameObject.SetActive(Hay > 0.004f);
             hay.localScale = new Vector3(Tall, Tall * Mathf.Lerp(0.35f, 1f, Hay), Tall);
@@ -72,7 +96,7 @@ namespace PegasusMod
         {
             spot = Vector3.zero;
             var sor = StartOfRound.Instance;
-            return Hay > 0.004f && p.Data != null && !p.Data.Wild && !p.Dying && p.Data.Food < 0.9f && sor.shipHasLanded && !sor.shipIsLeaving
+            return Up && Hay > 0.004f && p.Data != null && !p.Data.Wild && !p.Dying && p.Data.Food < 0.9f && sor.shipHasLanded && !sor.shipIsLeaving
                 && Stand(out spot) && Vector3.Distance(p.transform.position, spot) <= Near && !Hazard.Body(spot, 0.3f);
         }
 
@@ -94,7 +118,8 @@ namespace PegasusMod
             if (term == null || !sor.shipHasLanded || sor.shipIsLeaving || Hay > 0.995f || term.groupCredits < price) return;
             term.groupCredits -= price;
             term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
-            Set(1f); Net.SendHay();
+            if (!Up) Plugin.Log.LogInfo("The first hay was bought, so the haynet is up now");
+            Set(1f, true); Net.SendHay();
         }
 
         // ---------------- the terminal ----------------
@@ -109,7 +134,8 @@ namespace PegasusMod
             else if (term.groupCredits < price) text = $"You don't have enough credits. Hay costs ${price}, and you have ${term.groupCredits}.";
             else
             {
-                text = $"The haynet on the outside of the ship is now full. It cost ${price}.\n\nAny hay left in it disappears when the ship leaves.";
+                text = (Up ? "The haynet on the outside of the ship is now full." : "A haynet has been hung on the outside of the ship, round the corner from the door, and it's now full.")
+                    + $" It cost ${price}.\n\nAny hay left in it disappears when the ship leaves.";
                 Net.Act("hay", 0);
             }
             if (node == null) { node = ScriptableObject.CreateInstance<TerminalNode>(); node.name = "PegasusHay"; node.hideFlags = HideFlags.HideAndDontSave; }

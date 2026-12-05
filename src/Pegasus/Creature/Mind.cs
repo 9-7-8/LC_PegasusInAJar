@@ -35,6 +35,9 @@ namespace PegasusMod
         /// <summary>It's just come out of its jar here.</summary>
         internal void Start(Vector3 at) { centre = at; Now = Doing.Wait; waitFrom = Time.time; until = Time.time + 4f; NextReturn(); }
 
+        /// <summary>Goes home now (to p.Home), instead of waiting for its next time to.</summary>
+        internal void GoHome(Pegasus p) => Begin(p, Doing.Return, p.Home);
+
         internal void NextReturn()
         {
             float a = Plugin.C.ReturnMin.Value, b = Plugin.C.ReturnMax.Value;

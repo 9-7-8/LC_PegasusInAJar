@@ -20,6 +20,10 @@ namespace PegasusMod
         static void Left() { Haynet.Set(0f); if (Net.IsHost) Net.SendHay(); Net.LeaveBehind(); } // this happens on every game
 
         /// <summary>Before the game clears what was left outside, so the jars are still there to look at.</summary>
+        /// <summary>Fired: the ship loses what was bought for it, so the haynet comes down until hay is bought again.</summary>
+        [HarmonyPatch(typeof(StartOfRound), "ResetShip"), HarmonyPostfix]
+        static void Fired() { Haynet.Set(0f, false); if (Net.IsHost) Net.SendHay(); }
+
         [HarmonyPatch(typeof(RoundManager), "DespawnPropsAtEndOfRound"), HarmonyPrefix]
         static void Cleared() => Net.LeaveBehind();
 
@@ -36,6 +40,7 @@ namespace PegasusMod
                 if (jarred.Contains(d.Id)) d.Stays = d.Kept = false;
                 else if (!d.Stays && !d.Kept) Store.All.Remove(d.Id);
             Store.Save();
+            Haynet.Save();
         }
     }
 }

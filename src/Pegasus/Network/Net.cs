@@ -66,7 +66,11 @@ namespace PegasusMod
             cm.RegisterNamedMessageHandler(MHay, (who, r) =>
             {
                 if (IsHost || who != NetworkManager.ServerClientId) return;
-                r.ReadValueSafe(out float hay); Haynet.Set(hay);
+                r.ReadValueSafe(out float hay);
+                bool up = true; // a host on 0.1.3 or older doesn't say: its net was always up
+                if (r.Position < r.Length) r.ReadValueSafe(out up);
+                if (!Haynet.Heard) { Haynet.Heard = true; Plugin.Log.LogInfo($"The host says the haynet is {(up ? "up" : "not up yet")}"); }
+                Haynet.Set(hay, up);
             });
             cm.RegisterNamedMessageHandler(MAway, (who, r) => { if (!IsHost && who == NetworkManager.ServerClientId) SayPutAway(); });
             cm.RegisterNamedMessageHandler(MState, (who, r) =>
@@ -139,12 +143,13 @@ namespace PegasusMod
                 }
         }
 
+        /// <summary>Host: tells everyone how much hay there is, and whether the net is up.</summary>
         internal static void SendHay() { foreach (var c in Others.ToList()) SendHay(c); }
         static void SendHay(ulong to)
         {
             using (var w = new FastBufferWriter(8, Allocator.Temp))
             {
-                w.WriteValueSafe(Haynet.Hay);
+                w.WriteValueSafe(Haynet.Hay); w.WriteValueSafe(Haynet.Up);
                 NM.CustomMessagingManager.SendNamedMessage(MHay, to, w, NetworkDelivery.ReliableSequenced);
             }
         }

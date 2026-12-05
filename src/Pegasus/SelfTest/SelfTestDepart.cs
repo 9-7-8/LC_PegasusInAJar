@@ -94,6 +94,9 @@ namespace PegasusMod
             });
             if (failed > 0) yield break;
 
+            Haynet.Set(0f, true); GameNetworkManager.Instance.SaveGame(); // as if hay had been bought on an earlier day
+            Check("depart: once hay has been bought, the haynet stays up, and that's saved", () => Haynet.Net_.activeSelf && ES3.Load(Haynet.SaveKey, GameNetworkManager.Instance.currentSaveFileName, false) ? null : "it isn't");
+
             // being fired, using the game's own way to eject the crew: the ship's items are lost, so the pegasi go too
             TimeOfDay.Instance.timeUntilDeadline = TimeOfDay.Instance.totalTime * TimeOfDay.Instance.quotaVariables.deadlineDaysAmount;
             TimeOfDay.Instance.UpdateProfitQuotaCurrentTime();
@@ -106,6 +109,7 @@ namespace PegasusMod
             Check("fired: the jars in the ship are lost", () => Object.FindObjectsOfType<Jar>().Length == 0 ? null : $"{Object.FindObjectsOfType<Jar>().Length} left");
             GameNetworkManager.Instance.SaveGame(); // what quitting in orbit does
             Check("fired: so are their pegasi, after saving", () => Store.All.Count == 0 && Pegasus.All.Count == 0 && !Store.OnDisk().Contains("\"Id\":") ? null : $"{Store.All.Count} known, {Pegasus.All.Count} outdoors; saved: {Store.OnDisk()}");
+            Check("fired: the haynet comes down, and that's saved", () => !Haynet.Up && !Haynet.Net_.activeSelf && !ES3.Load(Haynet.SaveKey, GameNetworkManager.Instance.currentSaveFileName, true) ? null : $"up {Haynet.Up}");
             var fresh = MakeJar(shipSpot, sor.elevatorTransform, true);
             yield return Wait(3f);
             Check("fired: a new jar gets a new pegasus", () => fresh.Peg > 0 && Store.All.Count == 1 && !string.IsNullOrEmpty(Store.Get(fresh.Peg).Name) ? null : $"it holds {fresh.Peg}, and {Store.All.Count} are known");

@@ -1,5 +1,7 @@
 # Checks that every game method the mod patches exists, once, in the installed game (nothing is run). Exits 1 if one doesn't.
 $core = "$env:APPDATA\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\RnD-SelfTest\BepInEx\core"
+# only Mono.Cecil is needed from it (read, nothing changed), so any profile's copy will do if that one isn't there
+if (-not (Test-Path "$core\Mono.Cecil.dll")) { $core = Split-Path (Get-ChildItem "$env:APPDATA\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\*\BepInEx\core\Mono.Cecil.dll" | Select-Object -First 1).FullName }
 Add-Type -Path "$core\Mono.Cecil.dll"
 $asm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly("C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed\Assembly-CSharp.dll")
 $all = $asm.MainModule.GetTypes()

@@ -44,13 +44,14 @@ These are worked out from the game's code and one measured fall, and they're for
 - **The first try has a 25% chance.** Each time it throws someone off, the next chance goes up by 15%: 40%, 55%, 70%, 85%, then 100%. It counts everyone's tries.
 - **You can jump off early:** press E while it's less than about 5 m up. You come off where you are, so there's a small drop. **That doesn't count as a try**, so the chance doesn't go up.
 - **After anyone comes off, it needs 15 seconds** before anyone can get on again.
+- **If it doesn't get tamed, it flies straight back to where the ride began,** lands there, and stays around that spot. So after being thrown off, look for it where you jumped on.
 
 Once it's tame, it has a [name](Creature-Pegasus.md). **You need an empty [jar](Item-Pegasus-Jar.md) to take it home**, so bring one with you.
 
 ## Messages
 | Message | Why you see it |
 |---|---|
-| "Hold on!    E: jump off while it's still low" | You've just jumped on a wild one |
+| "Hold on!" | You've just jumped on a wild one. The control tips at the top right say "Jump off while it's low : [E]" |
 | "It's too high to jump off now" | It's more than about 5 m up |
 | "Give it a moment to calm down" | Someone has just come off it |
 | "You need to tame it first" | You tried to put a wild one in a jar, or give it a saddlebag |

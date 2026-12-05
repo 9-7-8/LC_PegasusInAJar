@@ -75,7 +75,6 @@ namespace PegasusMod
             var player = p.RiderPlayer;
             if (player.isCrouching) player.Crouch(false);
             player.disableMoveInput = true;
-            Hud.RideHint = Time.time + 12f;
         }
 
         /// <summary>Off the pegasus. "down" puts the player beside it, unless something else has already moved or grabbed them.</summary>
@@ -253,7 +252,8 @@ namespace PegasusMod
             }
             return best;
         }
-        internal const string Tip = "Ride : [E]", WildTip = "Jump on : [E]";
+        internal static string Tip => $"Ride : {RideTips.Key("Interact", "E")}";
+        internal static string WildTip => $"Jump on : {RideTips.Key("Interact", "E")}";
         static string shown; // the prompt we last showed, so it doesn't count as something else to use
 
         /// <summary>Everything this player can do with the pegasus they're looking at.</summary>

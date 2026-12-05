@@ -316,7 +316,7 @@ namespace PegasusMod
             // the haynet
             p.Data.Health = 1f;
             var term = Object.FindObjectOfType<Terminal>();
-            Check("hay: the haynet is there, and empty", () => Haynet.Net_ == null ? "it isn't" : Haynet.Hay > 0f ? $"{Haynet.Hay} in it" : null);
+            Check("hay: before any hay is bought, the haynet isn't there", () => Haynet.Net_ == null ? "it wasn't made" : Haynet.Up || Haynet.Net_.activeSelf ? "it's showing" : Haynet.Hay > 0f ? $"{Haynet.Hay} in it" : null);
             Check("hay: the store lists it", () =>
             {
                 var n = ScriptableObject.CreateInstance<TerminalNode>(); n.displayPlanetInfo = -1;
@@ -333,7 +333,8 @@ namespace PegasusMod
             Check("hay: buying it costs 50 and fills the net", () => Haynet.Hay == 1f && term.groupCredits == 70 && bought.Contains("now full") ? null : $"{Haynet.Hay}, {term.groupCredits} credits: {bought}");
             string again = Typed("hay");
             Check("hay: you can't buy more when it's full", () => term.groupCredits == 70 && again.Contains("already full") ? null : $"{term.groupCredits} credits: {again}");
-            Check("hay: the hay is showing", () => Haynet.Net_.transform.Find("Hay").gameObject.activeSelf ? null : "it isn't");
+            Check("hay: the first hay puts the haynet up", () => Haynet.Up && Haynet.Net_.activeSelf ? null : "it isn't up");
+            Check("hay: the hay is showing", () => Haynet.Net_.transform.Find("Hay").gameObject.activeInHierarchy ? null : "it isn't");
             term.groupCredits = had;
 
             Check("hay: nothing is in the way of the net, or of where a pegasus stands", () =>
@@ -410,6 +411,9 @@ namespace PegasusMod
             Wild.JumpedOn(w, me, 0.9f);
             yield return Wait(1f);
             Check("wild: it bucks first", () => w.Break == Breaking.Throws && w.RiderPlayer == me && w.Anim.Current == "buck" && !w.Air ? null : $"{w.Break}, {w.Anim.Current}, in the air {w.Air}");
+            var bucking = RideTips.Showing();
+            Note($"tips: while it bucks, the game's tips say: {string.Join(" | ", bucking)}");
+            Check("tips: while it bucks, the game's tips say how to jump off, with the player's key", () => bucking.Contains(RideTips.BailTip) && RideTips.BailTip.EndsWith($"{RideTips.Key("Interact", "?")}") && !RideTips.BailTip.Contains("[?]") ? null : string.Join(" | ", bucking));
             yield return Picture("27-bucking", () => w.transform.position + Vector3.up * 1.5f, w.Yaw + 140f, 5f, 0.9f, true, 0.4f);
             yield return Until(() => w.Air && w.transform.position.y - w.BreakFrom > 2.5f, 6f);
             float bailAt = w.transform.position.y - w.BreakFrom; bool could = Wild.CanBail(w);
@@ -417,7 +421,11 @@ namespace PegasusMod
             yield return null; yield return null;
             Check("wild: you can jump off while it's low, and it doesn't count as a try", () => !could ? $"you can't, at {bailAt:0.0} m" : w.Rider >= 0 || me.disableMoveInput ? "still on it" : w.Data.Tries != 0 ? $"{w.Data.Tries} tries" : w.Break != Breaking.No ? "it's still bucking" : null);
             Check("wild: it needs to rest before anyone can get on again", () => Riding.CanMount(me, w) ? "they can" : w.RestUntil > Time.time + 10f ? null : "it isn't resting");
-            yield return Wait(3f);
+            var bailFrom = w.transform.position;
+            yield return Until(() => w.Mind.AtJar, 20f);
+            Note($"wild: after jumping off, it went back {Vector3.Distance(bailFrom, w.transform.position):0.0} m and is {Vector3.Distance(w.transform.position, spot):0.0} m from where the ride began");
+            Check("wild: after a try that failed, it goes back to where the ride began", () => w.Mind.AtJar && Vector3.Distance(w.transform.position, spot) < 2f && !w.Air ? null : $"{Vector3.Distance(w.transform.position, spot):0.0} m away, {w.Mind.Now}, in the air {w.Air}");
+            Check("tips: off it, the riding tips are gone", () => RideTips.Showing().Contains(RideTips.RiseTip) ? "they're still showing" : null);
 
             // being thrown
             Stand(w, spot); GoOutdoors(me, Beside(w, 2f));
@@ -440,6 +448,10 @@ namespace PegasusMod
             Check("wild: it throws its rider, who really falls", () => w.Rider >= 0 ? "still on it" : me.disableMoveInput ? "can't move" : falling < want - 4f ? $"only fell {falling:0.0} m" : null);
             Check("wild: from the top, the game's own fall damage kills (below -48.5)", () => fastest < -48.5f ? null : $"the fall was only {fastest:0.0}");
             Check("wild: being thrown counts as a try", () => w.Data.Tries == 1 && w.Data.Wild ? null : $"{w.Data.Tries} tries");
+            float thrownAt = Time.time; var thrownFrom = w.transform.position;
+            yield return Until(() => w.Mind.AtJar, 45f);
+            Note($"wild: after the throw, it came down {thrownFrom.y - w.transform.position.y:0.0} m and back {Vector3.Distance(thrownFrom, w.transform.position):0.0} m in {Time.time - thrownAt:0.0} s");
+            Check("wild: after throwing its rider, it comes back down to where the ride began", () => w.Mind.AtJar && Vector3.Distance(w.transform.position, spot) < 2f && !w.Air ? null : $"{Vector3.Distance(w.transform.position, spot):0.0} m away, {w.transform.position.y - spot.y:0.0} m up, {w.Mind.Now}");
 
             // taming it by riding
             Stand(w, spot); GoOutdoors(me, Beside(w, 2f));
@@ -450,6 +462,12 @@ namespace PegasusMod
             Check("wild: if the try works, it's tame, and they're riding it", () => w.Data.Wild ? "still wild" : w.RiderPlayer != me || w.Break != Breaking.No ? "they aren't riding it" : string.IsNullOrEmpty(w.Data.Name) ? "no name" : w.Data.Tries != 0 ? "its tries weren't cleared" : null);
             keys.Up = true; yield return Wait(1.5f); keys.Up = false;
             Check("wild: then it can be ridden normally", () => w.Air && w.transform.position.y - spot.y > 1f ? null : "it won't take off");
+            var riding = RideTips.Showing();
+            Note($"tips: riding, the game's tips say: {string.Join(" | ", riding)}");
+            Check("tips: riding, the game's tips show rising, sinking and getting off, with the player's keys", () =>
+                riding.Length > 2 && riding[0] == RideTips.RiseTip && riding[1] == RideTips.SinkTip && riding[2] == RideTips.OffTip && !string.Join("", riding).Contains("[?]") ? null : string.Join(" | ", riding));
+            yield return Wait(15f); // longer than the old hint lasted
+            Check("tips: they're still there later in the ride", () => RideTips.Showing().Take(2).SequenceEqual(new[] { RideTips.RiseTip, RideTips.SinkTip }) ? null : string.Join(" | ", RideTips.Showing()));
             w.Stamina = 0f; yield return Until(() => !w.Air, 20f); w.Stamina = 1f;
             yield return Dismount(w, me);
             Check("wild: now it can go in a jar", () => !w.Data.Wild && !w.Dead && w.Bagged.Count == 0 ? null : "it can't");

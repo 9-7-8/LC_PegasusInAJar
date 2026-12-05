@@ -71,7 +71,9 @@ def check(cfg, texts, exists):
         if re.search(r"^\s*[-*+] \[[ xX]\] ", t, re.M): bad.append(f"{f}: task lists don't work on Thunderstore")
         if re.search(r"\[\^[^\]]+\]", t): bad.append(f"{f}: footnotes don't work on Thunderstore")
         if re.search(r"(?<![\w:]):[a-z][a-z0-9_+-]*:(?![\w:])", t): bad.append(f"{f}: :emoji: codes don't work on Thunderstore")
-        for tag in re.findall(r"</?[a-zA-Z][^<>\n]*>", t): bad.append(f"{f}: there's HTML (put it in `code` if it's an example): {tag}")
+        # <details> and <summary> are spoilers (for joy-of-discovery content); the store pages use them too
+        for tag in re.findall(r"</?[a-zA-Z][^<>\n]*>", t):
+            if not re.fullmatch(r"</?(details|summary)>", tag): bad.append(f"{f}: there's HTML (put it in `code` if it's an example): {tag}")
     # Thunderstore has no sidebar, so every page has to be reachable from the first one (the sidebar's links don't count)
     seen, todo = set(), files[:1]
     while todo:

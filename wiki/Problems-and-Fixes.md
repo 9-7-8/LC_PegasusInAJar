@@ -13,9 +13,10 @@
 | It won't turn round | There isn't room. Push the other way to back out |
 | It's slow | You and its saddlebags are carrying a lot. See [Riding and flying](Riding-and-Flying.md) |
 | It turns back by itself | It's at the edge of where it can go, or at the height limit |
-| The keys aren't what you expect | Moving, Jump and Crouch use your game's own keys, and getting on and off uses Interact. The prompts always say E, even if you've changed it. The hint "Jump: take off / rise    Crouch: sink / land    E: get off" shows for 12 seconds after you get on |
+| The keys aren't what you expect | Moving, Jump and Crouch use your game's own keys, and getting on and off uses Interact. The control tips at the top right show your own keys the whole time you ride. Looking at a pegasus shows "Ride : [E]" with your Interact key |
 | Its wings or tail go into a wall | They don't stop at walls, but the rest of its body does |
 | A bag key does nothing | Look straight at the pegasus from close by, or ride it. Another mod may use the same key, so try changing `BagKey` or `UnloadKey` |
+| There's no haynet | It only appears once you've bought hay for your ship (type `hay` at the terminal). After being fired, it's gone until you buy hay again |
 | It won't go to the haynet | It only goes if it's below 90% food, nobody is riding it, and it's within 30 m. The net also has to be within 40 m of its jar |
 
 ## Your jar or pegasus
@@ -40,6 +41,7 @@ These are in `BepInEx/LogOutput.log`.
 | "Riders' bodies will face where they're looking, because this player's hips can't be turned by themselves" | That player's body model isn't built like the game's own, so their whole body turns to where they're looking. They can look like they're riding backwards. Riding still works. A mod that replaces player models could cause this |
 | "Couldn't load the saved pegasi" | The host couldn't read some or all of the saved details. Pegasi in jars may get new names and coats. **Stop playing and restore your backup** |
 | "Couldn't save the pegasi" | Changes to your pegasi may not be in the save |
+| "Couldn't load whether the haynet is up" or "Couldn't save whether the haynet is up" | The haynet may be missing until hay is bought again. Nothing else is lost |
 | "There's nowhere in the ship to unload the saddlebags" | The mod couldn't find a clear place on the ship's floor, so nothing was unloaded. Move some items, or take them out of the bags with the other key. A mod that changes the ship could cause this |
 | "Couldn't read a message" | Players' versions may not match |
 
@@ -51,3 +53,4 @@ These only appear if one of those mods is installed but has changed in a way thi
 
 - `Couldn't add the settings to LethalConfig: ...`: the settings aren't in LethalConfig's menu. They still work from the settings file.
 - `Couldn't set up Coroner's death lines: ...` or `Couldn't tell Coroner how a player died: ...`: the report shows Coroner's usual line instead of a pegasus one.
+- `Coroner already has a death line with this name (another copy of this mod?), so its deaths won't get ours: ...`: another mod (or a second copy of this one) already uses that line's name, so those deaths show its line instead.

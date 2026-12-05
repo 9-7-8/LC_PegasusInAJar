@@ -21,6 +21,7 @@ namespace PegasusMod
             {
                 case "ask": if (p != null && p.Known) { SendInfoTo(p, who); SendHay(who); } break;
                 case "askjar": if (jar != null && jar.Peg != 0) { SendJar(jar, who); SendHay(who); } break;
+                case "askhay": SendHay(who); break; // a player who has just joined: is the haynet up?
                 case "ride":
                     if (p == null || player == null || !Riding.CanMount(player, p) || Vector3.Distance(player.transform.position, p.transform.position) > 8f) break;
                     if (p.Data.Wild) { Wild.JumpedOn(p, player, UnityEngine.Random.value); break; }

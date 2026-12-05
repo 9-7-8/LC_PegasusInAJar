@@ -52,14 +52,15 @@ Three store items, one terminal command and one creature:
 | **Pegasus jar** | LethalLib shop item, `Jar.Price` credits | Holds one pegasus (or is empty). Using a full jar outdoors lets the pegasus out 2.5 m ahead; using an empty jar near your tame pegasus puts it back (not while it's ridden, dying, or has anything in its bags). Shows a tiny animated pegasus inside. Only opens outdoors. New jars are empty unless `NewJarsHaveAPegasus` is on |
 | **Saddlebag** | LethalLib shop item, `SaddlebagPrice` credits | Used on a tame pegasus, it's fitted (up to 8). Each bag holds one item, two-handed ones included. `BagKey` (default B) packs the held item, or takes the last one out with empty hands; `UnloadKey` (default U) empties every bag onto the ship's floor when the pegasus is within 12 m of the ship |
 | **Carrot** | LethalLib shop item, `CarrotPrice` credits | Feeds a tame pegasus `CarrotFood` %, or tames a wild one at once |
-| **Hay** | Terminal: `hay` or `buy hay` | Fills the haynet on the outside of the ship for `HayPrice`. A full net feeds an empty pegasus completely. It's also listed in the store. Hay left in the net disappears when the ship leaves |
+| **Hay** | Terminal: `hay` or `buy hay` | Fills the haynet on the outside of the ship for `HayPrice`. The net only appears once the first hay is bought for that ship; then it stays (saved as `Pegasus_HaynetUp`) until the crew is fired. A full net feeds an empty pegasus completely. It's also listed in the store. Hay left in the net disappears when the ship leaves |
 | **Pegasus** | Network prefab (`Pegasus_Pegasus`) | The animal itself, outdoors only |
 
-- **Wild pegasi.** When the ship lands on a moon (never the Company), the host rolls once: the chance is interpolated by the moon's risk level from `ChanceOnSafestMoons` (D) to `ChanceOnRiskiestMoons` (S+++), unless `MoonChances` overrides that moon. At most one a day. It appears at an outdoor AI node away from the ship and hazards. Jumping on it tames it with `TameChance`, plus `TameChanceAfterEachThrow` for each earlier throw; otherwise it bucks, climbs to between `ThrowHeightAtLeast` and `ThrowHeightAtMost` above the ground and throws the rider, who takes the game's normal fall damage (deadly from about 31 m). A carrot tames it outright.
-- **Riding.** Look at it and press Interact (E). Move keys steer (it turns towards where you push, then goes the way it faces), Jump takes off and climbs, Crouch sinks; E gets off near the ground. Top speed is a running player's (`movementSpeed` x 2.25 x `Speed`), slowed by the rider's carry weight plus the bags' weight, at `WeightEffect` of the player's own slowdown. Acceleration and braking use the `SecondsTo...` settings; it can hover. Flying (hovering included) uses stamina (`FlyingSeconds`); with none left, too hungry, or dying, it glides down. Height is capped at `MaxHeight` above the highest outdoor AI node, and it slows and turns back near the moon's edges.
+- **Wild pegasi.** When the ship lands on a moon (never the Company), the host rolls once: the chance is interpolated by the moon's risk level from `ChanceOnSafestMoons` (D) to `ChanceOnRiskiestMoons` (S+++), unless `MoonChances` overrides that moon. At most one a day. It appears at an outdoor AI node away from the ship and hazards. Jumping on it tames it with `TameChance`, plus `TameChanceAfterEachThrow` for each earlier throw; otherwise it bucks, climbs to between `ThrowHeightAtLeast` and `ThrowHeightAtMost` above the ground and throws the rider, who takes the game's normal fall damage (deadly from about 31 m). A carrot tames it outright. After a try that fails (thrown, or the rider jumped off early or came off any other way), the host sends it straight back to the spot where that ride began (`Wild.GoBack`, using `Pegasus.MountedAt`), and that spot becomes its home to wander around.
+- **Riding.** Look at it and press Interact (E). Move keys steer (it turns towards where you push, then goes the way it faces), Jump takes off and climbs, Crouch sinks; E gets off near the ground. For the whole ride, `RideTips` writes the keys into the game's own top-right control tips (`HUDManager.ChangeControlTipMultiple`): "Take off / rise", "Sink / land", "Get off" (or only "Jump off while it's low" on a bucking wild one), then the saddlebag keys, then the held item's own tips as far as the lines go. Keys are read from the player's `Jump`, `Crouch` and `Interact` bindings (`InputAction.GetBindingDisplayString`, keyboard or gamepad by `localPlayerUsingController`), so rebinds show; the "Ride" and "Jump on" hover prompts use the same. The tips are re-applied if something else overwrites them, and handed back to the held item (`SetControlTipsForItem`) or cleared on dismount. Top speed is a running player's (`movementSpeed` x 2.25 x `Speed`), slowed by the rider's carry weight plus the bags' weight, at `WeightEffect` of the player's own slowdown. Acceleration and braking use the `SecondsTo...` settings; it can hover. Flying (hovering included) uses stamina (`FlyingSeconds`); with none left, too hungry, or dying, it glides down. Height is capped at `MaxHeight` above the highest outdoor AI node, and it slows and turns back near the moon's edges.
 - **Wandering.** With no rider, the host moves it: it wanders up to `Distance` from its jar, goes back exactly to it every `ReturnAfterAtLeast` to `ReturnAfterAtMost` seconds and waits there `WaitAtJar` seconds. It avoids water, quicksand, deadly or "send back" triggers, cliff edges and places with no ground below, keeping 1.5 m from them; flood water is re-checked during the day. If its jar is in a hazard, it hovers 2 m above it.
 - **Hunger and health.** Food and health run from 0 to 100 %. Riding uses `RidingHunger` per minute (doubling at 200 lb of load), idling in the air or at the Company `IdleHunger`; on the ground with no rider it grazes `GrazingPerTrip` spread over a trip; it walks to the haynet to eat when hungry. At 0 % food nobody can ride it. Damage to its rider also hurts it (hits from other players only with `CrewCanHurtIt`). It heals `HealingPerMinute` while more than half fed. At 0 health it glides down, lands its rider safely and dies for good; its bags and cargo stay where it died.
 - **Lightning.** In stormy weather, it can be targeted when its rider holds metal scrap or there is metal scrap in its bags (non-scrap metal in bags is ignored). The game's own warning, timing and strike are used; a strike that lands within 3.5 m of its back takes `LightningDamage` %. A roof or rock above takes the strike instead.
+- **Jars landing on items.** The drop ship (`ItemDropship.OpenShipDoorsOnServer`) drops every item from one of only four points, so the fifth lands where the first did. A jar's solid box collider around another item stops that item being picked up. For `Jar.SettleSeconds` after a jar spawns, `Jar.Settle` checks whether another grabbable item rests (or will rest, by its `targetFloorPosition`) inside the jar's box; if so, the jar moves its own `targetFloorPosition` to the nearest clear spot 0.55 to 1.05 m away on the same floor (8 directions, no wall between, ground found with the game's own item-fall mask). Of two overlapping jars only the newer (higher `NetworkObjectId`) moves. Every game does this from the same positions, so nothing is sent.
 - **Scan.** For 5 s after a scan, every tame pegasus on the map gets a marker with its name, distance, food and health (wild ones are left out).
 - **Coats and names.** Each pegasus gets a name from a fixed list and a random coat number; its colours (bay, dapple grey, spotted, pinto, "magical" and others) are derived deterministically from that number. The coats are locked: a number must always look the same, because saves keep only the number.
 - **Leaving.** A pegasus left outdoors when the ship leaves is gone for good, with any cargo dropped where it stood. With `PutAwayWhenLeaving`, the host first puts outdoor pegasi into empty jars in the ship (each one's own jar first). With Company R&D installed, pegasi left at the Company stay there instead (see [Integrations](#integrations)).
@@ -133,13 +134,13 @@ Everything is in one namespace, `PegasusMod`; the folders group the files by fea
 | **`Care/`** | **Food, health, taming and weather** |
 | [`Care.cs`](src/Pegasus/Care/Care.cs) | `Care`: hunger, grazing, healing, damage, death, and the patches that pass a rider's hits on to the pegasus |
 | [`Haynet.cs`](src/Pegasus/Care/Haynet.cs) | `Haynet`: the net on the hull, the terminal command and store line |
-| [`Wild.cs`](src/Pegasus/Care/Wild.cs) | Spawning wild ones, taming, bucking, climbing and throwing |
+| [`Wild.cs`](src/Pegasus/Care/Wild.cs) | Spawning wild ones, taming, bucking, climbing and throwing, going back to where a failed ride began |
 | [`Storm.cs`](src/Pegasus/Care/Storm.cs) | Lightning on pegasi and their bags; `Fox` (the kidnapper fox pulls its target off the pegasus) |
 | **`Riding/`** | **The rider's side** |
 | [`Riding.cs`](src/Pegasus/Riding/Riding.cs) | Reading input, steering, getting on and off (including finding gentle ground to step off onto), keeping the rider in the seat, the seated pose, interaction prompts |
 | [`Cargo.cs`](src/Pegasus/Riding/Cargo.cs) | Saddlebag contents: packing, taking out, unloading into the ship (with scrap credited to the player), dropping everything, weight |
 | **`Items/`** | **Things you buy and carry** |
-| [`Jar.cs`](src/Pegasus/Items/Jar.cs) | The jar item (`GrabbableObject`): what's inside, opening and closing, the tiny pegasus, its saved state. Borrows the pickle jar's icon and sounds once the game's items exist |
+| [`Jar.cs`](src/Pegasus/Items/Jar.cs) | The jar item (`GrabbableObject`): what's inside, opening and closing, the tiny pegasus, its saved state, moving aside from items it lands on. Borrows the pickle jar's icon and sounds once the game's items exist |
 | [`Goods.cs`](src/Pegasus/Items/Goods.cs) | Base class for used-up items, plus `Saddlebag` and `Carrot` |
 | **`Network/`** | **Messages, saving and the round** |
 | [`Net.cs`](src/Pegasus/Network/Net.cs) | `Net`: the named messages, reading and sending them, and asking the host to act |
@@ -153,6 +154,7 @@ Everything is in one namespace, `PegasusMod`; the folders group the files by fea
 | [`Shapes.cs`](src/Pegasus/Display/Shapes.cs) | Small models made of plain-coloured parts (saddlebag, carrot, haynet) |
 | [`Sounds.cs`](src/Pegasus/Display/Sounds.cs) | Every sound is synthesised at start-up from a fixed seed; they play through the game's sound-effects volume and are not audible to enemies |
 | [`Hud.cs`](src/Pegasus/Display/Hud.cs) | IMGUI: stamina, food and health bars, short messages, scan markers |
+| [`RideTips.cs`](src/Pegasus/Display/RideTips.cs) | The riding keys in the game's control tips for the whole ride, with the player's own bindings |
 | **`Coats/`** | **The coat painter.** Nothing here uses Unity, so `tools/coat_preview` compiles the same files outside the game |
 | [`Coat.cs`](src/Pegasus/Coats/Coat.cs) | One coat from its number: colour, dilution, pattern, markings, and painting the texture |
 | [`CoatMap.cs`](src/Pegasus/Coats/CoatMap.cs) | Where each texture pixel is on the body, and which part it's on |
@@ -165,21 +167,22 @@ Everything is in one namespace, `PegasusMod`; the folders group the files by fea
 ### Flow
 
 1. **Load** (`Plugin.Awake`): settings, integrations, models, prefabs `Pegasus_Pegasus`, `Pegasus_Jar`, `Pegasus_Saddlebag`, `Pegasus_Carrot` (LethalLib `NetworkPrefabs`), shop items (LethalLib `Items.RegisterShopItem`), Harmony.
-2. **Lobby** (`StartOfRound.Awake` prefix): clears the live list; the host loads `Store` from the save file *before* the ship's items load, so jars can be told what's inside. `StartOfRound.Start` postfix: registers the named-message handlers, borrows the pickle jar's icon and sounds, builds this game's haynet.
+2. **Lobby** (`StartOfRound.Awake` prefix): clears the live list; the host loads `Store` from the save file *before* the ship's items load, so jars can be told what's inside. `StartOfRound.Start` postfix: registers the named-message handlers, borrows the pickle jar's icon and sounds, builds this game's haynet (shown only if the host's save says it's up; a client asks the host with `askhay`).
 3. **Landing** (`StartOfRound.OnShipLandedMiscEvents` postfix): works out the moon's limits, clears the hazard cache, and the host rolls for a wild pegasus. With Company R&D at the Company, pegasi that stayed there are let out again about 3.5 s after the level loads (after Company R&D has restored its items).
 4. **Round:** the rider's game steers; the host runs wandering, hunger, health, taming and the haynet, and handles requests. Clients ask for the details of any pegasus or jar they haven't heard about (`ask`, `askjar`).
 5. **Leaving** (`StartOfRound.ShipHasLeft` postfix, and `RoundManager.DespawnPropsAtEndOfRound` prefix so jars still exist): the haynet is emptied; the host runs `PutAway` if enabled, then `LeaveBehind`: at the Company with Company R&D, pegasi are remembered (`Stays`) and jars kept there marked (`Kept`); anywhere else they're removed from `Store`. Riders are dismounted, cargo dropped, and the network objects despawned.
 6. **Save** (`GameNetworkManager.SaveGame` prefix, host only): only in orbit (`inShipPhase`), because the game only saves the ship's items then. It prunes `Store` to pegasi in a jar on the ship or kept at the Company, then writes it. A save during a visit is skipped on purpose, so after a crash or quit everything goes back to the last orbit save.
-7. **Fired** (`StartOfRound.playersFiredGameOver` prefix, host): pegasi staying at the Company are dropped from the save, unless Company R&D's `Getting fired / KeepScrap` keeps stored items.
+7. **Fired** (`StartOfRound.playersFiredGameOver` prefix, host): pegasi staying at the Company are dropped from the save, unless Company R&D's `Getting fired / KeepScrap` keeps stored items. `StartOfRound.ResetShip` postfix (every game): the haynet comes down.
 
 ### Saving
 
-Two ES3 keys in the current save file, written by the host:
+Three ES3 keys in the current save file, written by the host:
 
 | Key | Value |
 |---|---|
 | `Pegasus_Pegasi` | JSON list of `PegData`: `Id`, `Name`, `Coat`, `Stamina`, `Food`, `Health`, `Bags`, `Wild`, `Tries`, `Stays`, `Kept`, `X`, `Y`, `Z`, `Yaw` |
 | `Pegasus_NextId` | The next pegasus number |
+| `Pegasus_HaynetUp` | Whether hay has been bought for this ship, so the haynet is there (bool) |
 
 A jar saves one integer through the game's own item save data: above 0 is the pegasus inside, -1 is empty, and -2 or less is empty but home to pegasus 1, 2, 3...
 
@@ -189,11 +192,11 @@ All traffic uses Netcode `CustomMessagingManager` named messages. JSON payloads 
 
 | Message | Direction | Delivery | Content |
 |---|---|---|---|
-| `Pegasus.Act` | client to host (the host calls its handler directly for itself) | reliable sequenced | A request: `ask`, `askjar`, `ride`, `bail`, `thrown`, `hurt`, `load`, `takeout`, `unload`, `fit`, `feed`, `hay`, `off`, `open`, `close` |
+| `Pegasus.Act` | client to host (the host calls its handler directly for itself) | reliable sequenced | A request: `ask`, `askjar`, `askhay`, `ride`, `bail`, `thrown`, `hurt`, `load`, `takeout`, `unload`, `fit`, `feed`, `hay`, `off`, `open`, `close` |
 | `Pegasus.Info` | host to clients | reliable sequenced | One pegasus's rider, `PegData`, bag contents, items dropped, dying/dead state, taming state |
 | `Pegasus.Jar` | host to clients | reliable sequenced | A jar's contents (pegasus number and its `PegData`) |
 | `Pegasus.Care` | host to clients | reliable sequenced | Food and health |
-| `Pegasus.Hay` | host to clients | reliable sequenced | How much hay is in the net |
+| `Pegasus.Hay` | host to clients | reliable sequenced | Binary: how much hay is in the net (float), then whether the net is up (bool; a client treats a message without it, from an older host, as up) |
 | `Pegasus.Away` | host to clients | reliable sequenced | How many pegasi `PutAway` put into jars (an int), for the message |
 | `Pegasus.State` | mover to host, host to everyone else | **unreliable** sequenced | Binary: network id, position, velocity, yaw, in-air flag, stamina. The host only accepts it from the current rider; NaN or infinite values are dropped |
 
@@ -212,7 +215,7 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 
 ## Game methods it patches
 
-**22 game methods, 27 patches.** Generated from the built Release DLL (`PegasusInAJar.dll` 0.1.2) with a Mono.Cecil inventory of Harmony attributes, manual `Harmony.Patch` calls and MonoMod `On.`/`IL.` hooks, and checked against the `[HarmonyPatch]` attributes in the source. All are Harmony attribute patches applied by one `Harmony.PatchAll` in `Plugin.Awake`. There are **no transpilers, no manual patches and no MonoMod hooks**. `PlayerControllerB` is in `GameNetcodeStuff`; the other types are in the global namespace of `Assembly-CSharp`. The Coroner prefix is applied whether or not Coroner is installed, but returns at once without it.
+**23 game methods, 28 patches.** Generated from the built Release DLL (`PegasusInAJar.dll` 0.1.2, plus row 23 added by hand after it) with a Mono.Cecil inventory of Harmony attributes, manual `Harmony.Patch` calls and MonoMod `On.`/`IL.` hooks, and checked against the `[HarmonyPatch]` attributes in the source. All are Harmony attribute patches applied by one `Harmony.PatchAll` in `Plugin.Awake`. There are **no transpilers, no manual patches and no MonoMod hooks**. `PlayerControllerB` is in `GameNetcodeStuff`; the other types are in the global namespace of `Assembly-CSharp`. The Coroner prefix is applied whether or not Coroner is installed, but returns at once without it.
 
 | # | Game method | Patch | Can skip the original? | Patch method | Why |
 |---|---|---|---|---|---|
@@ -231,7 +234,7 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 | 10 | `StartOfRound::OnShipLandedMiscEvents` | Postfix | No | `RoundPatches.Landed` | Works out the moon's limits, forgets cached hazards, host rolls for a wild pegasus |
 | 11 | `StartOfRound::ShipHasLeft` | Postfix | No | `RoundPatches.Left` | Empties the haynet; host puts away or leaves behind pegasi still outdoors |
 | 12 | `RoundManager::DespawnPropsAtEndOfRound` | Prefix | No | `RoundPatches.Cleared` | Same leave-behind pass, before the game despawns what was left outside, so jars still exist to check |
-| 13 | `GameNetworkManager::SaveGame` | Prefix | No | `RoundPatches.Saving` | Host, in orbit only: prunes and writes the saved pegasi (`Pegasus_Pegasi`, `Pegasus_NextId`) |
+| 13 | `GameNetworkManager::SaveGame` | Prefix | No | `RoundPatches.Saving` | Host, in orbit only: prunes and writes the saved pegasi (`Pegasus_Pegasi`, `Pegasus_NextId`) and whether the haynet is up (`Pegasus_HaynetUp`) |
 | 14 | `PlayerControllerB::LateUpdate` | Prefix | No | `Riding/Patches.KeepOn` | Puts every rider in their seat before the game places the camera; for the local rider, zeroes fall value and external forces |
 | 14 | `PlayerControllerB::LateUpdate` | Postfix | No | `Riding/Patches.SitDown` | After the game's animation: seated pose (legs around the pegasus, hips facing forward, only chest and head follow the look) |
 | 15 | `PlayerControllerB::Jump_performed` | Prefix | Yes (returns bool) | `Riding/Patches.NoJump` | **Skips the original** for the local rider (Jump climbs instead) |
@@ -243,6 +246,9 @@ Embedded resources (`src/Pegasus/Resources`, logical names `Pegasus.*`): `pegasu
 | 20 | `StormyWeather::Update` | Postfix | No | `Storm/Patches.After` | Host: drops the target if it's non-scrap metal packed in a saddlebag |
 | 21 | `StormyWeather::PlayThunderEffects` | Postfix | No | `Storm/Patches.Strike` | Host: after a real targeted strike, hurts the pegasus if the strike landed within 3.5 m of its back |
 | 22 | `StormyWeather::SetStaticElectricityWarning` | Postfix | No | `Storm/Patches.Warn` | Shows a warning to the rider and anyone within 30 m when the static warning is on an item hidden in a bag |
+| 23 | `StartOfRound::ResetShip` | Postfix | No | `RoundPatches.Fired` | The crew was fired: the haynet comes down until hay is bought again (host tells clients) |
+
+Not patches, but game methods it calls or overrides: `GrabbableObject.Update` (overridden by `Jar` to move aside from items it landed on), `HUDManager.ChangeControlTipMultiple` / `ClearControlTips` and `GrabbableObject.SetControlTipsForItem` (the riding tips).
 
 ## Building it
 

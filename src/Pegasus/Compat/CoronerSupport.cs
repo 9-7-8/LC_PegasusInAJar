@@ -56,7 +56,7 @@ namespace PegasusMod
         {
             foreach (var key in new[] { Taming, FellOff, Lightning })
                 if (Coroner.API.IsRegistered(key))
-                    Plugin.Log.LogWarning($"Coroner already has a death line called {key} (another copy of this mod?); its deaths won't get ours.");
+                    Plugin.Log.LogWarning($"Coroner already has a death line with this name (another copy of this mod?), so its deaths won't get ours: {key}");
                 else causes[key] = Coroner.API.Register(key);
         }
 

@@ -47,7 +47,10 @@ def found(code):
     text = "\n".join(code.values())
     say = set(re.findall(r'Hud\.Say\("([^"]+)"\)', text))
     assert len(re.findall(r"Hud\.Say\(", text)) == text.count('Hud.Say("'), "a message isn't plain text, so this script can't read it"
-    prompts = set(re.findall(r'\b\w*Tip = "([^"]+)"', text)) | set(x for g in re.findall(r"toolTips = new\[\] \{([^}]+)\}", text) for x in re.findall(r'"([^"]+)"', g)) | set(re.findall(r'"(Jump: [^"]+)"', text))
+    # tips that show the player's own key are written with Key("Action", "default key"): the wiki shows the default key
+    keyed = set(re.sub(r'\{(?:RideTips\.)?Key\("\w+", "([^"]+)"\)\}', r'[\1]', x) for x in re.findall(r'\b\w*Tip => \$"(.*)";', text))
+    assert all("{" not in x for x in keyed), keyed
+    prompts = keyed | set(re.findall(r'\b\w*Tip = "([^"]+)"', text)) | set(x for g in re.findall(r"toolTips = new\[\] \{([^}]+)\}", text) for x in re.findall(r'"([^"]+)"', g)) | set(re.findall(r'"(Jump: [^"]+)"', text))
     warnings = set(re.sub(r"\{[^{}]*\}", "*", w) for w in re.findall(r'LogWarning\(\$?"([^"]+)"', text))
     return {"settings": {r[1] for r in settings(code)}, "messages": say, "prompts": prompts, "warnings": warnings,
             "items": set(re.findall(r'\.itemName = "([^"]+)"', text)), "creatures": {n for n in re.findall(r'CreateNetworkPrefab\("Pegasus_(\w+)"\)', text)} - {"Jar"}}

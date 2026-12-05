@@ -17,7 +17,7 @@ There's no warning when the ship leaves without it.
 
 - **Its saddlebags go with it.** Empty ones stay on in its jar. If it's left behind, they're lost.
 - **Anything in its bags is dropped outdoors as the ship leaves, so it's lost,** even if the pegasus is put away automatically. At the Company with Company R&D, it's kept on the ground there, like anything else you leave. We tested that with one player and one item: it was still there after a trip to another moon, and there was only one of it. **Anywhere else, unload before you go.**
-- **Hay left in the haynet always disappears.**
+- **Hay left in the haynet always disappears.** The haynet itself stays once you've bought hay, and comes down only if you're fired.
 - **A wild pegasus is gone** when the ship leaves, and so is a dead one.
 
 ## Putting pegasi away when you leave

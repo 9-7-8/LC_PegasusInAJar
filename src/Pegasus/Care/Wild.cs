@@ -80,6 +80,7 @@ namespace PegasusMod
         {
             float top = UnityEngine.Random.Range(Mathf.Min(Plugin.C.ThrowMin.Value, Plugin.C.ThrowMax.Value), Mathf.Max(Plugin.C.ThrowMin.Value, Plugin.C.ThrowMax.Value));
             p.SetBreak(roll < TameChance(p.Data.Tries) ? Breaking.Tames : Breaking.Throws, top);
+            p.MountedAt = p.transform.position; // nobody is on it yet, so the host is the one moving it, and this is where it really is
             p.SetRider((int)who.playerClientId);
             Net.SendInfo(p);
         }
@@ -102,13 +103,26 @@ namespace PegasusMod
             p.SetRider(-1);
             Net.SendInfo(p);
             p.Fall = false;
+            GoBack(p);
+        }
+
+        /// <summary>Host: after a try that didn't tame it, it flies back to where that ride began and stays around there, so it
+        /// can be found and tried again (her ask, 2026-12-04: it had seemed to disappear).</summary>
+        internal static void GoBack(Pegasus p)
+        {
+            if (p.MountedAt == Vector3.zero || p.Data == null || !p.Data.Wild || p.Dead || p.Dying || p.Rider >= 0) return;
+            var at = p.MountedAt; p.MountedAt = Vector3.zero;
+            if (Pegasus.Ground(at, 1f, 4f, out var hit)) at = hit.point;
+            p.Home = at;
+            p.Mind.GoHome(p);
+            Plugin.Log.LogInfo($"A wild pegasus is going back to where its ride began, {Vector3.Distance(p.transform.position, at):0} m away");
         }
 
         /// <summary>Host, every frame.</summary>
         internal static void Tick(Pegasus p)
         {
             if (p.Break == Breaking.No) return;
-            if (p.Rider < 0) { p.SetBreak(Breaking.No, 0f); p.RestUntil = Time.time + Rest; Net.SendInfo(p); return; }
+            if (p.Rider < 0) { p.SetBreak(Breaking.No, 0f); p.RestUntil = Time.time + Rest; Net.SendInfo(p); GoBack(p); return; }
             if (p.Break == Breaking.Tames && Time.time > p.BreakSince + BuckSeconds + 1f) Tame(p);
             else if (p.Break == Breaking.Throws && Time.time > p.BreakSince + 25f) OffInTheAir(p, true); // in case its rider's game never says
         }

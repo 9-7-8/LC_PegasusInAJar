@@ -19,7 +19,9 @@
 | Crouch (hold) | Sink, and land |
 | B and U | Use its [saddlebags](Item-Saddlebag.md) |
 
-Jump, Crouch and moving use your game's own keys. E is your Interact key, though the message always says E. You can get off within about 3 m of the ground. It puts you beside the pegasus, on ground that's gentle enough to stand on if there is any. If it's all steep there, you get the gentlest side, so you might slide. If there's no space beside it, you get off where it's standing. Your crewmates can ride your pegasus too, one at a time.
+**The whole time you ride, the game's own control tips (top right of the screen) show the keys:** "Take off / rise : [Space]", "Sink / land : [Ctrl]" and "Get off : [E]", then the [saddlebag](Item-Saddlebag.md) keys when they'd do something. Whatever you're holding keeps its tips under those, as far as there's room, and gets them all back when you get off.
+
+Jump, Crouch, moving and getting on and off use your game's own keys (Interact for getting on and off), and the tips and prompts show the keys you've set, or your controller's buttons. The ones above are the game's defaults. You can get off within about 3 m of the ground. It puts you beside the pegasus, on ground that's gentle enough to stand on if there is any. If it's all steep there, you get the gentlest side, so you might slide. If there's no space beside it, you get off where it's standing. Your crewmates can ride your pegasus too, one at a time.
 
 **How you look to others:** you sit facing the same way as the pegasus, with a leg on each side. Your chest and head turn towards where you're looking. Your head turns up to 75 degrees, and your chest turns a bit less. Your own view can still go all the way round.
 

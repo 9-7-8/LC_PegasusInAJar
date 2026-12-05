@@ -34,6 +34,7 @@ namespace PegasusMod
         // being tamed (see Wild)
         internal Breaking Break; internal float BreakTop, BreakSince, BreakFrom, BuckAgain, RestUntil;
         internal bool BreakStarted, SaidThrown;
+        internal Vector3 MountedAt;         // host: where it was when its rider jumped on, for going back after a failed try
         internal bool Fall;                 // its rider is coming off wherever they are, instead of being put on the ground
         internal int LastRider = -1; internal float LastRiderAt;
 

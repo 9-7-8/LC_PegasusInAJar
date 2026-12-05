@@ -63,7 +63,6 @@
     "You need to tame it first": "Wild-Pegasi.md"
   },
   "prompts": {
-    "Jump: take off / rise    Crouch: sink / land    E: get off": "Problems-and-Fixes.md",
     "Open / catch : [LMB]": "Item-Pegasus-Jar.md",
     "Ride : [E]": "Problems-and-Fixes.md",
     "Feed to pegasus : [LMB]": "Item-Carrot.md",
@@ -71,7 +70,11 @@
     "Put in saddlebag : ": "Item-Saddlebag.md",
     "Put on pegasus : [LMB]": "Item-Saddlebag.md",
     "Take item out : ": "Item-Saddlebag.md",
-    "Unload into ship : ": "Item-Saddlebag.md"
+    "Unload into ship : ": "Item-Saddlebag.md",
+    "Take off / rise : [Space]": "Riding-and-Flying.md",
+    "Sink / land : [Ctrl]": "Riding-and-Flying.md",
+    "Get off : [E]": "Riding-and-Flying.md",
+    "Jump off while it's low : [E]": "Wild-Pegasi.md"
   },
   "warnings": {
     "* is already somewhere else, so this jar is empty": "Problems-and-Fixes.md",
@@ -83,7 +86,10 @@
     "Riders' bodies will face where they're looking, because this player's hips can't be turned by themselves": "Problems-and-Fixes.md",
     "Couldn't add the settings to LethalConfig: ": "Problems-and-Fixes.md",
     "Couldn't set up Coroner's death lines: ": "Problems-and-Fixes.md",
-    "Couldn't tell Coroner how a player died: ": "Problems-and-Fixes.md"
+    "Couldn't tell Coroner how a player died: ": "Problems-and-Fixes.md",
+    "Couldn't load whether the haynet is up: *": "Problems-and-Fixes.md",
+    "Couldn't save whether the haynet is up: *": "Problems-and-Fixes.md",
+    "Coroner already has a death line with this name (another copy of this mod?), so its deaths won't get ours: *": "Problems-and-Fixes.md"
   },
   "items": {
     "Pegasus jar": "Item-Pegasus-Jar.md",

@@ -26,6 +26,7 @@ The prompt while you hold it is "Open / catch : [LMB]".
 - **Where you can carry it:** anywhere, including inside the facility. You can't open it inside the facility or in the ship.
 - **Scanning a jar** shows the name of the pegasus inside, or that it's empty.
 - **What's remembered:** its name, its coat number, its stamina, food and health, and how many saddlebags it has. **It doesn't get hungry in its jar**, and it doesn't heal. Its [colours](Coats.md) come from its coat number, which never changes.
+- **It doesn't land on other items:** the ship's drop ship drops everything from only four spots, so a jar can come down right where another item did. If it does, the jar moves itself a little to the side, so the other item isn't stuck inside it. This only happens in the first few seconds after it appears.
 - **One of each:** the same pegasus can't be in two jars, or in a jar and outdoors. If that would happen, the jar becomes empty.
 
 ## Home

@@ -57,6 +57,7 @@ namespace PegasusMod
             yield return WildPart(me, jar, spot);
             yield return StormPart(p, me, spot);
             yield return DeathPart(p, me, jar, spot);
+            yield return DropPart(spot);
             SoundPart();
             Check("the new settings are off or at their planned numbers by default", () =>
             {

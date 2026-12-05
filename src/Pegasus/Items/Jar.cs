@@ -77,6 +77,73 @@ namespace PegasusMod
             Model.PaintJar(transform);
             Show();
             StartCoroutine(Net.IsHost ? Decide() : Ask());
+            settleUntil = Time.time + SettleSeconds;
+        }
+
+        // ---------------- not landing on other items ----------------
+        // The drop ship drops its items from only four spots, so a fifth item lands right where the first did. The game doesn't
+        // mind items overlapping, but a jar is a solid box, and an item inside it can't be picked up (her report, 2026-12-04:
+        // items "stuck inside it"). So for a few seconds after it appears, a jar that comes down on another item moves itself
+        // aside. Every player's game does this the same way from the same places, so nothing has to be sent.
+        internal const float SettleSeconds = 4f;
+        const int FallMask = 268437760;   // what the game's items land on (GrabbableObject.FallToGround)
+        const int SideMask = 268437761;   // the same, and the default layer: walls a jar shouldn't move through
+        float settleUntil, settleAt; int moves;
+        internal int Moves => moves;
+
+        public override void Update()
+        {
+            base.Update();
+            if (Time.time < settleUntil && Time.time >= settleAt && moves < 4) { settleAt = Time.time + 0.1f; Settle(); }
+        }
+
+        /// <summary>Where it comes to rest (or is resting), in the world.</summary>
+        internal Vector3 RestingAt => transform.parent != null ? transform.parent.TransformPoint(targetFloorPosition) : targetFloorPosition;
+
+        /// <summary>Whether this point is inside a jar standing here (with a little room around it).</summary>
+        internal static bool Inside(Vector3 jar, Vector3 point)
+        {
+            var d = point - jar;
+            float half = Tall * 0.75f / 2f + 0.12f;
+            return Mathf.Abs(d.x) < half && Mathf.Abs(d.z) < half && d.y > -0.15f && d.y < Tall + 0.1f;
+        }
+
+        /// <summary>Another item that's in the way of a jar standing here, if any. Of two jars, only the newer one moves.</summary>
+        GrabbableObject InTheWay(Vector3 at, bool onlyOlderJars)
+        {
+            foreach (var o in FindObjectsOfType<GrabbableObject>())
+            {
+                if (o == this || o.isHeld || o.isHeldByEnemy || o.isPocketed || o.parentObject != null || !o.grabbable || o.deactivated) continue;
+                if (onlyOlderJars && o is Jar && o.NetworkObjectId > NetworkObjectId) continue;
+                var target = o.transform.parent != null ? o.transform.parent.TransformPoint(o.targetFloorPosition) : o.targetFloorPosition;
+                if (Inside(at, o.transform.position) || o.targetFloorPosition != Vector3.zero && Inside(at, target)) return o;
+            }
+            return null;
+        }
+
+        void Settle()
+        {
+            if (isHeld || isHeldByEnemy || isPocketed || parentObject != null || !IsSpawned || targetFloorPosition == Vector3.zero) return;
+            var here = RestingAt;
+            var other = InTheWay(here, true);
+            if (other == null) return;
+            // the nearest clear spot beside it, on the same floor, that it can get to without going through a wall
+            for (int ring = 1; ring <= 3; ring++)
+                for (int i = 0; i < 8; i++)
+                {
+                    var way = Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward;
+                    var at = here + way * (0.3f + 0.25f * ring);
+                    if (Physics.Linecast(here + Vector3.up * 0.2f, at + Vector3.up * 0.2f, SideMask, QueryTriggerInteraction.Ignore)) continue;
+                    if (!Physics.Raycast(at + Vector3.up * 0.6f, Vector3.down, out var hit, 1.5f, FallMask, QueryTriggerInteraction.Ignore)) continue;
+                    var spot = hit.point + itemProperties.verticalOffset * Vector3.up;
+                    if (Mathf.Abs(spot.y - here.y) > 0.4f || InTheWay(spot, false) != null) continue;
+                    targetFloorPosition = transform.parent != null ? transform.parent.InverseTransformPoint(spot) : spot;
+                    moves++;
+                    Plugin.Log.LogInfo($"A jar came down on {other.itemProperties?.itemName}, so it moved {Vector3.Distance(here, spot):0.00} m aside");
+                    return;
+                }
+            moves = 4; // nowhere clear: it stays, and stops looking
+            Plugin.Log.LogInfo($"A jar came down on {other.itemProperties?.itemName}, and there was nowhere clear beside it");
         }
 
         /// <summary>Host: a new jar gets a pegasus, if that's turned on. One from a save has already been told what's inside.</summary>

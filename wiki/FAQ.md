@@ -44,4 +44,4 @@
 
 **How many can I have?** The mod doesn't set a limit. You need a jar for each one you want to take with you, and the more that are out, the more work the game has to do.
 
-**Does it change how the moons or monsters work?** It adds a chance of a wild pegasus, jars, carrots, saddlebags and hay to the store, and the haynet to the ship. In a storm, metal tools in saddlebags aren't lightning targets. It doesn't change monsters or their numbers.
+**Does it change how the moons or monsters work?** It adds a chance of a wild pegasus, jars, carrots, saddlebags and hay to the store, and a haynet to the ship once you buy hay. In a storm, metal tools in saddlebags aren't lightning targets. It doesn't change monsters or their numbers.
