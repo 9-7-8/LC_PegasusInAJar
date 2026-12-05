@@ -1,0 +1,119 @@
+ALL PASSED: 91 passed, 0 failed  (2026-12-05 10:39:02, Pegasus in a Jar 0.1.3)
+PASS  in the ship as host
+PASS  the store sells the jar
+PASS  the model loaded
+PASS  land
+PASS  the moon's limits are known
+NOTE  testing at (7.89, 5.75, -34.66), with 38 m clear around it
+PASS  a new jar has a named pegasus with a coat number
+PASS  the jar saves which pegasus it holds
+PASS  the jar stands on the ground, and the game's searches find it
+PASS  opening the jar lets it out, and leaves the jar empty
+PASS  it stands on the ground
+PASS  its feet are at its own height, and it's as big as it should be
+PASS  the wings join its body high on the shoulders
+PASS  getting on
+PASS  the rider is on its back
+PASS  the rider isn't marked as seated, can use items, and can't walk
+NOTE  movementSpeed 4.60, so a running player goes 10.35 m/s; carryWeight 1.00
+PASS  with nothing carried, its top speed is a player's running speed
+PASS  at 105 lb it's 80%, and at 200 lb it's about 68%
+NOTE  gallop: 7.6 m/s after 1.1 s, 10.4 m/s later, 16.1 m, playing gallop, in the air False
+PASS  it builds up speed gradually on the ground
+PASS  it stops on the ground
+PASS  jump takes off and rises
+PASS  stamina goes down in flight
+PASS  with no keys pressed it hovers in one place
+PASS  hovering plays the hovering animation
+NOTE  flying with 150 m of room: 10.09 m/s, top speed 10.35
+PASS  it reaches the same top speed in the air
+NOTE  let go at 10.4 m/s: 7.4 m/s after 1 s, stopped after 3.48 s
+PASS  it takes a while to stop in the air
+PASS  when it turns round, its momentum carries it on first
+PASS  with no stamina it glides down gently
+PASS  it lands on the ground
+PASS  landing doesn't hurt the rider
+PASS  getting off: the rider can walk again, and is beside it
+NOTE  getting off +0.1 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.2 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.3 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.4 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.5 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.6 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.7 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.8 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +0.9 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +1.0 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +1.1 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +1.2 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +1.3 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off +1.4 s: moved (0.00, 0.00, 0.00), speed 0.0, ground 37 degrees on terrainMap, 0.15 m up, sliding False, grounded True, limit 48, walk (0.00, 0.00, 0.00), external (0.00, 0.00, 0.00) / (0.00, 0.00, 0.00), fall -7.0, from the pegasus 1.70 m
+NOTE  getting off: it was going 0.0 m/s, put the rider 1.7 m away, then moved 0.0 m (the rider moved 0.0 m)
+PASS  getting off doesn't hurt
+NOTE  steep: slope 1, 56 degrees at (-13.5, 13.2, 15.5): put straight on it, the player moved 7.17 m in 1.5 s (sliding True)
+PASS  there's a steep slope that makes a player slide, so this test means something
+NOTE  steep: standing at (-11.8, 14.1, 15.5), the side it tries first slopes 56 degrees (the limit is 48)
+NOTE  steep: the pegasus moved 0.03 m first. The rider got off on 35 degrees, 1.7 m from it, then moved 0.00 m
+PASS  getting off beside a steep slope: gentle ground, and no sliding
+PASS  being teleported takes the rider off
+NOTE  it was 63 m from its jar when its rider got off
+PASS  home is exactly where its jar is
+PASS  it's due back at its jar in 1 to 3 minutes
+PASS  it goes back exactly to its jar
+PASS  then it's due back again in 1 to 3 minutes
+NOTE  110 s of wandering: 220 m, at most 32.9 m from its jar, flew True, walked True, animations idle, graze, hover, fly, glide, walk
+PASS  it wanders, but never more than 40 m from its jar
+PASS  it walks some of the time, instead of always flying
+PASS  after wandering, it goes back exactly to its jar
+PASS  it goes back in its jar
+PASS  its name and coat number are saved and loaded
+PASS  a saved jar keeps the same pegasus
+PASS  putting pegasi away when leaving is on by default (her ask, 2026-12-05)
+PASS  with it off, leaving doesn't put any away
+PASS  an empty jar outside the ship isn't used
+PASS  with it on, it goes into an empty jar in the ship, and isn't forgotten
+PASS  then it isn't outdoors any more
+PASS  its own jar is used before another empty one
+PASS  it comes out again, as the same pegasus
+PASS  a jar can't be opened in the ship
+PASS  a pegasus left outdoors is gone for good
+PASS  its forgotten jar is gone too
+PASS  Company R&D is installed too
+PASS  find the Company
+PASS  land at the Company
+PASS  the first research station is there
+PASS  bench: it's the new table, with both its materials
+PASS  bench: its materials use the game's shader, and have textures
+PASS  bench: scrap goes exactly on top, 1 m up
+PASS  bench: its top is solid, from above
+PASS  find a Dust pan
+NOTE  the Dust pan rests 1.000 m up
+PASS  bench: dropped scrap lands on top, and doesn't sink in
+PASS  the robot can start research
+PASS  bench: the scrap being researched sits on top
+PASS  with both mods, a pegasus comes out at the Company and can be ridden
+PASS  saving during a visit doesn't change the saved pegasi
+PASS  at the Company: its home is exactly where its jar is
+PASS  its empty jar remembers whose home it is
+PASS  a second jar has a different pegasus
+PASS  at the Company, it can't graze, so it gets hungry
+PASS  at the Company: an item goes in its bags
+PASS  hay left in the haynet disappears when the ship leaves
+PASS  after leaving the Company, no pegasus is outdoors, but it's remembered
+PASS  saving in orbit keeps both of them, the one outdoors and the one in a jar
+PASS  both are still there, unchanged, after loading the save again
+PASS  it doesn't follow you to another moon
+PASS  back at the Company: it's still there, and it's the same one
+NOTE  stay: food 0.595 and health 0.813 when the ship left, and 0.587 and 0.832 soon after landing again
+PASS  its saddlebags are still on, and it didn't get hungry while you were away
+PASS  Company R&D kept what was in its bags, on the ground by it, and only once
+PASS  both jars are back, one empty and one full
+PASS  the one in the jar is the same one too
+PASS  it has its own jar again
+PASS  its jar is where it was left
+PASS  its home is still exactly where its jar is
+PASS  it goes back exactly to its jar, as before
+PASS  it can still be ridden
+PASS  it goes back in its jar, which then isn't waiting for it
+PASS  the same pegasus can't be in two jars
+PASS  no errors from this mod
