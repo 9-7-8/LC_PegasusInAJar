@@ -117,6 +117,7 @@ namespace PegasusMod
             // it can be carried (her answer, 2026-12-05): pick it up in orbit and hold it while the ship lands
             yield return Grab(fig);
             Check("figurine: it can be picked up and carried", () => me.currentlyHeldObjectServer == fig && fig.isHeld ? null : $"holding {me.currentlyHeldObjectServer?.itemProperties?.itemName ?? "nothing"}");
+            Check("figurine: held, it stands upright", () => fig.Tiny != null && Vector3.Dot(fig.Tiny.transform.up, Vector3.up) > 0.95f ? null : $"its up is {fig.Tiny?.transform.up}");
             yield return Picture("42-figurine-held", () => fig.transform.position, me.transform.eulerAngles.y + 150f, 1.4f, 0.2f, true, 0.5f);
 
             // landing again: it wakes up only once the ship has landed and stopped moving, and only once it's put down

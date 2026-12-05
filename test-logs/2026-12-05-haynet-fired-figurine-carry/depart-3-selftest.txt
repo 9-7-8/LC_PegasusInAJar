@@ -1,0 +1,41 @@
+ALL PASSED: 38 passed, 0 failed  (2026-12-05 09:56:37, Pegasus in a Jar 0.1.3)
+PASS  in the ship as host
+PASS  depart: PutAwayWhenLeaving is on by default (her ask, 2026-12-05)
+PASS  depart: land
+PASS  depart: three different pegasi are outdoors, and there are two empty jars in the ship
+PASS  depart: the player is riding
+PASS  ship: a pegasus in the ship stays put, even when it's time to wander or go home
+PASS  ship: it doesn't graze in the ship (no grass), it only gets slowly hungry
+PASS  figurine: the game will save figurines with the ship's items
+NOTE  depart: last seen, the ridden one was 25 m from the ship, and the far one 80 m
+PASS  depart: the ship left
+PASS  depart: the ridden one really was nearer
+PASS  depart: the first one is in its own jar
+PASS  depart: the ridden one is in the spare jar
+PASS  depart: the furthest one was left behind for good
+PASS  depart: none are outdoors, and only the ship's two jars are left
+PASS  depart: the names and coats haven't changed
+PASS  depart: the rider can move again, and isn't riding
+PASS  figurine: the one in the ship took off as a figurine, in the ship, with its coat and bags
+PASS  depart: the save has the two in jars and the figurine
+PASS  figurine: after take-off it's lying on the ship's floor, so it can wake
+PASS  figurine: it can be picked up and carried
+PASS  figurine: held after landing, it stays a figurine in their hands
+PASS  figurine: there's a cupboard in the ship to put it in
+NOTE  figurine: it woke up 2.0 s ago
+PASS  figurine: once the ship has landed and stopped, it's a live pegasus again, not before
+PASS  figurine: put in the cupboard after landing, it wakes in front of the cupboard: the same pegasus (name, coat, bags), in the ship, and the figurine has gone
+PASS  figurine: awake in the ship, it stays put
+PASS  ship: it can still be ridden from inside the ship
+PASS  ship: riding it in the ship works
+PASS  figurine: taking off again, it's a figurine again
+PASS  figurine: the second one can be picked up too
+PASS  depart: once hay has been bought, the haynet stays up, and that's saved
+PASS  fired: it has started
+PASS  fired: it has finished
+PASS  fired: the jars in the ship are lost
+PASS  fired: so is the figurine, like everything else on the ship
+PASS  fired: so are their pegasi, after saving
+PASS  fired: the haynet stays up for good once hay was bought (her answer, 2026-12-05), and that's saved
+PASS  fired: a new jar gets a new pegasus
+PASS  no Pegasus errors in the log

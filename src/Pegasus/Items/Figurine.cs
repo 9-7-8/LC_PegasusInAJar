@@ -117,6 +117,20 @@ namespace PegasusMod
             tiny.SetCoat(coat); tiny.SetBags(bags);
         }
 
+        /// <summary>Held, it stands upright on the hand, facing the way the holder looks (the jar's hand angle tipped it on its
+        /// back). On the floor the model sits as it was made.</summary>
+        public override void LateUpdate()
+        {
+            base.LateUpdate();
+            if (tiny == null) return;
+            if (parentObject != null && playerHeldBy != null)
+            {
+                var ahead = playerHeldBy.transform.forward; ahead.y = 0f;
+                if (ahead.sqrMagnitude > 0.001f) tiny.transform.rotation = Quaternion.LookRotation(ahead.normalized, Vector3.up);
+            }
+            else tiny.transform.localRotation = Quaternion.identity;
+        }
+
         public override void OnDestroy() { All.Remove(this); base.OnDestroy(); }
 
         public override int GetItemDataToSave() => Peg;
