@@ -31,6 +31,10 @@ namespace PegasusMod
             {
                 if ((type == LogType.Error || type == LogType.Exception) && errors.Count < 20 && (msg.Contains("Pegasus") || (stack ?? "").Contains("PegasusMod.")))
                     errors.Add(msg.Split('\n')[0] + " | " + (stack ?? "").Split('\n').FirstOrDefault(l => l.Contains("PegasusMod."))?.Trim());
+                // the game's own item code failing on one of our items doesn't name us (2026-12-05: the figurine had no AudioSource,
+                // so GrabbableObject.PlayDropSFX threw every frame). Only our items are modded in the test profile.
+                else if (type == LogType.Exception && (stack ?? "").Contains("GrabbableObject.") && errors.Count < 20)
+                    errors.Add(msg.Split('\n')[0] + " | " + (stack ?? "").Split('\n').FirstOrDefault()?.Trim());
             };
             File.WriteAllText(ResultsPath, "RUNNING\n");
             Directory.CreateDirectory(Pictures);

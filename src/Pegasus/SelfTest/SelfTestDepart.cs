@@ -113,6 +113,7 @@ namespace PegasusMod
             });
             if (failed > 0) yield break;
 
+            Check("figurine: after take-off it's lying on the ship's floor, so it can wake", () => fig.NotOnTheFloor);
             // it can be carried (her answer, 2026-12-05): pick it up in orbit and hold it while the ship lands
             yield return Grab(fig);
             Check("figurine: it can be picked up and carried", () => me.currentlyHeldObjectServer == fig && fig.isHeld ? null : $"holding {me.currentlyHeldObjectServer?.itemProperties?.itemName ?? "nothing"}");
@@ -159,7 +160,7 @@ namespace PegasusMod
             if (failed > 0) yield break;
 
             var again = Object.FindObjectsOfType<Figurine>().FirstOrDefault(f => f.Peg == id4);
-            Check("figurine: the second one can be picked up too", () => again != null && again.grabbable && again.OnTheFloor ? null : again == null ? "none" : $"grabbable {again.grabbable}, on the floor {again.OnTheFloor}");
+            Check("figurine: the second one can be picked up too", () => again != null && again.grabbable && again.OnTheFloor ? null : again == null ? "none" : $"grabbable {again.grabbable}; {again.NotOnTheFloor}");
             Haynet.Set(0f, true); GameNetworkManager.Instance.SaveGame(); // as if hay had been bought on an earlier day
             Check("depart: once hay has been bought, the haynet stays up, and that's saved", () => Haynet.Net_.activeSelf && ES3.Load(Haynet.SaveKey, GameNetworkManager.Instance.currentSaveFileName, false) ? null : "it isn't");
 

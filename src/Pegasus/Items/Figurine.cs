@@ -41,6 +41,9 @@ namespace PegasusMod
             var node = scan.AddComponent<ScanNodeProperties>();
             node.headerText = "Pegasus"; node.subText = "Wakes up on the floor once the ship has landed"; node.nodeType = 0; node.minRange = 1; node.maxRange = 20; node.requiresLineOfSight = true;
 
+            var audio = prefab.AddComponent<AudioSource>(); // the game plays grab and drop sounds through it
+            audio.playOnAwake = false; audio.spatialBlend = 1f; audio.rolloffMode = AudioRolloffMode.Linear; audio.maxDistance = 20f;
+
             Item = ScriptableObject.CreateInstance<Item>();
             Item.name = "Pegasus_FigurineItem"; Item.itemName = "Pegasus figurine"; Item.spawnPrefab = prefab;
             Item.weight = 1.02f; Item.isScrap = false; Item.canBeGrabbedBeforeGameStart = false; Item.itemSpawnsOnGround = true;
@@ -163,14 +166,18 @@ namespace PegasusMod
 
         /// <summary>Lying still on the ship's floor or on the ground outdoors: not held or pocketed, not still falling, not in the
         /// cupboard or on the Company's desk (those make it a child of something else), and not inside the facility.</summary>
-        internal bool OnTheFloor
+        internal bool OnTheFloor => NotOnTheFloor == null;
+
+        /// <summary>Why it isn't lying on the floor, or null if it is.</summary>
+        internal string NotOnTheFloor
         {
             get
             {
                 var sor = StartOfRound.Instance;
-                if (isHeld || isPocketed || isHeldByEnemy || heldByPlayerOnServer || parentObject != null || fallTime < 1f) return false;
-                if (transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return false;
-                return isInElevator || isInShipRoom || !isInFactory;
+                if (isHeld || isPocketed || isHeldByEnemy || heldByPlayerOnServer || parentObject != null) return "it's held";
+                if (fallTime < 1f) return $"it's still falling ({fallTime:0.00})";
+                if (transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return $"it's on {(transform.parent != null ? transform.parent.name : "nothing")}";
+                return isInElevator || isInShipRoom || !isInFactory ? null : "it's inside the facility";
             }
         }
 
