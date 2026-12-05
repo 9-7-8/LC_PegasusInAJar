@@ -125,8 +125,13 @@ namespace PegasusMod
             yield return Wait(3f);
             Check("figurine: held after landing, it stays a figurine in their hands", () => !sor.shipHasLanded ? "the ship didn't land" : Pegasus.All.Any(x => x != null && x.Data?.Id == id4) ? "it woke up anyway"
                 : me.currentlyHeldObjectServer != fig ? "it isn't held any more" : null);
-            var dropAt = me.transform.position;
-            me.DiscardHeldObject();
+            // then put it away in the cupboard: it wakes in front of it (her answer, 2026-12-05: "Wakes by the cupboard")
+            var cup = Object.FindObjectsOfType<PlaceableObjectsSurface>().FirstOrDefault(c => c.parentTo != null && Pegasus.InShip(c.transform.position));
+            Check("figurine: there's a cupboard in the ship to put it in", () => cup != null ? null : "none");
+            if (failed > 0) yield break;
+            var shelf = cup.placeableBounds != null ? cup.placeableBounds.bounds.center : cup.transform.position;
+            var dropAt = Figurine.InFrontOf(cup, shelf);
+            me.DiscardHeldObject(true, cup.parentTo, cup.parentTo.transform.InverseTransformPoint(shelf), false);
             bool landedAtWake = false, stillAtWake = false; Pegasus woke = null; var shipAt = sor.elevatorTransform.position; float movedLast = 0f;
             for (float end = Time.realtimeSinceStartup + 20f; Time.realtimeSinceStartup < end && woke == null;)
             {
@@ -138,8 +143,9 @@ namespace PegasusMod
             yield return Wait(2f);
             Note($"figurine: it woke up {(woke != null ? $"{Time.time - Figurine.LastWake:0.0} s ago" : "never")}");
             Check("figurine: once the ship has landed and stopped, it's a live pegasus again, not before", () => woke == null ? "it never woke up" : !landedAtWake ? "it woke before the ship had landed" : !stillAtWake ? "the ship was still moving" : null);
-            Check("figurine: it's the same pegasus (name, coat, bags), in the ship where it was put down, and the figurine has gone", () => woke == null ? "none" : woke.Data.Name != name4 || woke.Data.Coat != coat4 || woke.Data.Bags != 2 ? "it's changed"
-                : !woke.InShipNow ? "it isn't in the ship" : Flat(woke.transform.position - dropAt) > 2f ? $"it woke {Flat(woke.transform.position - dropAt):0.0} m from where it was put down" : Object.FindObjectsOfType<Figurine>().Any(f => f.Peg == id4 && f.IsSpawned) ? "the figurine is still there" : null);
+            Check("figurine: put in the cupboard after landing, it wakes in front of the cupboard: the same pegasus (name, coat, bags), in the ship, and the figurine has gone", () => woke == null ? "none" : woke.Data.Name != name4 || woke.Data.Coat != coat4 || woke.Data.Bags != 2 ? "it's changed"
+                : !woke.InShipNow ? "it isn't in the ship" : Flat(woke.transform.position - dropAt) > 2f ? $"it woke {Flat(woke.transform.position - dropAt):0.0} m from the front of the cupboard"
+                : cup.placeableBounds != null && cup.placeableBounds.bounds.Contains(woke.transform.position + Vector3.up * 0.5f) ? "it's inside the cupboard" : Object.FindObjectsOfType<Figurine>().Any(f => f.Peg == id4 && f.IsSpawned) ? "the figurine is still there" : null);
             if (woke != null)
             {
                 var wokeAt = woke.transform.position;

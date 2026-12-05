@@ -9,8 +9,9 @@ namespace PegasusMod
     /// <summary>A pegasus that was inside the ship when it took off (her ask, 2026-12-05). It becomes a little, still figurine of
     /// itself on the ship's floor, which the game keeps and saves like any ship item, and it wakes up as itself again once the
     /// ship has fully landed and stopped moving. No jar is needed. It can be picked up and carried (her answer, 2026-12-05); it only
-    /// wakes up while it's lying on the ship's floor or on open ground, not while someone holds it, it's in the cupboard or on
-    /// another surface, or it's inside the facility. Then it wakes as soon as it's put down somewhere that counts.</summary>
+    /// wakes up while it's lying on the ship's floor or on open ground, or in the cupboard, where it wakes in front of the cupboard
+    /// (her answer: "Wakes by the cupboard"). Not while someone holds it, it's on the Company desk, or it's inside the facility:
+    /// then it wakes as soon as it's put down somewhere that counts. It's meant to be less convenient than a jar (her words).</summary>
     internal class Figurine : GrabbableObject
     {
         internal static Item Item;
@@ -176,16 +177,40 @@ namespace PegasusMod
                 var sor = StartOfRound.Instance;
                 if (isHeld || isPocketed || isHeldByEnemy || heldByPlayerOnServer || parentObject != null) return "it's held";
                 if (fallTime < 1f) return $"it's still falling ({fallTime:0.00})";
+                if (Cupboard != null) return null;
                 if (transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return $"it's on {(transform.parent != null ? transform.parent.name : "nothing")}";
                 return isInElevator || isInShipRoom || !isInFactory ? null : "it's inside the facility";
             }
+        }
+
+        /// <summary>The ship furniture it was put away in (the cupboard), or null. The game makes a placed item a child of the
+        /// surface's parentTo object.</summary>
+        internal PlaceableObjectsSurface Cupboard =>
+            transform.parent == null ? null : FindObjectsOfType<PlaceableObjectsSurface>().FirstOrDefault(c => c.parentTo != null && transform.IsChildOf(c.parentTo.transform));
+
+        /// <summary>Where a figurine in the cupboard wakes: on the ship's floor just in front of it, on the side facing the middle
+        /// of the ship room.</summary>
+        internal static Vector3 InFrontOf(PlaceableObjectsSurface c, Vector3 fallback)
+        {
+            var box = new Bounds(c.parentTo.transform.position, Vector3.zero);
+            foreach (var col in c.parentTo.GetComponentsInChildren<Collider>()) if (col.enabled && !col.isTrigger) box.Encapsulate(col.bounds);
+            var room = StartOfRound.Instance.shipInnerRoomBounds.bounds.center;
+            var dir = room - box.center; dir.y = 0f;
+            if (dir.sqrMagnitude < 0.01f) return fallback;
+            dir.Normalize();
+            float reach = Mathf.Abs(dir.x) * box.extents.x + Mathf.Abs(dir.z) * box.extents.z; // from the middle to the side it faces
+            var at = box.center + dir * (reach + 1.2f);
+            at.y = box.min.y + 1f;
+            return Pegasus.Ground(at, 0.5f, 2.5f, out var hit) ? hit.point : fallback;
         }
 
         static void Wake(Figurine f)
         {
             var d = Store.Get(f.Peg);
             var at = f.transform.position;
-            if (Pegasus.Ground(at, 0.5f, 1.5f, out var hit)) at.y = hit.point.y;
+            var cup = f.Cupboard;
+            if (cup != null) at = InFrontOf(cup, at);
+            else if (Pegasus.Ground(at, 0.5f, 1.5f, out var hit)) at.y = hit.point.y;
             var jar = FindObjectsOfType<Jar>().FirstOrDefault(j => j.HomeOf == d.Id && j.Peg <= 0); // the jar it came out of, if it's still about
             f.Peg = 0;
             f.NetworkObject.Despawn(true);

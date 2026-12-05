@@ -20,7 +20,7 @@
 2. **When the ship starts to take off,** each tame pegasus inside it becomes a figurine where it stands. Its rider comes off, and anything in its saddlebags is unloaded onto the ship's floor, as if you'd pressed U. It keeps its coat and its saddlebags.
 3. **In orbit,** the figurine is kept and saved with the ship's other items, so it's still there after you quit and come back.
 4. **Once the ship has landed on a moon and stopped moving,** the figurine turns back into the pegasus where it lies, with the same name, food, health and stamina. It's the same at the Company.
-5. **It only wakes up while it's lying on the ship's floor or on the ground outdoors.** If someone is holding it, or it's in the cupboard, it stays a figurine until it's put down on the floor; then it wakes straight away (if the ship has landed). Inside the facility it stays a figurine until it's carried out.
+5. **It only wakes up while it's lying on the ship's floor or on the ground outdoors, or in the cupboard.** One in the cupboard wakes on the floor in front of the cupboard. If someone is holding it, it stays a figurine until it's put down; then it wakes straight away (if the ship has landed). Inside the facility it stays a figurine until it's carried out.
 
 ## What can happen to it
 | What happens | The figurine |
