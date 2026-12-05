@@ -1,0 +1,24 @@
+1 FAILED: 21 passed, 1 failed  (2026-12-05 09:44:41, Pegasus in a Jar 0.1.3)
+PASS  in the ship as host
+PASS  depart: PutAwayWhenLeaving is on by default (her ask, 2026-12-05)
+PASS  depart: land
+PASS  depart: three different pegasi are outdoors, and there are two empty jars in the ship
+PASS  depart: the player is riding
+PASS  ship: a pegasus in the ship stays put, even when it's time to wander or go home
+PASS  ship: it doesn't graze in the ship (no grass), it only gets slowly hungry
+PASS  figurine: the game will save figurines with the ship's items
+NOTE  depart: last seen, the ridden one was 36 m from the ship, and the far one 80 m
+PASS  depart: the ship left
+PASS  depart: the ridden one really was nearer
+PASS  depart: the first one is in its own jar
+PASS  depart: the ridden one is in the spare jar
+PASS  depart: the furthest one was left behind for good
+PASS  depart: none are outdoors, and only the ship's two jars are left
+PASS  depart: the names and coats haven't changed
+PASS  depart: the rider can move again, and isn't riding
+PASS  figurine: the one in the ship took off as a figurine, in the ship, with its coat and bags
+PASS  depart: the save has the two in jars and the figurine
+FAIL  figurine: after take-off it's lying on the ship's floor, so it can wake  (it's on nothing)
+PASS  figurine: it can be picked up and carried
+PASS  figurine: held after landing, it stays a figurine in their hands
+PASS  figurine: there's a cupboard in the ship to put it in

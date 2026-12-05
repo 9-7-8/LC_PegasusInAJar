@@ -178,7 +178,8 @@ namespace PegasusMod
                 if (isHeld || isPocketed || isHeldByEnemy || heldByPlayerOnServer || parentObject != null) return "it's held";
                 if (fallTime < 1f) return $"it's still falling ({fallTime:0.00})";
                 if (Cupboard != null) return null;
-                if (transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return $"it's on {(transform.parent != null ? transform.parent.name : "nothing")}";
+                // a figurine made at take-off has no parent (spawning it drops the ship as its parent), and lies on the floor
+                if (transform.parent != null && transform.parent != sor.elevatorTransform && transform.parent != sor.propsContainer) return $"it's on {(transform.parent != null ? transform.parent.name : "nothing")}";
                 return isInElevator || isInShipRoom || !isInFactory ? null : "it's inside the facility";
             }
         }
