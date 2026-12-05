@@ -36,7 +36,7 @@ On stormy moons, **lightning can strike the pegasus if its rider is carrying met
 ## With Coroner
 With [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) installed, deaths a pegasus causes get their own lines on the performance report (from 0.1.1):
 
-- **Thrown off while taming a wild one**, or let off it high up, and the fall kills you.
+- **Thrown off while taming a wild one**, when the host's roll said this throw kills (10% by default, `ThrowDeathChance`), or let off a tame one high up and the fall kills you.
 - **Falling off a tame one** high up.
 - **Lightning** that strikes a pegasus kills you close by. *Only the host's game can tell this one; other players' deaths from it show Coroner's usual line.*
 

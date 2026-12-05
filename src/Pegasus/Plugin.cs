@@ -27,6 +27,7 @@ namespace PegasusMod
             Model.Load();
             Pegasus.Register();
             Jar.Register();
+            Figurine.Register();
             Saddlebag.Register();
             Carrot.Register();
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);

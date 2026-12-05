@@ -15,9 +15,10 @@ namespace PegasusMod
         static IEnumerator DepartRun()
         {
             var sor = StartOfRound.Instance; var me = sor.localPlayerController;
-            Check("depart: PutAwayWhenLeaving is off by default", () => (bool)Plugin.C.PutAway.DefaultValue ? "it's on" : null);
+            Check("depart: PutAwayWhenLeaving is on by default (her ask, 2026-12-05)", () => (bool)Plugin.C.PutAway.DefaultValue ? null : "it's off");
             Plugin.C.PutAway.ConfigFile.SaveOnConfigSet = false; // only for this run, not in the profile's settings file
             Plugin.C.PutAway.Value = true;
+            Plugin.C.WildSafest.Value = Plugin.C.WildRiskiest.Value = 0f; // no wild ones to get in the way when it lands again
             int moon = Array.FindIndex(sor.levels, l => l.sceneName == "Level1Experimentation");
             sor.levels[moon].currentWeather = LevelWeatherType.None;
             if (sor.currentLevelID != moon) { sor.ChangeLevelServerRpc(moon, Object.FindObjectOfType<Terminal>().groupCredits); yield return new WaitForSecondsRealtime(12f); }
@@ -64,6 +65,20 @@ namespace PegasusMod
             ridden.SetRider((int)me.playerClientId); Net.SendInfo(ridden);
             yield return Wait(1f);
             Check("depart: the player is riding", () => ridden.RiderPlayer == me ? null : "they aren't");
+
+            // a fourth one, inside the ship: it must stay put, and become a figurine when the ship takes off
+            var box = sor.shipInnerRoomBounds.bounds;
+            var inside = Pegasus.Ground(new Vector3(box.center.x, box.min.y + 1f, box.center.z), 1f, 3f, out var floor) ? floor.point : box.center;
+            var d4 = Store.New(); d4.Bags = 2;
+            var shipPeg = Net.LetOut(d4, inside, sor.elevatorTransform.eulerAngles.y, null);
+            int id4 = d4.Id; string name4 = d4.Name; int coat4 = d4.Coat;
+            yield return Wait(1f);
+            shipPeg.Mind.ReturnAt = Time.time; shipPeg.Mind.Hurry(); // it would go home, then wander off, if it could
+            var startAt = shipPeg.transform.position; float moved = 0f;
+            for (float end = Time.time + 8f; Time.time < end;) { moved = Mathf.Max(moved, Vector3.Distance(shipPeg.transform.position, startAt)); yield return null; }
+            Check("ship: a pegasus in the ship stays put, even when it's time to wander or go home", () => !shipPeg.InShipNow ? "it isn't in the ship" : !shipPeg.Mind.Parked ? $"it's {shipPeg.Mind.Now}" : moved > 0.5f ? $"it moved {moved:0.00} m" : null);
+            Check("ship: it doesn't graze in the ship (no grass), it only gets slowly hungry", () => Care.FoodRate(shipPeg) < 0f ? null : $"food rate {Care.FoodRate(shipPeg)}");
+            Check("figurine: the game will save figurines with the ship's items", () => sor.allItemsList.itemsList.Contains(Figurine.Item) ? null : "it isn't in the game's item list");
             sor.EndGameServerRpc((int)me.playerClientId);
             // keep the far one far away until the ship goes. It wanders by itself, so its place can't be left to chance
             var farAt = ship + (far.transform.position - ship).normalized * 80f;
@@ -87,11 +102,49 @@ namespace PegasusMod
             Check("depart: none are outdoors, and only the ship's two jars are left", () => Pegasus.All.Count == 0 && Object.FindObjectsOfType<Jar>().Length == 2 ? null : $"{Pegasus.All.Count} outdoors, {Object.FindObjectsOfType<Jar>().Length} jars");
             Check("depart: the names and coats haven't changed", () => Enumerable.Range(0, 2).All(n => Store.All.TryGetValue(ids[n], out var d) && d.Name == names[n] && d.Coat == coats[n]) ? null : "they have");
             Check("depart: the rider can move again, and isn't riding", () => me.disableMoveInput ? "can't move" : Pegasus.RiddenBy(me) != null ? "still riding" : null);
-            Check("depart: the save has just those two", () =>
+            var fig = Object.FindObjectsOfType<Figurine>().FirstOrDefault(f => f.Peg == id4);
+            Check("figurine: the one in the ship took off as a figurine, in the ship, with its coat and bags", () => fig == null ? "no figurine" : !Pegasus.InShip(fig.transform.position) || !fig.isInShipRoom ? "it isn't in the ship"
+                : fig.Tiny == null || fig.Tiny.Look == null || fig.Tiny.Look.Number != coat4 ? "a different coat" : fig.grabbable ? "it can be picked up" : fig.GetItemDataToSave() != id4 ? $"it saves {fig.GetItemDataToSave()}" : null);
+            if (fig != null) yield return Picture("41-figurine", () => fig.transform.position + Vector3.up * 0.2f, sor.elevatorTransform.eulerAngles.y + 150f, 0.9f, 0.35f, true, 0.5f);
+            Check("depart: the save has the two in jars and the figurine", () =>
             {
                 var saved = Store.OnDisk();
-                return saved.Contains($"\"Id\":{ids[0]},") && saved.Contains($"\"Id\":{ids[1]},") && !saved.Contains($"\"Id\":{ids[2]},") ? null : saved;
+                return saved.Contains($"\"Id\":{ids[0]},") && saved.Contains($"\"Id\":{ids[1]},") && saved.Contains($"\"Id\":{id4},") && !saved.Contains($"\"Id\":{ids[2]},") ? null : saved;
             });
+            if (failed > 0) yield break;
+
+            // landing again: it wakes up only once the ship has landed and stopped moving
+            sor.StartGameServerRpc();
+            bool landedAtWake = false, stillAtWake = false; Pegasus woke = null; var shipAt = sor.elevatorTransform.position; float movedLast = 0f;
+            for (float end = Time.realtimeSinceStartup + 150f; Time.realtimeSinceStartup < end && woke == null;)
+            {
+                movedLast = Vector3.Distance(shipAt, sor.elevatorTransform.position); shipAt = sor.elevatorTransform.position;
+                woke = Pegasus.All.FirstOrDefault(x => x != null && x.Data?.Id == id4);
+                if (woke != null) { landedAtWake = sor.shipHasLanded && !sor.inShipPhase; stillAtWake = Figurine.ShipStill && movedLast < 0.001f; }
+                yield return null;
+            }
+            yield return Wait(2f);
+            Note($"figurine: it woke up {(woke != null ? $"{Time.time - Figurine.LastWake:0.0} s ago" : "never")}");
+            Check("figurine: once the ship has landed and stopped, it's a live pegasus again, not before", () => woke == null ? "it never woke up" : !landedAtWake ? "it woke before the ship had landed" : !stillAtWake ? "the ship was still moving" : null);
+            Check("figurine: it's the same pegasus (name, coat, bags), in the ship, and the figurine has gone", () => woke == null ? "none" : woke.Data.Name != name4 || woke.Data.Coat != coat4 || woke.Data.Bags != 2 ? "it's changed"
+                : !woke.InShipNow ? "it isn't in the ship" : Object.FindObjectsOfType<Figurine>().Any(f => f.Peg == id4 && f.IsSpawned) ? "the figurine is still there" : null);
+            if (woke != null)
+            {
+                var wokeAt = woke.transform.position;
+                yield return Wait(6f);
+                Check("figurine: awake in the ship, it stays put", () => woke == null ? "it's gone" : Vector3.Distance(woke.transform.position, wokeAt) > 0.5f ? $"it moved {Vector3.Distance(woke.transform.position, wokeAt):0.0} m" : null);
+                Check("ship: it can still be ridden from inside the ship", () => woke == null ? "it's gone" : Riding.CanMount(me, woke) ? null : $"no (player in the ship room: {me.isInHangarShipRoom})");
+                if (woke != null && Riding.CanMount(me, woke))
+                {
+                    yield return Mount(woke, me);
+                    Check("ship: riding it in the ship works", () => woke.RiderPlayer == me && me.disableMoveInput ? null : "they aren't riding it");
+                    yield return Dismount(woke, me);
+                }
+            }
+            sor.EndGameServerRpc((int)me.playerClientId);
+            yield return Until(() => sor.inShipPhase, 90f);
+            yield return new WaitForSecondsRealtime(6f);
+            Check("figurine: taking off again, it's a figurine again", () => Object.FindObjectsOfType<Figurine>().Count(f => f.Peg == id4) == 1 && !Pegasus.All.Any(x => x != null && x.Data?.Id == id4) ? null : "it isn't");
             if (failed > 0) yield break;
 
             Haynet.Set(0f, true); GameNetworkManager.Instance.SaveGame(); // as if hay had been bought on an earlier day
@@ -107,6 +160,7 @@ namespace PegasusMod
             yield return new WaitForSecondsRealtime(8f);
             Check("fired: it has finished", () => !sor.firingPlayersCutsceneRunning && sor.inShipPhase ? null : "it's still going");
             Check("fired: the jars in the ship are lost", () => Object.FindObjectsOfType<Jar>().Length == 0 ? null : $"{Object.FindObjectsOfType<Jar>().Length} left");
+            Check("fired: so is the figurine, like everything else on the ship", () => Object.FindObjectsOfType<Figurine>().Length == 0 ? null : $"{Object.FindObjectsOfType<Figurine>().Length} left");
             GameNetworkManager.Instance.SaveGame(); // what quitting in orbit does
             Check("fired: so are their pegasi, after saving", () => Store.All.Count == 0 && Pegasus.All.Count == 0 && !Store.OnDisk().Contains("\"Id\":") ? null : $"{Store.All.Count} known, {Pegasus.All.Count} outdoors; saved: {Store.OnDisk()}");
             Check("fired: the haynet comes down, and that's saved", () => !Haynet.Up && !Haynet.Net_.activeSelf && !ES3.Load(Haynet.SaveKey, GameNetworkManager.Instance.currentSaveFileName, true) ? null : $"up {Haynet.Up}");

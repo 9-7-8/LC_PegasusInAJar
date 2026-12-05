@@ -29,17 +29,16 @@ It starts at one of the moon's outdoor monster points with enough room, away fro
 **The risky way:** look at it from close by and press E ("Jump on : [E]").
 1. **It bucks for about 2.5 seconds.** It has already been decided whether it will be tamed, but you can't tell yet.
 2. **If it's tamed,** you hear a snort about a second later, and you're riding it.
-3. **If it isn't,** it climbs 18 to 34 m, bucks again for about a second, and **throws you off. You take the game's normal fall damage, which can kill you.**
+3. **If it isn't,** it climbs 18 to 34 m, bucks again for about a second, and **throws you off. The landing always hurts, and 10% of throws kill you.**
 
-| How far you fall | What happens |
+The host decides when you jump on whether this throw would kill (the setting `ThrowDeathChance`, 10% by default), so it's the same for everyone. You can't tell which until you land.
+
+| The throw | What happens when you land |
 |---|---|
-| Less than about 19 m | Usually nothing |
-| About 19 m | You lose 30 health |
-| About 21 m | You lose 50 health |
-| About 27 m | You lose 80 health |
-| About 31 m or more | You die |
+| One of the 10% | You die, from any height |
+| Any other | You lose what the game's fall damage would take, at least 30 and at most 80 health, but **never enough to kill you** |
 
-These are worked out from the game's code and one measured fall, and they're for flat ground. Momentum usually carries it 1 or 2 m higher than it meant to go, and you fall further if the ground below is lower.
+The game's own fall damage for flat ground: about 19 m takes 30 health, about 21 m takes 50, and about 27 m or more takes 80 here. These are worked out from the game's code and one measured fall. Momentum usually carries it 1 or 2 m higher than it meant to go, and you fall further if the ground below is lower.
 
 - **The first try has a 25% chance.** Each time it throws someone off, the next chance goes up by 15%: 40%, 55%, 70%, 85%, then 100%. It counts everyone's tries.
 - **You can jump off early:** press E while it's less than about 5 m up. You come off where you are, so there's a small drop. **That doesn't count as a try**, so the chance doesn't go up.

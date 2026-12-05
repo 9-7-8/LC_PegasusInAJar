@@ -12,4 +12,4 @@ With [Company R&D](https://github.com/9-7-8/company-rnd), things you leave at th
 - **If you take the empty jar with you:** it stays at its last home spot. Any empty jar can pick it up.
 - **If you're fired:** Company R&D's `KeepScrap` setting decides whether they stay. It's on by default. This hasn't been tested.
 
-**Without Company R&D, or on any other moon, anything you leave behind is gone for good.** If the host turns on `PutAwayWhenLeaving`, it can put pegasi that are out into empty jars in the ship. See [What you keep and lose](What-You-Keep-and-Lose.md).
+**Without Company R&D, or on any other moon, anything you leave behind is gone for good.** `PutAwayWhenLeaving` (on by default) puts pegasi that are out into empty jars in the ship, and one standing inside the ship becomes a [figurine](Item-Pegasus-Figurine.md) until you land again. See [What you keep and lose](What-You-Keep-and-Lose.md).

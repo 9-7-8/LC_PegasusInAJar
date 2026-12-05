@@ -26,6 +26,7 @@
 | Your new jar is empty | New jars are empty now. [Tame a wild one](Wild-Pegasi.md), or the host can turn on `NewJarsHaveAPegasus` before you buy a jar |
 | You can't find your pegasus | Scan. If there's no label, it isn't out. If you left it on a moon, it's gone. See [What you keep and lose](What-You-Keep-and-Lose.md) |
 | A jar turned empty, and the log says "is already somewhere else, so this jar is empty" | The same pegasus was already outdoors or in another jar. There can only be one, so this jar was emptied. The pegasus isn't lost |
+| A figurine vanished, and the log says "is already somewhere else, so its figurine goes" | The same pegasus was already outdoors, in a jar or another figurine. There can only be one, so this figurine went. The pegasus isn't lost |
 
 ## Changing your mods
 **Back up your save first.** It's in `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company`. If you use Company R&D, copy its `CompanyRnD` folder there too.

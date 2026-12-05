@@ -4,9 +4,13 @@
 
 **Can I take it inside?** Only in its jar. If a rider ends up inside, they come off.
 
-**Can it go back in its jar by itself when we leave?** Yes, if the host turns on `PutAwayWhenLeaving` and there's an empty jar in the ship. It's off by default.
+**Can it go back in its jar by itself when we leave?** Yes, if there's an empty jar in the ship: `PutAwayWhenLeaving` is on by default. The host can turn it off.
 
-**I left it on a moon. Can I get it back?** No, unless `PutAwayWhenLeaving` had already put it away. It's gone, and so is its jar if you left that too. See [What you keep and lose](What-You-Keep-and-Lose.md) for the one exception.
+**Can I just ride it into the ship and take off?** Yes. In the ship it stops wandering, so it won't walk out. When the ship takes off, it becomes a little [figurine](Item-Pegasus-Figurine.md) of itself, and it's itself again once the ship has landed. No jar needed.
+
+**Does being thrown off always kill you?** No. The landing always hurts, but only 10% of throws kill (`ThrowDeathChance`). See [Wild pegasi](Wild-Pegasi.md).
+
+**I left it on a moon. Can I get it back?** No, unless `PutAwayWhenLeaving` had already put it away in an empty jar in the ship. It's gone, and so is its jar if you left that too. See [What you keep and lose](What-You-Keep-and-Lose.md) for the one exception.
 
 **Will it walk into water, or off the edge of the map?** Not by itself. It stays away from [hazards](Wandering-and-Scanning.md). You can still ride it into them.
 

@@ -59,7 +59,7 @@ namespace PegasusMod
             {
                 d.Stays = false;
                 // There's only ever one of each. If it's somehow in a jar or outdoors already, that's the one.
-                if (jars.Any(j => j.Peg == d.Id) || Pegasus.All.Any(p => p.Data?.Id == d.Id)) continue;
+                if (jars.Any(j => j.Peg == d.Id) || Pegasus.All.Any(p => p.Data?.Id == d.Id) || Object.FindObjectsOfType<Figurine>().Any(f => f.Peg == d.Id)) continue;
                 var at = new Vector3(d.X, d.Y, d.Z);
                 if (Pegasus.Ground(at, 2f, 4f, out var hit)) at.y = hit.point.y;
                 var jar = jars.FirstOrDefault(j => j.HomeOf == d.Id);

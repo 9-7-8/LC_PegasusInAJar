@@ -1,0 +1,173 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using LethalLib.Modules;
+using UnityEngine;
+
+namespace PegasusMod
+{
+    /// <summary>A pegasus that was inside the ship when it took off (her ask, 2026-12-05). It becomes a little, still figurine of
+    /// itself on the ship's floor, which the game keeps and saves like any ship item, and it wakes up as itself again once the
+    /// ship has fully landed and stopped moving. No jar is needed. It can't be picked up: it's a statue, not a tool.</summary>
+    internal class Figurine : GrabbableObject
+    {
+        internal static Item Item;
+        internal static readonly List<Figurine> All = new List<Figurine>();
+        internal const float Size = 0.15f;      // compared with the real pegasus: about 0.4 m tall
+        internal const float StillFor = 1f;     // the ship has to have stopped moving for this long (s)
+
+        /// <summary>Which pegasus it is: its number, or 0 until the host has said.</summary>
+        internal int Peg;
+        string pegName; int coat, bags;
+        PegAnim tiny;
+        internal PegAnim Tiny => tiny;
+
+        internal static void Register()
+        {
+            var prefab = NetworkPrefabs.CreateNetworkPrefab("Pegasus_Figurine");
+            int props = LayerMask.NameToLayer("Props"); if (props >= 0) prefab.layer = props;
+            // not "PhysicsProp", so the game never offers to pick it up
+            float tall = Pegasus.Tall * Size;
+            var box = prefab.AddComponent<BoxCollider>();
+            box.center = new Vector3(0f, tall / 2f, 0f); box.size = new Vector3(tall * 0.45f, tall, tall * 0.9f);
+
+            var scan = new GameObject("ScanNode");
+            scan.transform.SetParent(prefab.transform, false);
+            scan.transform.localPosition = new Vector3(0f, tall / 2f, 0f);
+            int scanLayer = LayerMask.NameToLayer("ScanNode"); if (scanLayer >= 0) scan.layer = scanLayer;
+            var sc = scan.AddComponent<BoxCollider>(); sc.isTrigger = true; sc.size = Vector3.one * 0.5f;
+            var node = scan.AddComponent<ScanNodeProperties>();
+            node.headerText = "Pegasus"; node.subText = "Wakes up when the ship lands"; node.nodeType = 0; node.minRange = 1; node.maxRange = 20; node.requiresLineOfSight = true;
+
+            Item = ScriptableObject.CreateInstance<Item>();
+            Item.name = "Pegasus_FigurineItem"; Item.itemName = "Pegasus figurine"; Item.spawnPrefab = prefab;
+            Item.weight = 1f; Item.isScrap = false; Item.canBeGrabbedBeforeGameStart = false; Item.itemSpawnsOnGround = true;
+            Item.saveItemVariable = true; Item.syncUseFunction = false; Item.requiresBattery = false;
+            Item.restingRotation = Vector3.zero; Item.verticalOffset = 0f;
+            Item.toolTips = new string[0];
+            Item.meshVariants = new Mesh[0]; Item.materialVariants = new Material[0]; Item.clinkAudios = new AudioClip[0];
+            Item.spawnPositionTypes = new List<ItemGroup>();
+
+            var f = prefab.AddComponent<Figurine>();
+            f.grabbable = false; f.grabbableToEnemies = false; f.itemProperties = Item;
+            NetworkPrefabs.RegisterNetworkPrefab(prefab);
+            Items.RegisterItem(Item); // so the game saves it with the ship's other items
+        }
+
+        public override void Start()
+        {
+            base.Start();
+            grabbable = false; isInElevator = isInShipRoom = true; // it only ever exists on the ship's floor
+            All.Add(this);
+            Show();
+            StartCoroutine(Net.IsHost ? Decide() : Ask());
+        }
+
+        /// <summary>Host: there's only ever one of each pegasus, so a figurine of one that's somewhere else is nothing.</summary>
+        IEnumerator Decide()
+        {
+            yield return new WaitForSeconds(1f);
+            if (Peg > 0 && (Pegasus.All.Any(p => p != null && p.Data?.Id == Peg) || FindObjectsOfType<Jar>().Any(j => j.Peg == Peg) || FindObjectsOfType<Figurine>().Any(x => x != this && x.Peg == Peg)))
+            {
+                Plugin.Log.LogWarning($"{Store.Get(Peg).Name} is already somewhere else, so its figurine goes");
+                Peg = 0;
+            }
+            if (Peg <= 0) { if (IsSpawned) NetworkObject.Despawn(true); yield break; }
+            var d = Store.Get(Peg); d.Stays = d.Kept = false;
+            Set(Peg, d);
+            Net.SendFigurine(this);
+        }
+
+        IEnumerator Ask()
+        {
+            while (Peg == 0)
+            {
+                yield return new WaitForSeconds(1.5f);
+                if (Peg == 0 && IsSpawned) Net.Act("askjar", NetworkObjectId);
+            }
+        }
+
+        /// <summary>Everyone: which pegasus it is.</summary>
+        internal void Set(int peg, PegData data)
+        {
+            Peg = peg;
+            if (peg > 0 && data == null && Net.IsHost) data = Store.Get(peg);
+            pegName = data?.Name; coat = data?.Coat ?? 0; bags = data?.Bags ?? 0;
+            Show();
+        }
+
+        void Show()
+        {
+            var node = GetComponentInChildren<ScanNodeProperties>();
+            if (node != null) node.headerText = pegName ?? "Pegasus";
+            if (Peg <= 0) return;
+            if (tiny == null)
+            {
+                tiny = Model.Build(transform, Model.Scale * Size, gameObject.layer, coat);
+                tiny.Play("idle", 0f, 0f); // standing still
+            }
+            tiny.SetCoat(coat); tiny.SetBags(bags);
+        }
+
+        public override void OnDestroy() { All.Remove(this); base.OnDestroy(); }
+
+        public override int GetItemDataToSave() => Peg;
+        public override void LoadItemSaveData(int saveData) => Peg = Mathf.Max(0, saveData);
+
+        // ---------------- the host: taking off and landing ----------------
+        /// <summary>Host, as the ship starts to take off: every tame pegasus inside it becomes a figurine where it stands.
+        /// Its bags are unloaded into the ship first, as if U had been pressed. Wild, dying and dead ones are left as they are.</summary>
+        internal static int TakeOff()
+        {
+            if (!Net.IsHost || StartOfRound.Instance == null) return 0;
+            var sor = StartOfRound.Instance;
+            int done = 0;
+            foreach (var p in Pegasus.All.ToList())
+            {
+                if (p == null || p.Data == null || p.Data.Wild || p.Dead || p.Dying || p.Net_ == null || !p.Net_.IsSpawned || !p.InShipNow) continue;
+                if (p.Rider >= 0) { p.SetRider(-1); Net.SendInfo(p); }
+                Cargo.IntoShip(p);
+                p.Data.Stamina = p.Stamina; p.Data.Stays = p.Data.Kept = false;
+                var at = p.transform.position + Vector3.up * 0.05f;
+                var f = Object.Instantiate(Item.spawnPrefab, at, Quaternion.Euler(0f, p.Yaw, 0f), sor.elevatorTransform).GetComponent<Figurine>();
+                f.Peg = p.Data.Id; f.pegName = p.Data.Name; f.coat = p.Data.Coat; f.bags = p.Data.Bags;
+                f.isInElevator = f.isInShipRoom = true; f.scrapPersistedThroughRounds = true;
+                f.NetworkObject.Spawn();
+                p.Net_.Despawn(true);
+                Plugin.Log.LogInfo($"{p.Data.Name} was in the ship as it took off, so it's a figurine until the ship lands");
+                done++;
+            }
+            return done;
+        }
+
+        static Vector3 shipWas; static float stillSince = -1f;
+        internal static float LastWake = -1f; // when figurines last woke up (Time.time), for the test
+        internal static bool ShipStill => stillSince >= 0f && Time.time - stillSince >= StillFor;
+
+        /// <summary>Host, every frame: once the ship has landed (the game's own shipHasLanded, set when its landing sequence ends)
+        /// and has really stopped moving, each figurine wakes up as its pegasus, where it stands.</summary>
+        internal static void Tick()
+        {
+            var sor = StartOfRound.Instance;
+            if (sor == null || sor.elevatorTransform == null) { stillSince = -1f; return; }
+            var at = sor.elevatorTransform.position;
+            if (stillSince < 0f || (at - shipWas).sqrMagnitude > 0.0001f) { shipWas = at; stillSince = Time.time; }
+            if (!Net.IsHost || sor.inShipPhase || !sor.shipHasLanded || sor.shipIsLeaving || !ShipStill) return;
+            foreach (var f in All.ToList())
+                if (f != null && f.Peg > 0 && f.IsSpawned && !f.deactivated) Wake(f);
+        }
+
+        static void Wake(Figurine f)
+        {
+            var d = Store.Get(f.Peg);
+            var at = f.transform.position;
+            if (Pegasus.Ground(at, 0.5f, 1.5f, out var hit)) at.y = hit.point.y;
+            var jar = FindObjectsOfType<Jar>().FirstOrDefault(j => j.HomeOf == d.Id && j.Peg <= 0); // the jar it came out of, if it's still about
+            f.Peg = 0;
+            f.NetworkObject.Despawn(true);
+            Net.LetOut(d, at, f.transform.eulerAngles.y, jar);
+            LastWake = Time.time;
+            Plugin.Log.LogInfo($"The ship has landed, so {d.Name} is itself again");
+        }
+    }
+}

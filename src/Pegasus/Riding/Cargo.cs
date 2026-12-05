@@ -159,6 +159,19 @@ namespace PegasusMod
             Give(p, p.Bagged.Select((id, n) => OnGround(p, id, n)).ToList(), p.RiderPlayer ?? Pegasus.Local);
         }
 
+        /// <summary>Host: everything in its bags goes onto the ship's floor, as if U had been pressed (it's in the ship).</summary>
+        internal static void IntoShip(Pegasus p)
+        {
+            if (p == null || p.Bagged.Count == 0) return;
+            var spots = ShipSpots();
+            if (spots.Count == 0) { DropAll(p); return; }
+            Give(p, p.Bagged.Select((id, n) =>
+            {
+                var at = spots[n % spots.Count];
+                return new Drop { Id = id, X = at.x, Y = at.y, Z = at.z, Turn = Random.Range(0, 360), Ship = true };
+            }).ToList(), p.RiderPlayer ?? Pegasus.Local);
+        }
+
         internal const int ItemMask = 268437760; // what the game lets items land on
 
         /// <summary>Somewhere on the ground around it. Each n tries a different side first.</summary>

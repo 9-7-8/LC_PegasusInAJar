@@ -10,7 +10,7 @@
 6. **Use the empty jar near your pegasus** to put it in. Use the full jar outdoors to let it out again. You put the jar down, and that's its home.
 7. **Keep it fed.** Riding makes it hungry. Type `hay` at the terminal to fill the [haynet](Food-and-Haynet.md) on the outside of the ship. It slowly grazes by itself too.
 8. **Buy [saddlebags](Item-Saddlebag.md)** (60 credits each) so it can carry more items. Each bag holds one.
-9. **Take the jar back to the ship before you leave.** If you forget it, it's gone. So is your pegasus, whether it's in the jar or out. There are two exceptions: at the Company with Company R&D, and if the host turns on `PutAwayWhenLeaving` and there's an empty jar in the ship. See [What you keep and lose](What-You-Keep-and-Lose.md).
+9. **Take the jar back to the ship before you leave.** If you forget it, it's gone. So is your pegasus, whether it's in the jar or out. There are three exceptions: at the Company with Company R&D; if it's inside the ship, where it becomes a [figurine](Item-Pegasus-Figurine.md) until you land again; and if there's an empty jar in the ship (`PutAwayWhenLeaving`, on by default). See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 ## Words this wiki uses
 | Word | What it means |

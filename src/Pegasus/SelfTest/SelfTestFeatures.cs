@@ -46,6 +46,7 @@ namespace PegasusMod
             if (p == null) yield break;
             p.Mind.ReturnAt = Time.time + 5000f;
             yield return CoatPart(p, me);
+            yield return UiPart(p, me);
             yield return SitPart(p, me);
             yield return WallPart(p, me, spot);
             yield return BagPart(p, me, jar, spot, light);

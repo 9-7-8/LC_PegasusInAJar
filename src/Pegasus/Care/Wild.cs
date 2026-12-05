@@ -75,11 +75,19 @@ namespace PegasusMod
         /// <summary>The chance that the next try tames it (0 to 1).</summary>
         internal static float TameChance(int tries) => Mathf.Clamp01((Plugin.C.TameChance.Value + Plugin.C.TameBonus.Value * tries) / 100f);
 
-        /// <summary>Host: someone has jumped on.</summary>
-        internal static void JumpedOn(Pegasus p, PlayerControllerB who, float roll)
+        /// <summary>Whether a throw with this roll (0 to 1) kills: ThrowDeathChance, 10% by default.</summary>
+        internal static bool Kills(float deathRoll) => deathRoll * 100f < Plugin.C.ThrowDeath.Value;
+
+        /// <summary>Host: someone has jumped on. "roll" decides taming; "deathRoll" (0 to 1, random if left out) decides whether a
+        /// throw kills (her ask, 2026-12-05: ThrowDeathChance, 10% by default). Both are rolled here, once, and sent to everyone.</summary>
+        internal static void JumpedOn(Pegasus p, PlayerControllerB who, float roll, float deathRoll = -1f)
         {
             float top = UnityEngine.Random.Range(Mathf.Min(Plugin.C.ThrowMin.Value, Plugin.C.ThrowMax.Value), Mathf.Max(Plugin.C.ThrowMin.Value, Plugin.C.ThrowMax.Value));
-            p.SetBreak(roll < TameChance(p.Data.Tries) ? Breaking.Tames : Breaking.Throws, top);
+            var what = roll < TameChance(p.Data.Tries) ? Breaking.Tames : Breaking.Throws;
+            if (deathRoll < 0f) deathRoll = UnityEngine.Random.value;
+            p.Deadly = what == Breaking.Throws && Kills(deathRoll);
+            if (what == Breaking.Throws) Plugin.Log.LogInfo($"A wild pegasus will throw its rider; the fall {(p.Deadly ? "will kill" : "won't kill")} ({Plugin.C.ThrowDeath.Value:0.#}% chance)");
+            p.SetBreak(what, top);
             p.MountedAt = p.transform.position; // nobody is on it yet, so the host is the one moving it, and this is where it really is
             p.SetRider((int)who.playerClientId);
             Net.SendInfo(p);
@@ -99,10 +107,10 @@ namespace PegasusMod
         {
             if (thrown) p.Data.Tries++;
             p.SetBreak(Breaking.No, 0f); p.RestUntil = Time.time + Rest;
-            p.Fall = true;
+            p.Fall = true; p.Thrown = thrown;
             p.SetRider(-1);
             Net.SendInfo(p);
-            p.Fall = false;
+            p.Fall = p.Thrown = p.Deadly = false;
             GoBack(p);
         }
 

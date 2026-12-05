@@ -15,7 +15,7 @@ namespace PegasusMod
         class Msg
         {
             public string What; public ulong Id, Other; public int Rider = -1, Peg, By = -1; public PegData Data;
-            public ulong[] Bagged; public List<Cargo.Drop> Drops; public bool Dead, Dying, Fall; public Breaking Break; public float BreakTop, RestFor;
+            public ulong[] Bagged; public List<Cargo.Drop> Drops; public bool Dead, Dying, Fall, Thrown, Deadly; public Breaking Break; public float BreakTop, RestFor;
         }
         const string MAct = "Pegasus.Act", MInfo = "Pegasus.Info", MJar = "Pegasus.Jar", MState = "Pegasus.State", MAway = "Pegasus.Away", MCare = "Pegasus.Care", MHay = "Pegasus.Hay";
 
@@ -44,7 +44,7 @@ namespace PegasusMod
                 p.Known = true; p.Data = m.Data;
                 p.Dying = m.Dying; p.RestUntil = Time.time + m.RestFor;
                 p.SetBreak(m.Break, m.BreakTop);
-                p.Fall = m.Fall; p.SetRider(m.Rider); p.Fall = false;
+                p.Fall = m.Fall; p.Thrown = m.Thrown; p.Deadly = m.Deadly; p.SetRider(m.Rider); p.Fall = p.Thrown = false;
                 p.Dead = m.Dead;
                 p.Bagged.Clear(); if (m.Bagged != null) p.Bagged.AddRange(m.Bagged);
                 var players = StartOfRound.Instance.allPlayerScripts;
@@ -54,7 +54,9 @@ namespace PegasusMod
             {
                 if (IsHost || who != NetworkManager.ServerClientId) return;
                 var m = Read(r);
-                if (m != null) Find<Jar>(m.Id)?.Set(m.Peg, m.Data);
+                if (m == null) return;
+                var jar = Find<Jar>(m.Id);
+                if (jar != null) jar.Set(m.Peg, m.Data); else Find<Figurine>(m.Id)?.Set(m.Peg, m.Data);
             });
             cm.RegisterNamedMessageHandler(MCare, (who, r) =>
             {
@@ -128,7 +130,7 @@ namespace PegasusMod
 
         static void SendInfoTo(Pegasus p, ulong to, List<Cargo.Drop> drops = null, PlayerControllerB by = null) => Send(MInfo, new Msg
         {
-            Id = p.Id, Rider = p.Rider, Data = p.Data, Dead = p.Dead, Dying = p.Dying, Fall = p.Fall, Break = p.Break, BreakTop = p.BreakTop,
+            Id = p.Id, Rider = p.Rider, Data = p.Data, Dead = p.Dead, Dying = p.Dying, Fall = p.Fall, Thrown = p.Thrown, Deadly = p.Deadly, Break = p.Break, BreakTop = p.BreakTop,
             RestFor = Mathf.Max(0f, p.RestUntil - Time.time), Bagged = p.Bagged.ToArray(), Drops = drops, By = by != null ? (int)by.playerClientId : -1,
         }, to);
 
@@ -153,6 +155,10 @@ namespace PegasusMod
                 NM.CustomMessagingManager.SendNamedMessage(MHay, to, w, NetworkDelivery.ReliableSequenced);
             }
         }
+
+        /// <summary>Host: tells everyone which pegasus a figurine is (the same message as a jar's).</summary>
+        internal static void SendFigurine(Figurine f) { foreach (var c in Others.ToList()) SendFigurine(f, c); }
+        internal static void SendFigurine(Figurine f, ulong to) => Send(MJar, new Msg { Id = f.NetworkObjectId, Peg = f.Peg, Data = f.Peg > 0 ? Store.Get(f.Peg) : null }, to);
 
         internal static void SendJar(Jar j) { foreach (var c in Others.ToList()) SendJar(j, c); }
         static void SendJar(Jar j, ulong to) => Send(MJar, new Msg { Id = j.NetworkObjectId, Peg = j.Peg, Data = j.Peg > 0 ? Store.Get(j.Peg) : null }, to);

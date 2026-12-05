@@ -14,7 +14,7 @@ They're in `BepInEx/config/nine78.pegasusinajar.cfg`. With [LethalConfig](https:
 |---|---|---|
 | `Price` | 120 | What a jar costs in the store. Restart the game after changing it. |
 | `NewJarsHaveAPegasus` | false | New jars come with a tame pegasus inside, instead of being empty. With this on, you don't need to find and tame a wild one. |
-| `PutAwayWhenLeaving` | false | When the ship leaves, pegasi that are still outdoors go into empty jars in the ship, one in each. Any without a jar are left behind. It doesn't do anything at the Company if Company R&D is installed, because they stay there. |
+| `PutAwayWhenLeaving` | true | When the ship leaves, pegasi that are still outdoors go into empty jars in the ship, one in each. Any without a jar are left behind. A pegasus inside the ship doesn't need a jar: it becomes a little figurine until the ship lands again, with this on or off. It doesn't do anything at the Company if Company R&D is installed, because they stay there. |
 
 ## Riding
 | Setting | Default | What it does |
@@ -59,8 +59,9 @@ They're in `BepInEx/config/nine78.pegasusinajar.cfg`. With [LethalConfig](https:
 | `MoonChances` | (empty) | Your own chances for some moons, which replace the ones above. For example: Experimentation:10, March:0 |
 | `TameChance` | 25 | The chance that jumping on a wild one tames it the first time (%). |
 | `TameChanceAfterEachThrow` | 15 | How much that chance goes up each time it throws someone off (%). Jumping off early doesn't change it. |
-| `ThrowHeightAtLeast` | 18 | The lowest it climbs before it throws its rider off (m). The fall does normal damage: the game starts hurting you at about 19 m, and about 31 m kills you. |
+| `ThrowHeightAtLeast` | 18 | The lowest it climbs before it throws its rider off (m). The fall always hurts, from any height, but only ThrowDeathChance decides whether it kills. |
 | `ThrowHeightAtMost` | 34 | The highest it climbs before it throws its rider off (m). |
+| `ThrowDeathChance` | 10 | The chance that being thrown off kills the rider (%). The host rolls it once for each throw, so it's the same for everyone. Otherwise the landing hurts like a bad fall (30 to 80 health), but always leaves them alive. 0 = a throw never kills, 100 = it always does. |
 
 ## Sounds
 | Setting | Default | What it does |

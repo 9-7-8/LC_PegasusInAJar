@@ -53,7 +53,7 @@ def found(code):
     prompts = keyed | set(re.findall(r'\b\w*Tip = "([^"]+)"', text)) | set(x for g in re.findall(r"toolTips = new\[\] \{([^}]+)\}", text) for x in re.findall(r'"([^"]+)"', g)) | set(re.findall(r'"(Jump: [^"]+)"', text))
     warnings = set(re.sub(r"\{[^{}]*\}", "*", w) for w in re.findall(r'LogWarning\(\$?"([^"]+)"', text))
     return {"settings": {r[1] for r in settings(code)}, "messages": say, "prompts": prompts, "warnings": warnings,
-            "items": set(re.findall(r'\.itemName = "([^"]+)"', text)), "creatures": {n for n in re.findall(r'CreateNetworkPrefab\("Pegasus_(\w+)"\)', text)} - {"Jar"}}
+            "items": set(re.findall(r'\.itemName = "([^"]+)"', text)), "creatures": {n for n in re.findall(r'CreateNetworkPrefab\("Pegasus_(\w+)"\)', text)} - {"Jar", "Figurine"}}  # the figurine is an item (Item-Pegasus-Figurine.md)
 
 
 def one(code, file, pattern):

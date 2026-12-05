@@ -44,10 +44,25 @@ namespace PegasusMod
             ReturnAt = Time.time + Random.Range(Mathf.Min(a, b), Mathf.Max(a, b));
         }
 
+        /// <summary>It's standing still in the ship (her ask, 2026-12-05: "if the Pegasus is in the ship, it stops wandering").</summary>
+        internal bool Parked { get; private set; }
+
         internal void Think(Pegasus p, float dt)
         {
             var pos = p.transform.position;
             if (p.Home == Vector3.zero) p.Home = pos;
+            // In the ship it stays put: no wandering, no going home, no haynet, so it never walks out by itself.
+            if (Pegasus.InShip(pos))
+            {
+                if (!Parked) { Parked = true; Now = Doing.Wait; AtJar = ghost = homing = false; corners = null; }
+                Grazing = false; waitFrom = Time.time; until = Time.time + 2f; NextReturn();
+                p.Drive(Vector3.zero, 4f, 4f, dt);
+                return;
+            }
+            if (Parked) { Parked = false; centre = pos; } // just ridden out of the ship
+            // A home inside the ship (it woke up there from a figurine) would only call it back in, so its home is where it
+            // was left outside instead. A jar put down outdoors still becomes its home as usual.
+            if (Pegasus.InShip(p.Home)) p.Home = pos;
             if (Now != Doing.Return && Time.time >= ReturnAt) Begin(p, Doing.Return, p.Home);
             StayOut(p, pos);
             // Going home comes first, and it never goes further from its jar to eat than it would anyway

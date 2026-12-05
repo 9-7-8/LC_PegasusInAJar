@@ -372,6 +372,7 @@ namespace PegasusMod
         // ---------------- wild ones ----------------
         static IEnumerator WildPart(PlayerControllerB me, Jar jar, Vector3 spot)
         {
+            var sor = StartOfRound.Instance;
             Check("wild: the chances are 3% on D, 15% on S+++, and in between for the rest", () => Near(Wild.Chance("1 Test", "D", "", 3f, 15f), 3f, 0.001f, "D") ?? Near(Wild.Chance("1 Test", "S+++", "", 3f, 15f), 15f, 0.001f, "S+++")
                 ?? Near(Wild.Chance("1 Test", "B", "", 3f, 15f), 3f + 12f * 2f / 7f, 0.001f, "B") ?? Near(Wild.Chance("1 Test", "Unknown", "", 3f, 15f), 9f, 0.001f, "an unknown one"));
             Check("wild: MoonChances replaces them", () => Near(Wild.Chance("41 Experimentation", "B", "March: 0, experimentation:10", 3f, 15f), 10f, 0.001f, "Experimentation") ?? Near(Wild.Chance("61 March", "B", "March: 0%, experimentation:10", 3f, 15f), 0f, 0.001f, "March")
@@ -432,8 +433,16 @@ namespace PegasusMod
             w.RestUntil = 0f;
             yield return Wait(0.5f);
             Check("wild: it climbs 18 to 34 m by default", () => (float)Plugin.C.ThrowMin.DefaultValue == 18f && (float)Plugin.C.ThrowMax.DefaultValue == 34f ? null : "it doesn't");
-            Plugin.C.ThrowMin.Value = Plugin.C.ThrowMax.Value = 34f; // the highest, which has to be able to kill
-            Wild.JumpedOn(w, me, 0.9f);
+            Check("throw: ThrowDeathChance is 10% by default, and the host's roll decides", () => (float)Plugin.C.ThrowDeath.DefaultValue != 10f ? $"it's {Plugin.C.ThrowDeath.DefaultValue}"
+                : !Wild.Kills(0.05f) || !Wild.Kills(0.0999f) || Wild.Kills(0.1f) || Wild.Kills(0.5f) ? "the roll doesn't match 10%" : null);
+            Check("throw: a deadly throw kills; otherwise it always hurts (30 to 80) and leaves them alive", () =>
+                Throw.Damage(true, 100, 0) != -1 ? "a deadly one doesn't kill" : Throw.Damage(false, 100, 100) != 80 ? $"from the top it does {Throw.Damage(false, 100, 100)}"
+                : Throw.Damage(false, 100, 0) != 30 ? $"a low one does {Throw.Damage(false, 100, 0)}" : Throw.Damage(false, 20, 50) != 19 ? $"at 20 health it does {Throw.Damage(false, 20, 50)}"
+                : Throw.Damage(false, 1, 50) != 0 ? "at 1 health it still hurts" : null);
+            Plugin.C.ThrowMin.Value = Plugin.C.ThrowMax.Value = 34f; // the highest, which the game's own fall damage would always kill from
+            sor.allowLocalPlayerDeath = true; me.health = 100; Throw.LastDamage = int.MinValue; // a real fall, really hurting the player
+            Wild.JumpedOn(w, me, 0.9f, 0.99f); // 99%: this throw doesn't kill
+            Check("throw: the host's roll is sent with the ride (this one won't kill)", () => w.Break == Breaking.Throws && !w.Deadly ? null : $"{w.Break}, deadly {w.Deadly}");
             float want = w.BreakTop, top = 0f, above = 0f; bool late = true;
             for (float end = Time.time + 20f; Time.time < end && w.Rider >= 0;)
             {
@@ -448,6 +457,18 @@ namespace PegasusMod
             Check("wild: it throws its rider, who really falls", () => w.Rider >= 0 ? "still on it" : me.disableMoveInput ? "can't move" : falling < want - 4f ? $"only fell {falling:0.0} m" : null);
             Check("wild: from the top, the game's own fall damage kills (below -48.5)", () => fastest < -48.5f ? null : $"the fall was only {fastest:0.0}");
             Check("wild: being thrown counts as a try", () => w.Data.Tries == 1 && w.Data.Wild ? null : $"{w.Data.Tries} tries");
+            yield return Wait(0.5f);
+            int hurt = 100 - me.health;
+            Note($"throw: the landing did {Throw.LastDamage} damage; the player has {me.health} health");
+            Check("throw: a throw that the roll spared hurts (30 to 80) but leaves the rider alive", () => me.isPlayerDead ? "they died" : Throw.LastDamage < 30 || Throw.LastDamage > 80 ? $"it did {Throw.LastDamage}" : hurt != Throw.LastDamage ? $"they lost {hurt}" : null);
+            me.health = 100; sor.allowLocalPlayerDeath = false; HUDManager.Instance.UpdateHealthUI(100, false); me.MakeCriticallyInjured(false);
+            // a deadly one, from a short drop: the test player can't die (allowLocalPlayerDeath is off), so this checks what it tried to do
+            Throw.LastDamage = int.MinValue; Throw.Begin(true);
+            GoOutdoors(me, spot + Vector3.right * 6f); yield return Wait(0.3f);
+            me.TeleportPlayer(me.transform.position + Vector3.up * 6f);
+            yield return Until(() => Throw.LastDamage != int.MinValue, 6f);
+            Check("throw: a deadly throw kills when they land, even from low down", () => Throw.LastDamage == -1 ? null : $"it did {Throw.LastDamage}");
+            me.health = 100;
             float thrownAt = Time.time; var thrownFrom = w.transform.position;
             yield return Until(() => w.Mind.AtJar, 45f);
             Note($"wild: after the throw, it came down {thrownFrom.y - w.transform.position.y:0.0} m and back {Vector3.Distance(thrownFrom, w.transform.position):0.0} m in {Time.time - thrownAt:0.0} s");

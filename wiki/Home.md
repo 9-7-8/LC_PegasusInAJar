@@ -20,6 +20,7 @@ This wiki covers version 0.1.0, the first release. Numbers are the default setti
 - [Saddlebag](Item-Saddlebag.md): carrying more, and unloading it all at the ship.
 - [Food and the haynet](Food-and-Haynet.md): hunger, grazing and hay.
 - [Carrot](Item-Carrot.md): instant taming, and an emergency snack.
+- [Pegasus figurine](Item-Pegasus-Figurine.md): what a pegasus in the ship becomes when you take off.
 - [Health and danger](Health-and-Danger.md): hits, lightning and dying.
 - [Wandering and scanning](Wandering-and-Scanning.md): what it does by itself, and how to find it.
 - [Staying at the Company](Staying-at-the-Company.md): what Company R&D adds.

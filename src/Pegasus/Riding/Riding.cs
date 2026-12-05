@@ -85,6 +85,7 @@ namespace PegasusMod
             player.disableMoveInput = false;
             player.fallValue = 0f; player.fallValueUncapped = 0f;
             if (!down) CoronerSupport.LeftInTheAir(p);
+            if (!down && p != null && p.Thrown) Throw.Begin(p.Deadly);
             if (!down || player.isPlayerDead || player.inAnimationWithEnemy != null || player.isInsideFactory) return;
             if (p == null || Vector3.Distance(player.transform.position, p.transform.position) > 6f) return;
             // nowhere beside it: where it's standing
@@ -229,7 +230,7 @@ namespace PegasusMod
         internal static bool Hungry(Pegasus x) => x.Data != null && !x.Data.Wild && x.Data.Food < LeastFood;
 
         internal static bool CanMount(PlayerControllerB p, Pegasus x) =>
-            x.Known && x.Data != null && !x.Dead && !x.Dying && !Hungry(x) && Time.time >= x.RestUntil && x.Rider < 0 && !p.isPlayerDead && !p.isInsideFactory && !p.isInHangarShipRoom && p.inAnimationWithEnemy == null && !p.inSpecialInteractAnimation
+            x.Known && x.Data != null && !x.Dead && !x.Dying && !Hungry(x) && Time.time >= x.RestUntil && x.Rider < 0 && !p.isPlayerDead && !p.isInsideFactory && (!p.isInHangarShipRoom || x.InShipNow) && p.inAnimationWithEnemy == null && !p.inSpecialInteractAnimation
             && !p.isClimbingLadder && Pegasus.RiddenBy(p) == null && StartOfRound.Instance.shipHasLanded && !StartOfRound.Instance.shipIsLeaving;
 
         /// <summary>The pegasus this player is looking at from close by, if there's nothing else there to use.</summary>

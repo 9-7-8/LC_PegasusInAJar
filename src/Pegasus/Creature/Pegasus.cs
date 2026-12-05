@@ -36,6 +36,8 @@ namespace PegasusMod
         internal bool BreakStarted, SaidThrown;
         internal Vector3 MountedAt;         // host: where it was when its rider jumped on, for going back after a failed try
         internal bool Fall;                 // its rider is coming off wherever they are, instead of being put on the ground
+        internal bool Thrown;               // and it threw them (see Throw)
+        internal bool Deadly;               // the host's roll for this ride: if it throws its rider, the fall kills (see Throw)
         internal int LastRider = -1; internal float LastRiderAt;
 
         AudioSource speaker;
@@ -70,6 +72,14 @@ namespace PegasusMod
             return null;
         }
         bool Mine => Rider >= 0 ? RiderPlayer == Local : Net.IsHost;
+
+        /// <summary>Whether this place (its feet) is inside the ship's room: the same box the game uses for players and items.</summary>
+        internal static bool InShip(Vector3 at)
+        {
+            var box = StartOfRound.Instance != null ? StartOfRound.Instance.shipInnerRoomBounds : null;
+            return box != null && box.bounds.Contains(at + Vector3.up * 0.3f);
+        }
+        internal bool InShipNow => InShip(transform.position);
 
         /// <summary>Where the rider's feet go: behind the wings, so its neck doesn't fill their view.</summary>
         internal Vector3 SeatAt => transform.position + Vector3.up * Seat - transform.forward * SeatBack;

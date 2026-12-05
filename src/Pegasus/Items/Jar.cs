@@ -64,7 +64,7 @@ namespace PegasusMod
             var items = StartOfRound.Instance?.allItemsList?.itemsList;
             var from = items?.FirstOrDefault(i => i != null && i.itemName == "Jar of pickles") ?? items?.FirstOrDefault(i => i != null && i.itemIcon != null);
             if (from == null) return;
-            Item.itemIcon = from.itemIcon;
+            Item.itemIcon = from.itemIcon; Figurine.Item.itemIcon = from.itemIcon;
             foreach (var i in new[] { Item, Saddlebag.Item, Carrot.Item }) { i.pocketSFX = from.pocketSFX; i.throwSFX = from.throwSFX; i.grabSFX = from.grabSFX; i.dropSFX = from.dropSFX; }
             // glass sounds would be wrong for these two
             var soft = items.FirstOrDefault(i => i != null && i.itemName == "Plastic fish") ?? items.FirstOrDefault(i => i != null && i.itemName == "Rubber Ducky");
@@ -151,7 +151,7 @@ namespace PegasusMod
         {
             yield return new WaitForSeconds(1f);
             // There's only ever one of each pegasus
-            if (Peg > 0 && (Pegasus.All.Any(p => p.Data?.Id == Peg) || FindObjectsOfType<Jar>().Any(j => j != this && j.Peg == Peg)))
+            if (Peg > 0 && (Pegasus.All.Any(p => p.Data?.Id == Peg) || FindObjectsOfType<Jar>().Any(j => j != this && j.Peg == Peg) || FindObjectsOfType<Figurine>().Any(f => f.Peg == Peg)))
             {
                 Plugin.Log.LogWarning($"{Store.Get(Peg).Name} is already somewhere else, so this jar is empty");
                 Peg = -1;

@@ -36,7 +36,7 @@ namespace PegasusMod
                 float pounds = Cargo.Pounds(p) + (r != null ? Mathf.Max(0f, r.carryWeight - 1f) * 105f : 0f);
                 return -c.RidingHunger.Value / 100f / 60f * (1f + pounds / HeavyPounds);
             }
-            if (!p.Air && !AtCompany) return c.Grazing.Value / 100f / TripSeconds; // what's left after its normal hunger
+            if (!p.Air && !AtCompany && !p.InShipNow) return c.Grazing.Value / 100f / TripSeconds; // what's left after its normal hunger (no grass in the ship)
             return -c.IdleHunger.Value / 100f / 60f;
         }
 

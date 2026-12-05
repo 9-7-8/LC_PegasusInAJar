@@ -16,6 +16,11 @@ namespace PegasusMod
         [HarmonyPatch(typeof(StartOfRound), "OnShipLandedMiscEvents"), HarmonyPostfix]
         static void Landed() { Area.Work(); Hazard.Forget(); Wild.Landed(); }
 
+        /// <summary>The ship starts to take off (every game runs this; ShipLeaveAutomatically goes through it too): pegasi inside it
+        /// become figurines before it moves.</summary>
+        [HarmonyPatch(typeof(StartOfRound), "ShipLeave"), HarmonyPostfix]
+        static void TakingOff() => Figurine.TakeOff();
+
         [HarmonyPatch(typeof(StartOfRound), "ShipHasLeft"), HarmonyPostfix]
         static void Left() { Haynet.Set(0f); if (Net.IsHost) Net.SendHay(); Net.LeaveBehind(); } // this happens on every game
 
@@ -34,8 +39,9 @@ namespace PegasusMod
             // The game only saves the ship's items in orbit, and Company R&D only saves its stored items then too. Saving during a
             // visit could put pegasi out of step with their jars. After a crash, or quitting, they all go back to the last save.
             if (!StartOfRound.Instance.inShipPhase) return;
-            // Only pegasi in a jar on the ship, or kept at the Company, can still exist now
-            var jarred = Object.FindObjectsOfType<Jar>().Where(j => j.Peg > 0).Select(j => j.Peg).ToList();
+            // Only pegasi in a jar or a figurine on the ship, or kept at the Company, can still exist now
+            var jarred = Object.FindObjectsOfType<Jar>().Where(j => j.Peg > 0).Select(j => j.Peg)
+                .Concat(Object.FindObjectsOfType<Figurine>().Where(f => f.Peg > 0 && !f.deactivated).Select(f => f.Peg)).ToList();
             foreach (var d in Store.All.Values.ToList())
                 if (jarred.Contains(d.Id)) d.Stays = d.Kept = false;
                 else if (!d.Stays && !d.Kept) Store.All.Remove(d.Id);

@@ -17,10 +17,14 @@ namespace PegasusMod
             var player = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => (x.isPlayerControlled || x.isPlayerDead) && x.actualClientId == who);
             var p = Find<Pegasus>(m.Id);
             var jar = Find<Jar>(m.Id);
+            var fig = jar == null ? Find<Figurine>(m.Id) : null;
             switch (m.What)
             {
                 case "ask": if (p != null && p.Known) { SendInfoTo(p, who); SendHay(who); } break;
-                case "askjar": if (jar != null && jar.Peg != 0) { SendJar(jar, who); SendHay(who); } break;
+                case "askjar":
+                    if (jar != null && jar.Peg != 0) { SendJar(jar, who); SendHay(who); }
+                    else if (fig != null && fig.Peg > 0) SendFigurine(fig, who);
+                    break;
                 case "askhay": SendHay(who); break; // a player who has just joined: is the haynet up?
                 case "ride":
                     if (p == null || player == null || !Riding.CanMount(player, p) || Vector3.Distance(player.transform.position, p.transform.position) > 8f) break;

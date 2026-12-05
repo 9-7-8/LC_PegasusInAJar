@@ -35,7 +35,7 @@ When it's out, its home is where its jar is. If you put the jar down somewhere e
 **To keep your pegasus near the front door, put its jar down there.**
 
 ## If you leave a pegasus outdoors
-If the host has turned on `PutAwayWhenLeaving`, an empty jar in the ship can save it when you leave. It's off by default. See [What you keep and lose](What-You-Keep-and-Lose.md).
+An empty jar in the ship can save it when you leave: `PutAwayWhenLeaving` is on by default, and the host can turn it off. Or ride it into the ship before you leave: there it becomes a [figurine](Item-Pegasus-Figurine.md) instead, and needs no jar. See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 ## Messages
 | Message | Why you see it |

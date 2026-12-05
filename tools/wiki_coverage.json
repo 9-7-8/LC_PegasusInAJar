@@ -37,7 +37,8 @@
     "ThrowHeightAtLeast": "Settings.md",
     "ThrowHeightAtMost": "Settings.md",
     "UnloadKey": "Settings.md",
-    "Volume": "Settings.md"
+    "Volume": "Settings.md",
+    "ThrowDeathChance": "Settings.md"
   },
   "messages": {
     "Get off first": "Item-Pegasus-Jar.md",
@@ -89,15 +90,19 @@
     "Couldn't tell Coroner how a player died: ": "Problems-and-Fixes.md",
     "Couldn't load whether the haynet is up: *": "Problems-and-Fixes.md",
     "Couldn't save whether the haynet is up: *": "Problems-and-Fixes.md",
-    "Coroner already has a death line with this name (another copy of this mod?), so its deaths won't get ours: *": "Problems-and-Fixes.md"
+    "Coroner already has a death line with this name (another copy of this mod?), so its deaths won't get ours: *": "Problems-and-Fixes.md",
+    "* is already somewhere else, so its figurine goes": "Problems-and-Fixes.md"
   },
   "items": {
     "Pegasus jar": "Item-Pegasus-Jar.md",
     "Carrot": "Item-Carrot.md",
-    "Saddlebag": "Item-Saddlebag.md"
+    "Saddlebag": "Item-Saddlebag.md",
+    "Pegasus figurine": "Item-Pegasus-Figurine.md"
   },
   "creatures": {
     "Pegasus": "Creature-Pegasus.md"
   },
-  "pictures_needed": {}
+  "pictures_needed": {
+    "Item-Pegasus-Figurine.md": "picture 41-figurine from selftest.sh plain depart"
+  }
 }

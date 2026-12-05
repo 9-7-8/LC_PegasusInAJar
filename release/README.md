@@ -20,7 +20,8 @@ Walking loot from the main entrance back to the ship, one trip after another, is
 - **Carry more than four items.** Up to 8 saddlebags, one item each, two-handed scrap included. One key unloads the lot into the ship.
 - **Fly over the awkward parts of a moon.** Cliffs, long detours and ship landings far from the main entrance matter less when you can take off and glide.
 - **A new reason to visit dangerous moons.** Wild pegasi are likelier on riskier moons, so taming one is a reward for going somewhere scary.
-- **A slightly silly side quest for the whole crew.** A failed taming can fling the rider high into the air, and the fall can kill them. Great for everyone watching.
+- **A slightly silly side quest for the whole crew.** A failed taming flings the rider high into the air. The landing always hurts, and one throw in ten is deadly. Great for everyone watching.
+- **Ride it straight into the ship and take off.** Inside the ship it stays put, and when you leave it shrinks into a little figurine of itself. It's back to its old self as soon as you land. No jar juggling at the end of the day.
 - **Something to look after.** It gets hungry, it can be hurt, and if you leave it behind it's gone for good, so it becomes a small, satisfying chore instead of a free win.
 
 ## Problems this solves
@@ -31,16 +32,17 @@ If any of these sound like your runs, this mod is for you:
 - "My inventory is full" and "I can only carry four items"
 - "Two-handed scrap takes up my hands and slows me down"
 - "Heavy scrap makes me too slow to outrun monsters"
+- "I forgot my pet on the moon" or "my mount wandered off before we left"
 - Looking for a **Lethal Company mount mod**, a **rideable horse**, a **flying mount**, a **pet you can ride**, or a **scrap transport mod** that fits the game's feel
 
 ## How it works
 
 1. **Buy a Pegasus jar** (120 credits) and a **carrot** (30 credits) at the terminal. New jars are empty.
-2. **Find a wild pegasus.** Any outdoor moon might have one, and riskier moons are likelier to. **Feed it the carrot** to tame it. Or jump on and hope: it might climb up and throw you off, and **the fall can kill you**.
+2. **Find a wild pegasus.** Any outdoor moon might have one, and riskier moons are likelier to. **Feed it the carrot** to tame it. Or jump on and hope: it might climb up and throw you off. **The landing always hurts, and 10% of throws kill you** (the host can change the chance).
 3. **Ride it outdoors (E).** It walks and flies with momentum like a real horse. Hold Jump to rise, and Crouch to sink. Flying uses stamina. When that runs out, it glides down safely.
 4. **Give it saddlebags** (60 credits each, up to 8). Each one holds an item of any size, except bodies. Press **B** to put an item in or take one out, and **U** by the ship to unload everything.
 5. **Keep it fed.** Riding makes it hungry, and heavy loads make it hungrier. It slowly grazes when nobody is riding it. For a quick meal, land and type `hay` at the terminal (50 credits) to fill the haynet on the outside of the ship.
-6. **Put it back in its jar before you leave.** Use the empty jar near your pegasus. **If you leave it behind, it's gone for good.** The host can turn on `PutAwayWhenLeaving` to put pegasi in empty jars on the ship.
+6. **Bring it home before you leave.** The easy way: **ride it into the ship.** In there it stops wandering, and when the ship takes off it becomes a little figurine until you land again. Or put it in its jar. Pegasi still outdoors go into any empty jar on the ship by themselves. **If you leave it outdoors with no jar, it's gone for good.**
 
 ## Screenshots
 

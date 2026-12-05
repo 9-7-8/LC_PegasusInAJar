@@ -11,7 +11,7 @@ namespace PegasusMod
         public readonly ConfigEntry<Key> BagKey, UnloadKey;
         public readonly ConfigEntry<string> MoonChances;
         public readonly ConfigEntry<float> RidingHunger, IdleHunger, Grazing, CarrotFood, Healing, LightningDamage, Volume;
-        public readonly ConfigEntry<float> WildSafest, WildRiskiest, TameChance, TameBonus, ThrowMin, ThrowMax;
+        public readonly ConfigEntry<float> WildSafest, WildRiskiest, TameChance, TameBonus, ThrowMin, ThrowMax, ThrowDeath;
         public readonly ConfigEntry<float> Speed, WeightEffect, StartTime, GroundStop, AirStop, GroundTurn, AirTurn, Climb, Stamina, Rest, MaxHeight;
         public readonly ConfigEntry<float> Wander, ReturnMin, ReturnMax, WaitAtJar;
 
@@ -22,7 +22,7 @@ namespace PegasusMod
             const string J = "Jar";
             JarPrice = c.Bind(J, "Price", 120, new ConfigDescription("What a jar costs in the store. Restart the game after changing it.", new AcceptableValueRange<int>(0, 10000)));
             FullJars = c.Bind(J, "NewJarsHaveAPegasus", false, "New jars come with a tame pegasus inside, instead of being empty. With this on, you don't need to find and tame a wild one.");
-            PutAway = c.Bind(J, "PutAwayWhenLeaving", false, "When the ship leaves, pegasi that are still outdoors go into empty jars in the ship, one in each. Any without a jar are left behind. It doesn't do anything at the Company if Company R&D is installed, because they stay there.");
+            PutAway = c.Bind(J, "PutAwayWhenLeaving", true, "When the ship leaves, pegasi that are still outdoors go into empty jars in the ship, one in each. Any without a jar are left behind. A pegasus inside the ship doesn't need a jar: it becomes a little figurine until the ship lands again, with this on or off. It doesn't do anything at the Company if Company R&D is installed, because they stay there.");
 
             const string R = "Riding";
             Speed = F(R, "Speed", 1f, 0.1f, 5f, "How fast it goes, compared with a running player who isn't carrying anything. It's the same on the ground and in the air.");
@@ -59,8 +59,9 @@ namespace PegasusMod
             MoonChances = c.Bind(T, "MoonChances", "", "Your own chances for some moons, which replace the ones above. For example: Experimentation:10, March:0");
             TameChance = F(T, "TameChance", 25f, 0f, 100f, "The chance that jumping on a wild one tames it the first time (%).");
             TameBonus = F(T, "TameChanceAfterEachThrow", 15f, 0f, 100f, "How much that chance goes up each time it throws someone off (%). Jumping off early doesn't change it.");
-            ThrowMin = F(T, "ThrowHeightAtLeast", 18f, 0f, 100f, "The lowest it climbs before it throws its rider off (m). The fall does normal damage: the game starts hurting you at about 19 m, and about 31 m kills you.");
+            ThrowMin = F(T, "ThrowHeightAtLeast", 18f, 0f, 100f, "The lowest it climbs before it throws its rider off (m). The fall always hurts, from any height, but only ThrowDeathChance decides whether it kills.");
             ThrowMax = F(T, "ThrowHeightAtMost", 34f, 0f, 100f, "The highest it climbs before it throws its rider off (m).");
+            ThrowDeath = F(T, "ThrowDeathChance", 10f, 0f, 100f, "The chance that being thrown off kills the rider (%). The host rolls it once for each throw, so it's the same for everyone. Otherwise the landing hurts like a bad fall (30 to 80 health), but always leaves them alive. 0 = a throw never kills, 100 = it always does.");
 
             const string O = "Sounds";
             Volume = F(O, "Volume", 0.6f, 0f, 1f, "How loud its sounds are. 0 turns them off. Each player can choose their own, and monsters can't hear them.");
